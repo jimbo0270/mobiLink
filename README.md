@@ -8,6 +8,8 @@ mobiLink turns a **Moza AMPCD** (the 800 × 800 cockpit display with 20 buttons)
 multi-function display for Star Citizen. It reads the game's official local telemetry and shows it
 full-screen on the AMPCD, with the screen labelling the buttons around its edge.
 
+**▶ Watch the demo video on YouTube: https://youtu.be/8GomyIIYpko**
+
 ## What it does
 
 - **Ship pages:** hull and shields on the ship's outline (with a landing-gear mark), fuel, speed,
