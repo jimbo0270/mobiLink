@@ -1,0 +1,132 @@
+{
+  "mock": false,
+  "grpc": { "address": "127.0.0.1:2942", "tls": false, "passphrase": "auto",
+            "gameDirs": [] },
+  "protoFile": "../proto-cig/sc/game/telemetry/v1/api.proto",
+
+  "display": { "id": null, "width": 800, "height": 800 },
+  "window": { "alwaysOnTop": false },
+
+  "clock24h": false,
+  "startup": true,
+  "powerUp": true,
+  "startupMs": 5000,
+  "bootMs": 1500,
+
+  "outlines": { "dir": "../Outlines-clean", "map": "data/outlines.json", "groundDir": "../Outlines-clean/Ground", "groundMap": "data/ground-vehicles.json", "overrides": { "GRIN_MXC": "MFC", "M60": "M50", "Origin M60": "M50", "ORIG_M60": "M50" } },
+  "ground": { "speedMaxMph": 120 },
+
+  "chordMs": 80,
+  "chords": [
+    { "k": ["Wpn up", "Wpn down"], "n": "Weapons power", "tog": "wpn", "cmd": "pwr_wpn_toggle" },
+    { "k": ["Eng up", "Eng down"], "n": "Engine power", "tog": "eng", "cmd": "pwr_eng_toggle" },
+    { "k": ["Shld up", "Shld down"], "n": "Shield power", "tog": "shd", "cmd": "pwr_shd_toggle" },
+    { "k": ["Spacing up", "Spacing down"], "n": "Beam spacing axis", "cmd": "salvage_axis" }
+  ],
+
+  "pad": {
+    "device": "AMPCD",
+    "base": 1,
+    "buttons": {
+      "T": [20, 19, 18, 17, 16],
+      "R": [15, 14, 13, 12, 11],
+      "B": [6, 7, 8, 9, 10],
+      "L": [1, 2, 3, 4, 5],
+      "G": [26]
+    },
+    "extra": { "22": "lights", "24": "mfd:diagnostics" }
+  },
+
+  "footButtons": {
+    "T": [{ "l": "Agree", "cmd": "emote_agree" }, { "l": "Cheer", "cmd": "emote_cheer" }, { "l": "Clap", "cmd": "emote_clap" }, { "l": "Come", "cmd": "emote_come" }, { "l": "Greet", "cmd": "emote_greet" }],
+    "R": [{ "l": "Point", "cmd": "emote_point" }, { "l": "Salute", "cmd": "emote_salute" }, { "l": "Wait", "cmd": "emote_wait" }, { "l": "Wave", "cmd": "emote_wave" }, { "l": "Angry", "cmd": "emote_angry" }],
+    "B": [{ "l": "Bored", "cmd": "emote_bored" }, { "l": "Chicken", "cmd": "emote_chicken" }, { "l": "Failure", "cmd": "emote_failure" }, { "l": "Flirt", "cmd": "emote_flirt" }, { "l": "Threaten", "cmd": "emote_threaten" }],
+    "L": [{ "l": "Laugh", "cmd": "emote_laugh" }, { "l": "Rude", "cmd": "emote_rude" }, { "l": "Attn", "cmd": "emote_attention" }, { "l": "@Ease", "cmd": "emote_atease" }, { "l": "Smell", "cmd": "emote_smell" }],
+    "G": []
+  },
+
+  "actions": {
+    "master_mode": "v_master_mode_cycle",
+    "gear": "v_toggle_landing_system",
+    "pwr_wpn_up": "game", "pwr_wpn_down": "game", "pwr_eng_up": "game", "pwr_eng_down": "game", "pwr_shd_up": "game", "pwr_shd_down": "game",
+    "pwr_wpn_toggle": "v_power_toggle_weapons",
+    "pwr_eng_toggle": "v_power_toggle_thrusters",
+    "pwr_shd_toggle": "v_power_toggle_shields",
+    "quantum": "v_toggle_qdrive_engagement",
+    "exit_seat": "v_emergency_exit",
+    "flight_ready": "v_flightready",
+    "pwr_all": "v_power_toggle",
+    "atc": "v_atc_request",
+    "vtol": "v_vtol_toggle",
+    "dock": "v_toggle_docking_request",
+    "portlock": "v_toggle_all_portlocks",
+    "doors": "v_toggle_all_doors",
+    "stgr": "v_weapon_staggered_fire_toggle",
+    "xfrm": "v_transform_cycle",
+    "mining_laser": "v_toggle_mining_laser_type", "mining_mod1": "v_mining_use_consumable1", "mining_mod2": "v_mining_use_consumable2", "mining_mod3": "v_mining_use_consumable3",
+    "mining_perm": "v_mining_use_permanent_modifier", "jettison": "v_jettison_volatile_cargo", "ping": "v_invoke_ping",
+    "op_prev": "v_operator_mode_cycle_back", "op_next": "v_operator_mode_cycle_forward", "flight_mode": "v_set_flight_mode",
+    "mining_pwr_up": "game", "mining_pwr_down": "game",
+    "lights": "v_lights",
+    "scan": "v_scanning_trigger_scan",
+    "scan_focus_up": "v_inc_scan_focus_level",
+    "scan_focus_down": "v_dec_scan_focus_level",
+    "hail": "v_target_hail",
+    "night_vision": "v_light_amplification_toggle",
+    "gimbal": "v_weapon_gimbals_state_toggle",
+    "pips": "v_weapon_pip_toggle_lead_lag",
+    "salvage_focus_left": "v_salvage_focus_left", "salvage_focus_all": "v_salvage_focus_all_heads", "salvage_focus_right": "v_salvage_focus_right",
+    "salvage_focus_fracture": "v_salvage_focus_fracture", "salvage_focus_disintegrate": "v_salvage_focus_disintegrate",
+    "salvage_spacing_up": "v_salvage_increase_beam_spacing", "salvage_spacing_down": "v_salvage_decrease_beam_spacing", "salvage_axis": "v_salvage_toggle_beam_spacing_axis",
+    "salvage_gimbal": "v_salvage_toggle_gimbal_mode", "salvage_center": "v_salvage_reset_gimbal",
+    "salvage_mod_left": "v_salvage_cycle_modifiers_left", "salvage_mod_right": "v_salvage_cycle_modifiers_right",
+    "salvage_mod_focused": "v_salvage_cycle_modifiers_focused", "salvage_mod_structural": "v_salvage_cycle_modifiers_structural",
+    "emote_agree": "emote_agree",
+    "emote_cheer": "emote_cheer",
+    "emote_clap": "emote_clap",
+    "emote_come": "emote_come",
+    "emote_greet": "emote_greet",
+    "emote_point": "emote_point",
+    "emote_salute": "emote_salute",
+    "emote_wait": "emote_wait",
+    "emote_wave": "emote_wave",
+    "emote_angry": "emote_angry",
+    "emote_bored": "emote_bored",
+    "emote_chicken": "emote_chicken",
+    "emote_failure": "emote_failure",
+    "emote_flirt": "emote_flirt",
+    "emote_threaten": "emote_threaten",
+    "emote_laugh": "emote_laugh",
+    "emote_rude": "emote_rude",
+    "emote_attention": "emote_attention",
+    "emote_atease": "emote_atease",
+    "emote_smell": "emote_smell"
+  },
+
+  "opShips": {
+    "mining": ["Prospector", "MOLE", "Golem", "Arrastra", "Orion", "Hyun"],
+    "salvage": ["Vulture", "Reclaimer", "Salvation", "Fortune", "Hyun"],
+    "refuel": ["Starfarer", "Starlite"]
+  },
+  "themes": [
+    { "id": "default", "match": "", "label": "", "acc": "#4fd1e8", "ink": "#04070b", "panel": "#0d141d", "line": "#22303f", "dim": "#6f8396", "text": "#d8e4ee", "warn": "#f2b441" },
+    { "id": "anvil", "match": "anvil", "label": "Anvil Aerospace", "acc": "#1cd475", "ink": "#030a06", "panel": "#09170f", "line": "#183a28", "dim": "#578870", "text": "#d4f4e3" },
+    { "id": "rsi", "match": "roberts|\\brsi\\b", "label": "Roberts Space Industries", "acc": "#6f8dff", "ink": "#050714", "panel": "#0e1224", "line": "#26305a", "dim": "#7482b0", "text": "#dbe2ff" },
+    { "id": "aegis", "match": "aegis", "label": "Aegis Dynamics", "acc": "#b4cde0", "ink": "#06080a", "panel": "#12161a", "line": "#2c353d", "dim": "#7c8a96", "text": "#e2e8ed" },
+    { "id": "drake", "match": "drake", "label": "Drake Interplanetary", "acc": "#e6dc3c", "ink": "#090900", "panel": "#17160a", "line": "#3a3812", "dim": "#8f8a45", "text": "#f0edc0", "warn": "#ff8a2b", "bootMs": 2100 },
+    { "id": "misc", "match": "\\bmisc\\b|musashi", "label": "MISC", "acc": "#2fd6a0", "ink": "#031008", "panel": "#0a1a16", "line": "#1d3b33", "dim": "#5f8c7e", "text": "#d2f0e6" },
+    { "id": "origin", "match": "origin", "label": "Origin Jumpworks", "acc": "#f1deaa", "ink": "#0a0805", "panel": "#17130c", "line": "#3a3220", "dim": "#9a8d6c", "text": "#f3ead2" },
+    { "id": "crusader", "match": "crusader", "label": "Crusader Industries", "acc": "#7cc4ff", "ink": "#040a12", "panel": "#0c1622", "line": "#223a52", "dim": "#6f8aa6", "text": "#dcecfa" },
+    { "id": "mirai", "match": "mirai", "label": "Mirai", "acc": "#ff4f8b", "ink": "#0a0408", "panel": "#1a0b13", "line": "#43192c", "dim": "#a0657d", "text": "#f7d9e4" },
+    { "id": "argo", "match": "argo", "label": "Argo Astronautics", "acc": "#ff8a2b", "ink": "#0a0602", "panel": "#1a1008", "line": "#43290f", "dim": "#a07a50", "text": "#f5e3d0", "warn": "#ffe45c" },
+    { "id": "esperia", "match": "esperia", "label": "Esperia", "acc": "#b78cff", "ink": "#07040f", "panel": "#140d24", "line": "#33245a", "dim": "#8470b0", "text": "#e6dcfb" },
+    { "id": "co", "match": "consolidated", "label": "Consolidated Outland", "acc": "#8fa8c8", "ink": "#050709", "panel": "#10151c", "line": "#2a3442", "dim": "#75859a", "text": "#dde4ed" },
+    { "id": "kruger", "match": "kruger", "label": "Kruger Intergalactic", "acc": "#45d36b", "ink": "#030a05", "panel": "#0b180e", "line": "#1f3d27", "dim": "#5f8f6c", "text": "#d3efdb" },
+    { "id": "gatac", "match": "gatac", "label": "Gatac Manufacture", "acc": "#cdb892", "ink": "#080705", "panel": "#16130d", "line": "#38301f", "dim": "#8f8268", "text": "#efe6d4" },
+    { "id": "tumbril", "match": "tumbril|\\btmbl(?![a-z])", "label": "Tumbril Land Systems", "acc": "#d9734e", "ink": "#0a0503", "panel": "#1a0f0b", "line": "#43261c", "dim": "#a07462", "text": "#f3dfd6", "warn": "#ffe45c" },
+    { "id": "greycat", "match": "greycat|\\bgrin(?![a-z])", "label": "Greycat Industrial", "acc": "#f0c419", "ink": "#090700", "panel": "#181408", "line": "#3d3312", "dim": "#968547", "text": "#f2ebcc", "warn": "#ff8a2b" },
+    { "id": "greys", "match": "grey'?s\\b", "label": "Grey's Market", "acc": "#9fb8aa", "ink": "#060807", "panel": "#101412", "line": "#2b332e", "dim": "#76837b", "text": "#dfe6e1" },
+    { "id": "aopoa", "match": "aopoa", "label": "Aopoa", "acc": "#f2a6c9", "ink": "#0a0508", "panel": "#1a0e14", "line": "#43212f", "dim": "#a47388", "text": "#f7e0ea" },
+    { "id": "banu", "match": "banu", "label": "Banu", "acc": "#d9a05b", "ink": "#0a0703", "panel": "#18110a", "line": "#3d2b16", "dim": "#9a7e58", "text": "#f1e1cb", "warn": "#ffe45c" }
+  ]
+}

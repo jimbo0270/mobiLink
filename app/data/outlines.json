@@ -1,0 +1,975 @@
+{
+ "source": "Ship Variants and Manufacturers.xlsx",
+ "ships": [
+  {
+   "variant": "100i",
+   "outline": "100 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "125a",
+   "outline": "100 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "135c",
+   "outline": "100 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "300i",
+   "outline": "300 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "315p",
+   "outline": "300 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "325a",
+   "outline": "300 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "350r",
+   "outline": "300 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "400i",
+   "outline": "400i",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "600i Executive Edition",
+   "outline": "600 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "600i Explorer",
+   "outline": "600 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "600i Touring",
+   "outline": "600 Series",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "85X Limited",
+   "outline": "85X",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "890 Jump",
+   "outline": "890 Jump",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "Apollo Medivac",
+   "outline": "Apollo",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Apollo Triage",
+   "outline": "Apollo",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "P-72 Archimedes",
+   "outline": "Merlin Arch",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "P-72 Archimedes Emerald",
+   "outline": "Merlin Arch",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "Ares Inferno",
+   "outline": "Ares Starfighter",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "Ares Ion",
+   "outline": "Ares Starfighter",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "Arrow",
+   "outline": "Arrow",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Asgard",
+   "outline": "Asgard",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Aurora CL",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora ES",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora LN",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora LX",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora MR",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora SE",
+   "outline": "Aurora Mk I",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Aurora Mk II",
+   "outline": "Aurora Mk II",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Avenger Stalker",
+   "outline": "Avenger",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Avenger Titan",
+   "outline": "Avenger",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Avenger Titan Renegade",
+   "outline": "Avenger",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Avenger Warlock",
+   "outline": "Avenger",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Basher",
+   "outline": "Basher",
+   "manufacturer": "Grey's Market"
+  },
+  {
+   "variant": "Blade",
+   "outline": "Blade",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Buccaneer",
+   "outline": "Buccaneer",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Carrack",
+   "outline": "Carrack",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Carrack Expedition",
+   "outline": "Carrack",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Caterpillar",
+   "outline": "Caterpillar",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Caterpillar Pirate Edition",
+   "outline": "Caterpillar",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Clipper",
+   "outline": "Clipper",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Constellation Andromeda",
+   "outline": "Constellation Mk IV",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Constellation Aquila",
+   "outline": "Constellation Mk IV Aquila",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Constellation Phoenix",
+   "outline": "Constellation Mk IV",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Constellation Phoenix Emerald",
+   "outline": "Constellation Mk IV",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Constellation Taurus",
+   "outline": "Constellation Mk IV Taurus",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Constellation Centaurus",
+   "outline": "Constellation Mk V",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Corsair",
+   "outline": "Corsair",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutlass Black",
+   "outline": "Cutlass",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutlass Blue",
+   "outline": "Cutlass",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutlass Red",
+   "outline": "Cutlass",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutlass Steel",
+   "outline": "Cutlass",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutter",
+   "outline": "Cutter",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutter Rambler",
+   "outline": "Cutter",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Cutter Scout",
+   "outline": "Cutter",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Defender",
+   "outline": "Defender",
+   "manufacturer": "Banu"
+  },
+  {
+   "variant": "Eclipse",
+   "outline": "Eclipse",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Fortune",
+   "outline": "Fortune",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Freelancer",
+   "outline": "Freelancer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Freelancer DUR",
+   "outline": "Freelancer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Freelancer MAX",
+   "outline": "Freelancer MAX",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Freelancer MIS",
+   "outline": "Freelancer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Fury",
+   "outline": "Fury",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Fury LX",
+   "outline": "Fury",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Fury MX",
+   "outline": "Fury",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Galaxy",
+   "outline": "Galaxy",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Gladiator",
+   "outline": "Gladiator",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Gladius",
+   "outline": "Gladius",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Gladius Dunlevy",
+   "outline": "Gladius",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Gladius Pirate",
+   "outline": "Gladius",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Gladius Valiant",
+   "outline": "Gladius",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Glaive",
+   "outline": "Glaive",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Golem",
+   "outline": "Golem",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Golem OX",
+   "outline": "Golem OX",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Guardian",
+   "outline": "Guardian",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Guardian MX",
+   "outline": "Guardian MX",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Guardian QI",
+   "outline": "Guardian",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Hammerhead",
+   "outline": "Hammerhead",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Hawk",
+   "outline": "Hawk",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Herald",
+   "outline": "Herald",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "A2 Hercules",
+   "outline": "Hercules Starlifter",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "C2 Hercules",
+   "outline": "Hercules Starlifter",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "M2 Hercules",
+   "outline": "Hercules Starlifter",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "Hermes",
+   "outline": "Hermes",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "F7A Hornet Mk I",
+   "outline": "Hornet Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C Hornet Mk I",
+   "outline": "Hornet Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C Hornet Wildfire Mk I",
+   "outline": "Hornet Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-M Super Hornet Heartseeker Mk I",
+   "outline": "Hornet M Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-M Super Hornet Mk I",
+   "outline": "Hornet M Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-R Hornet Tracker Mk I",
+   "outline": "Hornet Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-S Hornet Ghost Mk I",
+   "outline": "Hornet Mk I",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7A Hornet Mk II",
+   "outline": "Hornet Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C Hornet Mk II",
+   "outline": "Hornet Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-M Hornet Heartseeker Mk II",
+   "outline": "Hornet M Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-M Super Hornet Mk II",
+   "outline": "Hornet M Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-R Hornet Tracker Mk II",
+   "outline": "Hornet Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F7C-S Hornet Ghost Mk II",
+   "outline": "Hornet Mk II",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Hull A",
+   "outline": "Hull A",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Hull B",
+   "outline": "Hull B",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Hull C",
+   "outline": "Hull C",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Hurricane",
+   "outline": "Hurricane",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Hyūn",
+   "outline": "Hyun",
+   "manufacturer": "Gatac Manufacture"
+  },
+  {
+   "variant": "Idris-M",
+   "outline": "Idris",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Idris-P",
+   "outline": "Idris",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Intrepid",
+   "outline": "Intrepid",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "Ironclad",
+   "outline": "Ironclad",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Ironclad Assault",
+   "outline": "Ironclad",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Khartu-al",
+   "outline": "Khartu-al",
+   "manufacturer": "Aopoa"
+  },
+  {
+   "variant": "Liberator",
+   "outline": "Liberator",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F8C Lightning",
+   "outline": "Lightning",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "F8C Lightning Executive Edition",
+   "outline": "Lightning",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "M50",
+   "outline": "M50",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "M80",
+   "outline": "M80",
+   "manufacturer": "Origin Jumpworks"
+  },
+  {
+   "variant": "Mantis",
+   "outline": "Mantis",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Marauder",
+   "outline": "Marauder",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Mercury Star Runner",
+   "outline": "Mercury StarRunner",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "P-52 Merlin",
+   "outline": "Merlin Arch",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "Meteor",
+   "outline": "Meteor",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "MOLE",
+   "outline": "MOLE",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MOLE Carbon Edition",
+   "outline": "MOLE",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MOLE Talus Edition",
+   "outline": "MOLE",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MOTH",
+   "outline": "MOTH",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MPUV Cargo",
+   "outline": "MPUV",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MPUV Personnel",
+   "outline": "MPUV",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "MPUV Tractor",
+   "outline": "MPUV",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "Mustang Alpha",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Mustang Alpha Vindicator",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Mustang Beta",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Mustang Delta",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Mustang Gamma",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Mustang Omega",
+   "outline": "Mustang",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Nomad",
+   "outline": "Nomad",
+   "manufacturer": "Consolidated Outland"
+  },
+  {
+   "variant": "Paladin",
+   "outline": "Paladin",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Perseus",
+   "outline": "Perseus",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "C8 Pisces",
+   "outline": "Pisces",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "C8R Pisces Rescue",
+   "outline": "Pisces",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "C8X Pisces Expedition",
+   "outline": "Pisces",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Pitbull",
+   "outline": "Pitbull",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "Polaris",
+   "outline": "Polaris",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Prospector",
+   "outline": "Prospector",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Prowler",
+   "outline": "Prowler",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Prowler Utility",
+   "outline": "Prowler Utility",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "RAFT",
+   "outline": "RAFT",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "Railen",
+   "outline": "Railen",
+   "manufacturer": "Gatac Manufacture"
+  },
+  {
+   "variant": "Razor",
+   "outline": "Razor",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Razor EX",
+   "outline": "Razor",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Razor LX",
+   "outline": "Razor",
+   "manufacturer": "Mirai"
+  },
+  {
+   "variant": "Reclaimer",
+   "outline": "Reclaimer",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Redeemer",
+   "outline": "Redeemer",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Reliant Kore",
+   "outline": "Reliant",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Reliant Mako",
+   "outline": "Reliant",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Reliant Sen",
+   "outline": "Reliant",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Reliant Tana",
+   "outline": "Reliant",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Retaliator",
+   "outline": "Retaliator",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre",
+   "outline": "Sabre",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre Comet",
+   "outline": "Sabre",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre Firebird",
+   "outline": "Sabre Firebird",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre Peregrine",
+   "outline": "Sabre Peregrine",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre Raven",
+   "outline": "Sabre Raven",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Sabre Raven EX",
+   "outline": "Sabre Raven",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Salvation",
+   "outline": "Salvation",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "San'tok.yāi",
+   "outline": "SanTok Yai",
+   "manufacturer": "Aopoa"
+  },
+  {
+   "variant": "Scorpius",
+   "outline": "Scorpius",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Scorpius Antares",
+   "outline": "Scorpius",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Scythe",
+   "outline": "Scythe",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Shiv",
+   "outline": "Shiv",
+   "manufacturer": "Grey's Market"
+  },
+  {
+   "variant": "Skylark",
+   "outline": "Skylark",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "A1 Spirit",
+   "outline": "Spirit",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "C1 Spirit",
+   "outline": "Spirit",
+   "manufacturer": "Crusader Industries"
+  },
+  {
+   "variant": "SRV",
+   "outline": "SRV",
+   "manufacturer": "Argo Astronautics"
+  },
+  {
+   "variant": "Starfarer",
+   "outline": "Starfarer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Starfarer Gemini",
+   "outline": "Starfarer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Starlancer MAX",
+   "outline": "Starlancer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Starlancer TAC",
+   "outline": "Starlancer",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Starlite",
+   "outline": "Starlite",
+   "manufacturer": "MISC"
+  },
+  {
+   "variant": "Stinger",
+   "outline": "Stinger",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "S-65 Stingray",
+   "outline": "Stingray",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "Syulen",
+   "outline": "Syulen",
+   "manufacturer": "Gatac Manufacture"
+  },
+  {
+   "variant": "Talon",
+   "outline": "Talon",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Talon Shrike",
+   "outline": "Talon",
+   "manufacturer": "Esperia"
+  },
+  {
+   "variant": "Terrapin",
+   "outline": "Terrapin",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Terrapin Medic",
+   "outline": "Terrapin",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Tyilui",
+   "outline": "Tyilui",
+   "manufacturer": "Gatac Manufacture"
+  },
+  {
+   "variant": "Valkyrie",
+   "outline": "Valkyrie",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Valkyrie Liberator Edition",
+   "outline": "Valkyrie",
+   "manufacturer": "Anvil Aerospace"
+  },
+  {
+   "variant": "Vanguard Harbinger",
+   "outline": "Vanguard",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Vanguard Hoplite",
+   "outline": "Vanguard",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Vanguard Sentinel",
+   "outline": "Vanguard",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Vanguard Warden",
+   "outline": "Vanguard",
+   "manufacturer": "Aegis Dynamics"
+  },
+  {
+   "variant": "Vulture",
+   "outline": "Vulture",
+   "manufacturer": "Drake Interplanetary"
+  },
+  {
+   "variant": "L-21 Wolf",
+   "outline": "Wolf",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "L-22 Alpha Wolf",
+   "outline": "Alpha Wolf",
+   "manufacturer": "Kruger Intergalactic"
+  },
+  {
+   "variant": "Zeus Mk II CL",
+   "outline": "Zeus Mk II",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Zeus Mk II ES",
+   "outline": "Zeus Mk II",
+   "manufacturer": "Roberts Space Industries"
+  },
+  {
+   "variant": "Tiburon",
+   "outline": "Tiburon",
+   "manufacturer": ""
+  }
+ ]
+}

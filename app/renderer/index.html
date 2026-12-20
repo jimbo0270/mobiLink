@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Star Citizen MFD</title>
+<meta name="viewport" content="width=800, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anatomy-mask.css">
+<script src="core.js" defer></script>
+<script src="gauge.js" defer></script>
+<script src="ground.js" defer></script>
+<script src="person.js" defer></script>
+<script src="death.js" defer></script>
+<script src="nav.js" defer></script>
+<script src="weapons.js" defer></script>
+<script src="systems.js" defer></script>
+<script src="crime.js" defer></script>
+<script src="contract.js" defer></script>
+<script src="mining.js" defer></script>
+<script src="refuel.js" defer></script>
+<script src="scanning.js" defer></script>
+<script src="turret.js" defer></script>
+<script src="diagnostics.js" defer></script>
+<script src="mfd.js" defer></script>
+</head>
+<body>
+<div id="safe">
+  <div id="T" class="os"></div><div id="B" class="os"></div><div id="L" class="os"></div><div id="R" class="os"></div><div id="G" class="os"></div>
+  <div id="clock"></div>
+  <!-- Crew role (Pilot / Gunner / Crew), between the clock and the Gear label -->
+  <div id="crew"></div>
+  <!-- CrimeStat badge (renderer/crime.js), bottom-right corner on every page -->
+  <div id="crime"></div>
+  <!-- Page area. Ship and vehicle pages use this mobiLink header and footer (brand colours for the mark and logo,
+       the ship theme for the rest); the On-foot and EVA pages bring their own (#c.brand hides these). -->
+  <div id="c">
+    <div id="hdr">
+      <svg class="ml-mark" viewBox="-5.5 -5.5 101 91" aria-hidden="true"><g fill="none" stroke-width="9" stroke-dasharray="77.83 17" stroke-dashoffset="-22.5">
+        <path class="su-l1" d="M20 24h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/>
+        <path class="su-l2" d="M54 0h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/></g></svg>
+      <div class="ml-brand"><img class="ml-mt" src="img/microtech.svg" alt="MicroTech"><div class="ml-wm">mobi<b>Link</b></div></div>
+      <div class="hd-ttl"><div class="hd-row"><b class="pgn" id="pgn"></b><h1 id="title"></h1></div><span id="sub"></span></div>
+    </div>
+    <div id="page"></div>
+    <div id="ftr"><span><i class="ml-dot" id="fdot"></i><span id="flink"></span></span><span id="fver"></span></div>
+  </div>
+  <div id="toast"></div>
+  <!-- Alerts: red edge flash when damage arrives, amber inward-moving edge bands while a missile is inbound -->
+  <div id="msl"><i></i><i></i><i></i><b class="amsg">Missile inbound</b></div>
+  <!-- Radiation: magenta edge glow with bands moving out from the inside to the edge (the missile animation in reverse) -->
+  <div id="rad"><i></i><i></i><i></i><b class="amsg"><svg class="rad-sym" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-9.6 0a9.6 9.6 0 1 0 19.2 0a9.6 9.6 0 1 0 -19.2 0ZM7.2 12.47L24 41.57A48 48 0 0 1 -24 41.57L-7.2 12.47A14.4 14.4 0 0 0 7.2 12.47ZM-14.4 0L-48 0A48 48 0 0 1 -24 -41.57L-7.2 -12.47A14.4 14.4 0 0 0 -14.4 0ZM7.2 -12.47L24 -41.57A48 48 0 0 1 48 0L14.4 0A14.4 14.4 0 0 0 7.2 -12.47Z"/></svg>Radiation</b></div>
+  <div id="hit"><b class="amsg">Hit</b></div>
+  <div id="boot"><div class="m" id="bm"></div><div class="s" id="bs"></div><div class="bb"><i></i></div><div class="cmd"><span class="tl cur" id="bc"></span></div><div class="t">Establishing connection</div></div>
+  <!-- Mode change (Seated / On foot / EVA): fades the screen to a console line, swaps the page, fades back in -->
+  <div id="death"></div>
+  <div id="xfer"><div class="term" id="xt"></div></div>
+  <!-- Power-up: console boot lines, then a CRT-style line that opens into the start-up screen. Plays once when the app opens. -->
+  <div id="power"><div class="term" id="pt"></div></div><div id="crt"></div>
+  <!-- Start-up screen: plays once when the app opens ("startup" in config.json). Fixed mobiLink colours, not the ship theme. -->
+  <div id="startup">
+    <svg class="su-ring" viewBox="0 0 750 745" aria-hidden="true"><circle class="su-c1" cx="375" cy="290" r="180"/><circle class="su-c2" cx="375" cy="290" r="200"/></svg>
+    <img class="su-mt" src="img/microtech.svg" alt="MicroTech">
+    <!-- mobiLink mark: two rounded-square links, each split in two halves like the mobiGlas ring.
+         The splits sit where the other link passes over, so the links interlock. -->
+    <svg class="su-mark" viewBox="-5.5 -5.5 101 91" aria-hidden="true"><g fill="none" stroke-width="9" stroke-dasharray="77.83 17" stroke-dashoffset="-22.5">
+      <path class="su-l1" d="M20 24h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/>
+      <path class="su-l2" d="M54 0h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/>
+    </g></svg>
+    <div class="su-wm">mobi<b>Link</b></div>
+    <div class="su-tag">Personal safety &amp; awareness system</div>
+    <div class="su-slo">Intelligent connectivity.<br>Enhanced awareness.</div>
+    <ul class="su-chk">
+      <li style="--d:1.0s"><span>Interface initialized</span><em>OK</em></li>
+      <li style="--d:1.45s"><span>mobiGlas connection</span><em>OK</em></li>
+      <li style="--d:1.9s"><span>Personal monitoring</span><em>OK</em></li>
+      <li style="--d:2.35s"><span>Telemetry synchronized</span><em>OK</em></li>
+    </ul>
+    <div class="su-bar"><i></i></div>
+    <div class="su-ver">mobiLink OS / Version <span id="sver"></span></div>
+  </div>
+</div>
+</body>
+</html>

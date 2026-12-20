@@ -1,0 +1,33 @@
+{
+ "note": "Ground vehicles (side-view outlines in Outlines/Ground). Edit by hand: variant = name as the game or spreadsheet would write it, outline = file name in Outlines/Ground without .svg (empty if there is no outline yet), manufacturer = sets the colours. Leave manufacturer empty if unknown.",
+ "ships": [
+  { "variant": "Auxilia", "outline": "Auxilia", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Ballista", "outline": "Ballista", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Ballista Dunestalker", "outline": "Ballista", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Ballista Snowblind", "outline": "Ballista", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Centurion", "outline": "Centurion", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Spartan", "outline": "Spartan", "manufacturer": "Anvil Aerospace" },
+  { "variant": "Cyclone", "outline": "Cyclone", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Cyclone AA", "outline": "Cyclone AA", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Cyclone MT", "outline": "Cyclone MT", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Cyclone RC", "outline": "Cyclone RC", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Cyclone RN", "outline": "Cyclone RN", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Cyclone TR", "outline": "Cyclone TR", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Nova", "outline": "Nova", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Storm", "outline": "Storm", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Storm AA", "outline": "Storm AA", "manufacturer": "Tumbril Land Systems" },
+  { "variant": "Lynx", "outline": "Lynx", "manufacturer": "Roberts Space Industries" },
+  { "variant": "Ursa", "outline": "Ursa", "manufacturer": "Roberts Space Industries" },
+  { "variant": "Ursa Rover", "outline": "Ursa", "manufacturer": "Roberts Space Industries" },
+  { "variant": "Ursa Medivac", "outline": "Ursa", "manufacturer": "Roberts Space Industries" },
+  { "variant": "Ursa Fortuna", "outline": "Ursa", "manufacturer": "Roberts Space Industries" },
+  { "variant": "MDC", "outline": "MDC", "manufacturer": "Greycat Industrial" },
+  { "variant": "MFC", "outline": "", "manufacturer": "Greycat Industrial" },
+  { "variant": "MTC", "outline": "MTC", "manufacturer": "Greycat Industrial" },
+  { "variant": "PTV", "outline": "PTV", "manufacturer": "Greycat Industrial" },
+  { "variant": "ROC", "outline": "ROC", "manufacturer": "Greycat Industrial" },
+  { "variant": "ROC-DS", "outline": "ROC-DS", "manufacturer": "Greycat Industrial" },
+  { "variant": "UTV", "outline": "UTV", "manufacturer": "Greycat Industrial" },
+  { "variant": "SVT", "outline": "SVT", "manufacturer": "" }
+ ]
+}

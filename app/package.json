@@ -1,0 +1,28 @@
+{
+  "name": "sc-mfd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Star Citizen MFD for the Moza AMPCD",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "windowed": "electron . --windowed",
+    "pad": "electron . --pad",
+    "probe": "node tools/probe.js",
+    "outlines": "node tools/clean-outlines.js",
+    "ships": "node tools/build-outline-map.js",
+    "release": "node tools/release.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1"
+  },
+  "allowScripts": {
+    "@grpc/grpc-js@1.14.7": true,
+    "@grpc/proto-loader@0.8.1": true
+  }
+}

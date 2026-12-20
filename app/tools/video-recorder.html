@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>mobiLink video recorder</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Recorder for tools/video.js: draws the latest MFD frame on the left (1080 x 1080) and the caption panel on the right,
+// 30 times a second, and records the canvas with MediaRecorder (MP4 if this Electron can, otherwise WebM).
+const { ipcRenderer } = require("electron");
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const W = 1920, H = 1080, S = 1080, PX = S + 70, PW = W - S - 140;
+let frame = null, cap = { step: "", title: "", text: "" }, capAt = 0, rec = null;
+
+// mobiLink link mark (two interlocking rounded squares), as on the start-up screen.
+const mark = new Image();
+mark.src = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.5 -5.5 101 91"><g fill="none" stroke-width="9" stroke-dasharray="77.83 17" stroke-dashoffset="-22.5">' +
+  '<path stroke="#d6e8f2" d="M20 24h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/>' +
+  '<path stroke="#5fb8dc" d="M54 0h16a20 20 0 0 1 20 20v16a20 20 0 0 1 -20 20h-16a20 20 0 0 1 -20 -20v-16a20 20 0 0 1 20 -20z"/></g></svg>');
+
+// Frames are decoded in the background and can finish out of order: keep only a frame newer than the one shown, or an
+// older frame would flash back for a moment during transitions (seen in the 2026-12-19 video).
+let seqIn = 0, seqShown = 0;
+ipcRenderer.on("frame", async (_e, buf) => {
+  const n = ++seqIn;
+  try {
+    const b = await createImageBitmap(new Blob([buf], { type: "image/jpeg" }));
+    if (n < seqShown) { b.close(); return; }
+    if (frame) frame.close(); frame = b; seqShown = n;
+  } catch (e) {}
+});
+ipcRenderer.on("caption", (_e, c) => { cap = c; capAt = performance.now(); });
+
+// Word wrap for the caption text.
+function wrap(text, x, y, maxW, lh) {
+  for (const para of String(text).split("\n")) {
+    let line = "";
+    for (const w of para.split(" ")) {
+      const t = line ? line + " " + w : w;
+      if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t;
+    }
+    if (line) { g.fillText(line, x, y); y += lh; }
+    y += lh * 0.35;
+  }
+  return y;
+}
+
+function draw() {
+  g.fillStyle = "#04070b"; g.fillRect(0, 0, W, H);
+  if (frame) g.drawImage(frame, 0, 0, S, S);
+  // Panel
+  const grd = g.createLinearGradient(S, 0, W, 0);
+  grd.addColorStop(0, "#071019"); grd.addColorStop(1, "#04070b");
+  g.fillStyle = grd; g.fillRect(S, 0, W - S, H);
+  g.fillStyle = "#1d3a4a"; g.fillRect(S, 0, 2, H);
+  // Brand
+  if (mark.complete) g.drawImage(mark, PX, 70, 80, 72);
+  g.fillStyle = "#d6e8f2"; g.font = "300 56px 'Segoe UI', Arial"; g.textBaseline = "alphabetic";
+  g.fillText("mobi", PX + 100, 128);
+  const mw = g.measureText("mobi").width;
+  g.font = "600 56px 'Segoe UI', Arial"; g.fillText("Link", PX + 100 + mw, 128);
+  g.fillStyle = "#8aa6b8"; g.font = "18px 'Segoe UI', Arial";
+  g.fillText("Star Citizen MFD for the Moza AMPCD", PX + 2, 180);
+  g.fillStyle = "#1d3a4a"; g.fillRect(PX, 210, PW, 1);
+  // Caption, fading in when it changes
+  const a = Math.min(1, (performance.now() - capAt) / 350);
+  g.globalAlpha = a;
+  g.fillStyle = "#5fd3ea"; g.font = "600 20px 'Segoe UI', Arial";
+  g.fillText(String(cap.step || "").toUpperCase().split("").join(String.fromCharCode(8202)), PX, 280);
+  g.fillStyle = "#ffffff"; g.font = "700 46px 'Segoe UI', Arial";
+  let y = wrap(cap.title || "", PX, 340, PW, 54);
+  g.fillStyle = "#c8d8e2"; g.font = "26px 'Segoe UI', Arial";
+  wrap(cap.text || "", PX, y + 26, PW, 38);
+  g.globalAlpha = 1;
+  // Footer
+  g.fillStyle = "#5d7383"; g.font = "16px 'Segoe UI', Arial";
+  g.fillText("Demo data shown. Unofficial fan project — not made, endorsed or", PX, H - 78);
+  g.fillText("supported by Roberts Space Industries or Cloud Imperium Games.", PX, H - 54);
+}
+setInterval(draw, 1000 / 30);
+
+ipcRenderer.on("start", () => {
+  const types = ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  const type = types.find((t) => MediaRecorder.isTypeSupported(t));
+  rec = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 14000000 });
+  rec.ondataavailable = async (e) => { if (e.data && e.data.size) ipcRenderer.send("chunk", new Uint8Array(await e.data.arrayBuffer())); };
+  rec.onstop = () => setTimeout(() => ipcRenderer.send("done"), 500);
+  rec.start(1000);
+  ipcRenderer.send("started", type);
+});
+ipcRenderer.on("stop", () => { if (rec) rec.stop(); });
+</script></body></html>

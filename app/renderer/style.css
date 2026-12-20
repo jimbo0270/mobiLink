@@ -1,0 +1,950 @@
+/* Label positions, measured from the AMPCD button map. Tune these on the real screen:
+   --tin = side inset of the top and bottom label rows (button spacing is 750 minus 2 x tin, divided by 5)
+   --st / --sb = space above the first and below the last button on the left and right columns
+   --gy = height of the GAIN-up arrow (the sixth power arrow) from the top of the safe area */
+:root{--ink:#04070b;--panel:#0d141d;--line:#22303f;--text:#d8e4ee;--dim:#6f8396;--acc:#4fd1e8;--warn:#f2b441;--bad:#ff5a4d;--tin:79.5px;--st:99px;--sb:59px;--gy:724px;--cut:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:800px;height:800px;background:#000;overflow:hidden;color:var(--text);font-family:Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif;user-select:none;cursor:none}
+/* Safe area: L25 R25 T5 B50 -> 750 x 745 */
+#safe{position:absolute;left:25px;top:5px;width:750px;height:745px;background:var(--ink)}
+.os{position:absolute;display:grid}
+#T,#B{left:0;right:0;height:56px;grid-template-columns:repeat(5,1fr);padding:0 var(--tin)}
+#T{top:0}#B{bottom:0}
+#L,#R{top:0;bottom:0;width:108px;grid-template-rows:repeat(5,1fr);padding:var(--st) 0 var(--sb)}
+#L{left:0;--rh:calc((745px - var(--st) - var(--sb))/5)}#R{right:0;--rh:calc((745px - var(--st) - var(--sb))/5)}
+#G{left:0;top:var(--gy);width:108px;transform:translateY(-50%);justify-items:center}
+#G .o::before{display:none}
+.o{position:relative;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;text-transform:uppercase;text-align:center;line-height:1.05}
+.o::before{content:"";position:absolute;background:var(--dim)}
+#T .o::before{top:0;left:50%;width:3px;height:10px}
+#B .o::before{bottom:0;left:50%;width:3px;height:10px}
+#L .o::before{left:0;top:50%;width:10px;height:3px}
+#R .o::before{right:0;top:50%;width:10px;height:3px}
+.o i,.co i{display:inline-block;font-style:normal;padding:4px 10px;color:var(--text);background:transparent;clip-path:var(--cut)}
+.o i svg{display:block}
+.co{position:absolute;left:0;width:108px;text-align:center;transform:translateY(-50%);pointer-events:none;font-size:20px;font-weight:700;text-transform:uppercase}
+.co.on i{background:var(--acc);color:var(--ink)}
+#clock{position:absolute;right:8px;top:12px;z-index:5;font-size:20px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--text)}
+/* Active = reverse type in a mitered (cut-corner) box */
+.o.on i{background:var(--acc);color:var(--ink)}
+.o.danger i{color:var(--bad)}
+.o.arm i{background:var(--bad);color:#fff}
+#c{position:absolute;left:112px;right:112px;top:60px;bottom:60px;display:flex;flex-direction:column;gap:10px}
+/* mobiLink header and footer on the ship and vehicle pages: mark and MicroTech logo in brand colours, the rest in the
+   ship's theme. Same sizes as the On-foot page's own (.ml-hd, .ml-ft). */
+#hdr{flex:none;display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--line);font-family:"Segoe UI",Bahnschrift,Arial,sans-serif}
+#hdr .su-l1{stroke:#d6e8f2;animation:none}#hdr .su-l2{stroke:#5fb8dc;animation:none}
+#hdr .ml-wm{color:var(--text)}
+.hd-ttl{margin-left:auto;text-align:right;min-width:0}
+.hd-ttl h1{font-size:17px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.hd-row{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+/* Page number next to the title (2/6) */
+.pgn{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgn:empty{display:none}
+.hd-ttl span{display:block;font-size:14px;letter-spacing:1px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ftr{flex:none;display:flex;justify-content:space-between;padding-top:5px;border-top:1px solid var(--line);font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+#ftr .ml-ok{color:var(--ok,#6fe0a0)}#ftr .ml-warn{color:var(--warn)}#ftr .ml-bad{color:var(--bad)}
+#page{flex:1;display:grid;gap:10px;min-height:0}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.box h2{font-size:18px;font-weight:400;color:var(--dim)}
+.row{display:flex;align-items:center;gap:12px;font-size:22px}
+.row .k{width:104px;color:var(--dim);font-size:20px}
+.row .v{width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:20px;background:#060a10;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+.big{font-size:60px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.big.xl{font-size:84px}.big.m{font-size:42px}
+.unit{font-size:22px;color:var(--dim);margin-left:6px;font-weight:400}
+.pips{display:flex;gap:4px;flex:1}
+.pips b{flex:1;height:30px;border-radius:2px;background:#060a10;border:1px solid var(--line)}
+.pips b.f{background:var(--acc);border-color:var(--acc)}
+.tag{font-size:20px;padding:2px 10px;border-radius:4px;border:2px solid var(--acc);color:var(--acc)}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+#toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:15;display:none;background:var(--acc);color:var(--ink);font-size:24px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 22px;border-radius:6px;white-space:nowrap}
+#toast.on{display:block}
+#toast.warn{background:var(--warn)}
+/* Boot screen: "bootMs" in config.json (1.5 s, or the theme's own "bootMs"), set as --bootms by boot(). Drawn inside the safe area */
+#boot{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:0 40px}
+#boot.on{display:flex;animation:fadein .3s ease-out both,fadeout .3s ease-in calc(var(--bootms,1.5s) - .3s) forwards}
+/* Straight after the start-up screen: already shown (the start-up screen fades out on top of it) */
+#boot.on.nofadein{animation:fadeout .3s ease-in calc(var(--bootms,1.5s) - .3s) forwards}
+#boot .m{font-size:38px;letter-spacing:4px;text-transform:uppercase;color:var(--acc);font-weight:700}
+#boot .s{font-size:28px;letter-spacing:3px;text-transform:uppercase;color:var(--text)}
+#boot .bb{width:420px;height:8px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
+#boot .bb i{display:block;height:100%;width:0;background:var(--acc)}
+#boot.on .bb i{animation:bootfill calc(var(--bootms,1.5s)*.85) cubic-bezier(.4,0,.2,1) .1s forwards}
+#boot .t{font-size:18px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+#boot .cmd{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:18px;color:var(--acc);opacity:.85;height:24px;margin-top:4px}
+#boot .cmd .tl{display:inline-block;vertical-align:top}
+@keyframes bootfill{to{width:100%}}
+/* Start-up screen (mobiLink): "startupMs" in config.json (4 s), set as --startms, when the app opens, drawn inside the safe area (750 x 745).
+   Its colours are fixed here, not taken from the ship theme. */
+#startup{--su-bg:#060b10;--su-text:#d6e8f2;--su-acc:#5fb8dc;--su-dim:#8aa6b8;--su-line:#1b2834;--su-ok:#7fe3ad;
+  position:absolute;left:0;top:0;right:0;bottom:0;z-index:30;background:var(--su-bg);display:none;overflow:hidden;color:var(--su-text);font-family:"Segoe UI",Bahnschrift,Arial,sans-serif}
+#startup.on{display:block;animation:suio var(--startms,4s) linear forwards}
+#startup>*{position:absolute;animation:sufade .5s ease-out both;animation-delay:var(--d,0s)}
+.su-ring{left:0;top:0;width:750px;height:745px;fill:none}
+.su-c1{stroke:var(--su-line);stroke-width:2}
+.su-c2{stroke:#2a3c4b;stroke-width:3;stroke-linecap:round;stroke-dasharray:0 10;transform-origin:375px 290px;animation:suspin 24s linear infinite}
+.su-mt{left:225px;top:26px;width:300px}
+.su-mark{left:315px;top:142px;width:120px;--d:.15s}
+.su-l1{stroke:var(--su-text);animation:sulinkl .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.su-l2{stroke:var(--su-acc);animation:sulinkr .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.su-wm{left:0;right:0;top:252px;text-align:center;font-size:96px;font-weight:300;line-height:1.1;letter-spacing:-1px;--d:.45s}
+.su-wm b{font-weight:600}
+.su-tag{left:0;right:0;top:384px;text-align:center;font-size:17px;letter-spacing:4px;text-transform:uppercase;color:var(--su-acc);--d:.65s}
+.su-slo{left:0;right:0;top:488px;text-align:center;font-size:27px;line-height:36px;color:var(--su-text);--d:.85s}
+.su-chk{left:90px;right:90px;top:580px;list-style:none;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:17px;letter-spacing:1px;text-transform:uppercase;color:var(--su-dim);animation:none}
+.su-chk li{display:flex;justify-content:space-between;height:26px;align-items:center;animation:sufade .25s ease-out both;animation-delay:var(--d)}
+.su-chk em{font-style:normal;color:var(--su-ok);animation:sufade .15s ease-out both;animation-delay:calc(var(--d) + .3s)}
+.su-bar{left:90px;right:90px;top:694px;height:5px;background:var(--su-line);border-radius:3px;overflow:hidden;--d:.9s}
+.su-bar i{display:block;height:100%;width:0;background:var(--su-ok);animation:sufill 2.1s cubic-bezier(.4,0,.2,1) 1s forwards}
+.su-ver{left:0;right:0;top:710px;text-align:center;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#5d7383;--d:.9s}
+@keyframes suio{0%{opacity:0}5%{opacity:1}89%{opacity:1}100%{opacity:0}}
+#startup.on.crt{animation:suio var(--startms,4s) linear forwards,crton .55s ease-out both}
+@keyframes crton{0%{clip-path:inset(50% 0 50% 0);filter:brightness(3)}25%{clip-path:inset(49.6% 0 49.6% 0);filter:brightness(3)}100%{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+@keyframes sufade{from{opacity:0}to{opacity:1}}
+@keyframes sufill{to{width:100%}}
+@keyframes suspin{to{transform:rotate(360deg)}}
+@keyframes sulinkl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes sulinkr{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+/* Hull and shield gauge (Ship page) */
+.gbox{min-height:0}
+.gauge{flex:1;min-height:0;display:flex;align-items:center;gap:16px}
+.gauge-svg{height:100%;max-width:62%;aspect-ratio:1;flex:none;display:block}
+.g-hull-bg{fill:var(--dim);opacity:.28}
+.g-hull.g-ok{fill:var(--acc)}.g-hull.g-warn{fill:var(--warn)}.g-hull.g-bad{fill:var(--bad)}
+.g-track{fill:none;stroke:var(--line);stroke-width:12}
+.g-shield{fill:none;stroke-width:12}
+.g-shield.g-ok{stroke:var(--acc)}.g-shield.g-warn{stroke:var(--warn)}.g-shield.g-bad{stroke:var(--bad)}
+/* Quantum travel (gauge.js quantum()): coloured streaks rushing past from nose to tail. Delays are set per element from
+   the clock so a redraw doesn't restart them. */
+.qt-streak{opacity:0;animation:qtStreak 1s linear infinite}
+@keyframes qtStreak{0%{transform:translateY(-150px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(430px);opacity:0}}
+.qt-far{opacity:.7}                                                   /* distant: behind the ship, dimmer */
+.qt-near{filter:drop-shadow(0 0 3px rgba(255,255,255,.5))}            /* close: over the ship, with a little glow */
+.qt-on .g-hull-bg{filter:drop-shadow(0 0 10px var(--acc))}
+.gside{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+/* Altitude gauge (gauge.js altTape): its own column right of the Hull and Fuel boxes, as tall as both, only while the
+   game sends altitude. Theme colours; only the pointer and level line use --cmp (the complement of the accent, or the
+   theme's own "alt"). The fill changes colour near the ground: accent, then yellow (z1, <15,000 ft), amber (z2, <10,000),
+   red (z3, <5,000). */
+.sp-main{display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto;gap:10px;min-height:0}
+.sp-main.has-alt{grid-template-columns:1fr auto}
+.altbox{grid-column:2;grid-row:1/var(--alt-rows,span 2);padding:10px 8px;align-items:center;justify-content:center;min-height:0}
+.alt-svg{height:100%;width:auto;aspect-ratio:96/444;display:block;min-height:0}
+.alt-k{font-size:16px;fill:var(--dim);text-anchor:middle;letter-spacing:3px}
+.alt-v{font-size:19px;font-weight:700;fill:var(--text);text-anchor:middle;font-variant-numeric:tabular-nums}
+.alt-u{font-size:11px;font-weight:400;fill:var(--dim)}
+.alt-track{fill:#05080c;stroke:var(--line);stroke-width:1.5}
+.alt-fill{fill:var(--acc);opacity:.9}
+.alt-fill.alt-z1{fill:#e8dc4a}.alt-fill.alt-z2{fill:var(--warn)}.alt-fill.alt-z3{fill:var(--bad)}
+.alt-zm{stroke-width:2}.alt-zm.alt-z1{stroke:#e8dc4a}.alt-zm.alt-z2{stroke:var(--warn)}.alt-zm.alt-z3{stroke:var(--bad)}
+.alt-tick{stroke:var(--dim);stroke-width:1.5}
+.alt-l{font-size:11px;fill:var(--dim)}
+.alt-ptr{fill:var(--cmp)}
+.alt-lvl{stroke:var(--cmp);stroke-width:2.5}
+.alt-s{font-size:13px;fill:var(--text);text-anchor:middle;font-variant-numeric:tabular-nums}
+.alt-s.alt-dn{fill:var(--warn)}
+/* Flight indicator grid at the bottom of the Ship page (mfd.js flightGrid): 4 columns of IFCS flags + master mode */
+.fbox{padding:8px 10px}
+.fgrid{--ok:#6fe0a0;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:6px}
+.fc{display:flex;align-items:center;justify-content:center;height:30px;font-size:16px;font-weight:700;letter-spacing:1px;
+  border:2px solid var(--line);border-radius:4px;color:var(--dim)}
+.fc.i-on{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.fc.i-armed{color:var(--ok);border-color:var(--ok);border-style:dashed}
+.fc.i-warn{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.fc.i-none{opacity:.45}
+.fc.fmm{grid-column:5;grid-row:1/span 2;height:auto;flex-direction:column;gap:0;font-size:24px;line-height:1.05}
+.fc.fmm small{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.fc.spool{animation:spool .5s steps(1) infinite}
+.gk{font-size:18px;color:var(--dim)}
+.gv.g-warn{color:var(--warn)}.gv.g-bad{color:var(--bad)}.gv.g-none{color:var(--dim)}
+.gnote{font-size:16px;color:var(--warn)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.srow span{color:var(--dim)}.srow b{font-size:26px;font-variant-numeric:tabular-nums}
+/* Personal pages: On foot and EVA (renderer/person.js). Fixed status colours, close to the mobiGlas look. */
+.pp{--pl:#8acddd;--pk:#a3c5cf;--pg:#70deb0;--pv:#b4e2eb;--pline:#36525e;--ptrack:#1c2c35;height:100%;min-height:0;display:flex;flex-direction:column;gap:14px;font-family:Consolas,"Cascadia Mono","Courier New",monospace}
+.pp-ok{color:var(--pg)}.pp-warn{color:var(--warn)}.pp-bad{color:var(--bad)}.pp-none{color:var(--dim)}
+.pu{font-size:.55em;margin-left:4px;font-weight:400}
+.pbar{height:18px;background:var(--ptrack);border:1px solid var(--pline)}
+.pbar i{display:block;height:100%;background:currentColor}
+.pcap{font-size:16px;color:#849ba6;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.phk{font-size:17px;color:var(--pl);text-transform:uppercase;letter-spacing:1px}
+.ps>span{display:block;font-size:16px;color:var(--pl);text-transform:uppercase;letter-spacing:1px}
+.ps b{font-size:26px;color:var(--pv);font-weight:700}
+.ps.r{display:flex;justify-content:space-between;align-items:baseline}
+.ps.r>span{display:inline}.ps.r b{font-size:22px}
+.pwarn{flex:none;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,#000);color:var(--warn);text-align:center;font-size:18px;padding:8px;text-transform:uppercase;letter-spacing:1px;border-radius:2px}
+.pwarn.off{visibility:hidden}
+/* Body figure: each part coloured by its own value; grey-blue when there is no data */
+.pfig{display:block;width:100%;flex:1;min-height:0}
+.pf path,.pf rect{stroke-width:1.5;stroke-linejoin:round}
+.pf-none{fill:#1c343d;stroke:#80c6d5}
+.pf-ok{fill:color-mix(in srgb,var(--pg) 35%,#0a1319);stroke:var(--pg)}
+.pf-warn{fill:color-mix(in srgb,var(--warn) 40%,#0a1319);stroke:var(--warn)}
+.pf-bad{fill:color-mix(in srgb,var(--bad) 45%,#0a1319);stroke:var(--bad)}
+.pf-pack{fill:#11232c;stroke:#7eb4c4;stroke-width:1.2;stroke-dasharray:4 3}
+.pf-visor{fill:#345564;stroke:#7eb4c4;stroke-width:1.2}
+.pf-panel{fill:#0b171e;stroke:#7eb4c4;stroke-width:1.2}
+.pf-led{fill:var(--pg)}
+/* EVA */
+.pe-top{flex:1;min-height:0;display:flex;gap:16px}
+.pe-o2{width:250px;flex:none;display:flex;flex-direction:column;align-items:center}
+.pring{display:block;width:240px;height:240px;flex:none}
+.pr-track{fill:#101f27;stroke:#263e48;stroke-width:12}
+.pr-fill{fill:none;stroke:currentColor;stroke-width:12}
+.pr-tick{stroke:#52717c;stroke-width:1.5}
+.pr-k{font-size:16px;fill:var(--pl);text-anchor:middle;letter-spacing:1px}
+.pr-v{font-size:54px;font-weight:700;fill:currentColor;text-anchor:middle}
+.pr-u{font-size:22px}
+.pr-s{font-size:15px;fill:currentColor;text-anchor:middle;letter-spacing:1px}
+.pr-n{font-size:14px;fill:var(--pk);text-anchor:middle}
+.pe-o2 .phk{margin-top:6px}
+.pe-hr{font-size:34px;font-weight:700}
+.pe-suit{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px}
+.pe-bot{flex:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--pline);padding-top:12px}
+.pe-bars{display:flex;flex-direction:column;justify-content:space-around;gap:12px;padding-right:14px;border-right:1px solid var(--pline)}
+.pbr{display:grid;grid-template-columns:96px 1fr 62px;align-items:center;gap:8px}
+.pbr span{font-size:15px;color:var(--pk);text-transform:uppercase}
+.pbr b{font-size:20px;font-weight:700;text-align:right}
+.pbr .pbar{height:14px}
+.pe-env{display:flex;flex-direction:column;gap:8px;padding-left:14px}
+/* Console text that types itself out (power-up, mode changes, ship boot). --n characters, typed over --t after --d. */
+.term{position:absolute;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:20px;line-height:32px;color:#7fe3ad;letter-spacing:0}
+.tl{white-space:pre;overflow:hidden;width:0;animation:type var(--t,.2s) steps(var(--n,10)) var(--d,0s) forwards}
+.tl.cur::after{content:"_";animation:blink .5s steps(1) infinite}
+@keyframes type{to{width:calc(var(--n,10) * 1ch)}}
+@keyframes blink{50%{opacity:0}}
+/* Mode change overlay (below the ship boot screen, so a boot screen can fade in over it) */
+#xfer{position:absolute;left:0;top:0;right:0;bottom:0;z-index:19;background:var(--ink);display:none}
+#xfer.on{display:block;animation:fadein .22s ease-out both}
+#xfer.on.out{animation:fadeout .32s ease-in forwards}
+#xfer .term{left:110px;right:110px;top:330px}
+/* Power-up: black console, then a bright line that opens into the start-up screen */
+#power{position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;background:#000;display:none}
+#power.on{display:block}
+#power .term{left:50px;right:50px;top:50px}
+/* While the start-up screen opens, the black backdrop drops just below it (start-up is z-index 30), and the bright line sits on top */
+#power.crt{z-index:29}
+#power.crt .term{display:none}
+#crt{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:41;background:#e8fbff;box-shadow:0 0 18px 4px #9fe8ff;display:none;pointer-events:none}
+#crt.on{display:block;animation:crtline .55s ease-out forwards}
+@keyframes crtline{0%{transform:scaleX(0);opacity:1}25%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(60);opacity:0}}
+/* Hit and missile alerts: a glow at the outer edge of the safe area that fades out 65 px in (--e; 80 px for major), plus a label near the top.
+   Above the pages but under the button labels (so they stay readable); boot and start-up screens cover them.
+   Red is --bad (same on every theme), amber is --warn. */
+.os{z-index:3}
+#hit,#msl{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;display:none;--e:65px}
+#hit.major,#msl.major{--e:80px}
+#hit,#msl::before{background:linear-gradient(to right,var(--c),transparent var(--e)),linear-gradient(to left,var(--c),transparent var(--e)),
+    linear-gradient(to bottom,var(--c),transparent var(--e)),linear-gradient(to top,var(--c),transparent var(--e))}
+#hit{--c:var(--bad)}
+#hit.on{display:block;animation:hitflash .9s ease-out forwards}
+#hit.on.major{animation:hitflash2 1.3s ease-out forwards}
+@keyframes hitflash{0%{opacity:0}8%{opacity:1}30%{opacity:.25}45%{opacity:1}100%{opacity:0}}
+@keyframes hitflash2{0%{opacity:0}6%{opacity:1}20%{opacity:.2}32%{opacity:1}46%{opacity:.2}58%{opacity:1}100%{opacity:0}}
+/* Missile: the edge glow pulses, and three amber bands keep moving in from the edge to --e, like something closing in */
+#msl{--c:var(--warn);--t:.9s}
+#msl::before{content:"";position:absolute;inset:0}
+#msl.on{display:block}
+#msl.on::before{animation:mslglow calc(var(--t)*1.2) ease-in-out infinite alternate}
+#msl.on.major{--t:.5s}
+#msl i{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--c),inset 0 0 10px 2px var(--c);opacity:0}
+#msl.on i{animation:mslin var(--t) linear infinite}
+#msl.on i:nth-child(2){animation-delay:calc(var(--t)/3)}
+#msl.on i:nth-child(3){animation-delay:calc(var(--t)*2/3)}
+@keyframes mslglow{from{opacity:.45}to{opacity:1}}
+@keyframes mslin{0%{inset:0;opacity:.95}100%{inset:var(--e);opacity:0}}
+/* Alert labels, centred just below the top button row. HIT flashes with its glow; MISSILE INBOUND blinks while it lasts.
+   Cut-corner boxes like an active button. HIT is drawn over MISSILE INBOUND if both happen at once. */
+.amsg{position:absolute;left:50%;top:89px;transform:translateX(-50%);font-size:52px;line-height:1.1;font-weight:700;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;padding:10px 36px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#hit .amsg{background:var(--bad);color:#fff}
+/* MISSILE INBOUND blinks between reverse type (amber box) and positive type (amber text on dark), so it never goes see-through */
+#msl .amsg{background:var(--warn);color:var(--ink);animation:mslblink calc(var(--t)*1.1) steps(1) infinite}
+@keyframes mslblink{0%{background:var(--warn);color:var(--ink);box-shadow:none}55%{background:var(--ink);color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn)}}
+/* Radiation (S.actor.env.radiation, any mode): magenta, the missile animation in reverse. The edge glow pulses and three
+   bands start --e in and spread outward to the edge, like something radiating out. Faster and deeper when major (Severe). */
+#rad{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;display:none;--e:65px;--c:#ff2bd6;--t:1.1s}
+#rad.major{--e:80px;--t:.6s}
+#rad::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--c),transparent var(--e)),linear-gradient(to left,var(--c),transparent var(--e)),
+    linear-gradient(to bottom,var(--c),transparent var(--e)),linear-gradient(to top,var(--c),transparent var(--e))}
+#rad.on{display:block}
+#rad.on::before{animation:mslglow calc(var(--t)*1.2) ease-in-out infinite alternate}
+#rad i{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--c),inset 0 0 10px 2px var(--c);opacity:0}
+#rad.on i{animation:radout var(--t) linear infinite}
+#rad.on i:nth-child(2){animation-delay:calc(var(--t)/3)}
+#rad.on i:nth-child(3){animation-delay:calc(var(--t)*2/3)}
+@keyframes radout{0%{inset:var(--e);opacity:0}100%{inset:0;opacity:.95}}
+#rad .amsg{display:flex;align-items:center;gap:16px;background:var(--c);color:#16001a;animation:radblink calc(var(--t)*1.1) steps(1) infinite}
+.rad-sym{width:54px;height:54px;flex:none;fill:currentColor}
+@keyframes radblink{0%{background:var(--c);color:#16001a;box-shadow:none}55%{background:#16001a;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}}
+/* Labels stack when alerts overlap: MISSILE INBOUND first, then RADIATION, then HIT */
+#msl.on ~ #rad .amsg,#msl.on ~ #hit .amsg,#rad.on ~ #hit .amsg{top:176px}
+#msl.on ~ #rad.on ~ #hit .amsg{top:263px}
+/* Flight indicators above the hull gauge (Ship page) */
+.frow{display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0}
+#page>*{min-width:0} /* a wide row must never stretch the page past its edges */
+.frow+.frow{margin-top:-4px}
+/* Off = plain light text; on = green in a rounded outline; dashed = switched on but not working right now. Green is fixed (--ok), like warn and bad. */
+.ind{--ok:#6fe0a0;display:inline-block;font-size:18px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border:2px solid transparent;border-radius:999px;color:var(--text)}
+.ind.i-on{color:var(--ok);border-color:var(--ok)}
+.ind.i-armed{color:var(--ok);border-color:var(--ok);border-style:dashed}
+.ind.i-warn{color:var(--warn);border-color:var(--warn)}
+.ind.i-off{color:var(--text)}
+.ind.i-none{color:var(--dim);opacity:.5}
+.mm{display:inline-flex;gap:0}
+.ind.spool{animation:spool .5s steps(1) infinite}
+@keyframes spool{50%{border-color:transparent}}
+/* Ground vehicle page (renderer/ground.js): side-view hull gauge with fuel, speedometer (mph), heading strip */
+.gvh{gap:4px}
+.gvh-top{display:flex;align-items:baseline;gap:12px}
+.gvh-v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.gvh-v .unit{font-size:16px}
+.gvh-fuel{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:18px}
+.gvh-fuel .bar{width:110px;flex:none;height:14px}
+.gside-svg{display:block;width:100%;height:132px}
+/* Speedometer (big) and heading strip (small) */
+.gvd{min-height:0;padding:8px 12px;gap:8px;align-items:stretch}
+.sp-wrap{flex:1;min-height:0;display:flex;justify-content:center}
+.sp{display:block;height:100%;max-width:100%;aspect-ratio:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.sp-rim{fill:none;stroke:#000;stroke-opacity:.6;stroke-width:2}
+.sp-band{fill:none;stroke-width:7}
+.sp-g{stroke:#37c96b}.sp-y{stroke:#f2b441}.sp-r{stroke:#ff4b3a}
+.sp-val{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round}
+.sp-tick{stroke:#aab6c1;stroke-width:1.2}
+.sp-tick.mj{stroke:#f4f8fb;stroke-width:3}
+.sp-lab{font-size:17px;font-weight:700;fill:#f4f8fb;text-anchor:middle;font-variant-numeric:tabular-nums}
+.sp-unit{font-size:12px;letter-spacing:3px;fill:#8d99a4;text-anchor:middle}
+.sp-win{fill:#03060a;stroke:#2b3540;stroke-width:1.5}
+.sp-v{font-size:28px;font-weight:700;fill:var(--acc);text-anchor:middle;font-variant-numeric:tabular-nums}
+.sp-v.none{fill:#5d6872}
+.sp-s{font-size:12px;fill:#8d99a4;text-anchor:middle;font-variant-numeric:tabular-nums}
+.sp-needle{transform-origin:120px 120px;animation:spneedle .45s cubic-bezier(.3,.7,.3,1) both}
+@keyframes spneedle{from{transform:rotate(var(--from))}to{transform:rotate(var(--to))}}
+.sp-ndl-glow{fill:#ff2d1a;opacity:.7}
+.hdg{display:block;flex:none;width:100%;height:42px}
+.hdg-bg{fill:#05090d;stroke:var(--line);stroke-width:1.5}
+.hdg-t{stroke:var(--dim);stroke-width:1.5}.hdg-t.mj{stroke:var(--text);stroke-width:2}
+.hdg-l{font-size:12px;fill:var(--dim);text-anchor:middle;font-variant-numeric:tabular-nums}
+.hdg-l.pt{font-size:14px;font-weight:700;fill:var(--text)}.hdg-l.n{fill:var(--acc)}
+.hdg-tape.none{opacity:.35}
+.hdg-box{fill:var(--panel);stroke:var(--acc);stroke-width:1.5}
+.hdg-v{font-size:18px;font-weight:700;fill:var(--text);text-anchor:middle;font-variant-numeric:tabular-nums}
+.hdg-v.none{fill:var(--dim)}
+.hdg-m{fill:var(--acc)}
+/* On-foot page, mobiLink style (renderer/person.js footPage). Fixed mobiLink colours like the start-up screen, not the ship theme.
+   The page brings its own header and footer, so #c.brand hides the usual title line. */
+#c.brand{gap:0}
+#c.brand #hdr,#c.brand #ftr{display:none}
+.ml{--su-text:#d6e8f2;--su-acc:#5fb8dc;--mc:#5fd3ea;--mt:#d6e8f2;--md:#8aa6b8;--mline:#1d3a4a;--mg:#6fe0a0;
+  height:100%;min-height:0;display:flex;flex-direction:column;gap:6px;color:var(--mt);font-family:"Segoe UI",Bahnschrift,Arial,sans-serif}
+.ml .su-l1{stroke:var(--su-text);animation:none}.ml .su-l2{stroke:var(--su-acc);animation:none} /* no slide-in: the page is redrawn every second */
+.ml-hd{flex:none;display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--mline)}
+.ml-mark{width:44px;flex:none;display:block}
+.ml-brand{display:flex;flex-direction:column;gap:1px}
+.ml-mt{width:92px;display:block}
+.ml-wm{font-size:30px;font-weight:300;line-height:1;letter-spacing:-.5px}
+.ml-wm b{font-weight:600}
+.ml-ttl{margin-left:auto;text-align:right}
+.ml-ttl b{display:block;font-size:17px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--mc)}
+.ml-ttl span{font-size:11px;letter-spacing:1px;color:var(--md)}
+.ml-main{flex:1;min-height:0;display:grid;grid-template-columns:134px 1fr 134px;gap:8px}
+.ml-col{display:flex;flex-direction:column;gap:5px;min-height:0}
+.ml-col h3{flex:none;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mc);border-bottom:1px solid var(--mline);padding-bottom:2px}
+.ml-card{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:3px 8px;background:rgba(10,30,41,.75);border:1px solid var(--mline);border-radius:4px}
+.ml-card.alert{border-color:var(--bad);animation:mlalert 1s steps(1) infinite}
+@keyframes mlalert{50%{background:color-mix(in srgb,var(--bad) 22%,#000)}}
+.ml-k{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--md);white-space:nowrap}
+.ml-ic{width:15px;height:15px;flex:none;fill:none;stroke:var(--mc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ml-v{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--mt);white-space:nowrap}
+.ml-sm{font-size:15px}
+.ml-ok{color:var(--mg)}.ml-warn{color:var(--warn)}.ml-bad{color:var(--bad)}.ml-none{color:var(--md)}
+.ml-v.ml-ok{color:var(--mt)}
+.ml-bar{height:7px;background:#0b1e29;border:1px solid var(--mline);border-radius:1px;overflow:hidden}
+.ml-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px)}
+.ml-n{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.ml-ecg{display:block;width:100%;height:18px;overflow:hidden}
+.ml-ecg path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ml-ecg-run{animation:ecgrun var(--beat) linear var(--del) infinite}
+@keyframes ecgrun{to{transform:translateX(-40px)}}
+.ml-ft{flex:none;display:flex;justify-content:space-between;padding-top:5px;border-top:1px solid var(--mline);font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--md)}
+.ml-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:0}
+/* Anatomy figure: the concept picture (img/anatomy.png, 380 x 925) with light effects over it in the same coordinates.
+   Animations use --beat (one heartbeat) and --del (where in the beat to start). Edges fade out so the picture blends into the page. */
+/* Middle column: the figure at 83% of the column height, the hazard panel under it */
+.ml-mid{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.ml-fig{flex:0 0 83%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.ml-hz{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px}
+.ml-hz h3{flex:none;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mc);border-bottom:1px solid var(--mline);padding-bottom:2px}
+.ml-hzr{flex:1;min-height:0;display:flex;align-items:center;gap:6px;padding:0 8px;
+  background:rgba(10,30,41,.75);border:1px solid var(--mline);border-left-width:4px;border-radius:3px;white-space:nowrap}
+.hz-k{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--md)}
+.hz-s{margin-left:auto;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.hz-ok{border-left-color:var(--mg)}.hz-ok .hz-s{color:var(--mg)}
+.hz-none{border-left-color:var(--mline)}.hz-none .hz-s{color:var(--md)}
+.hz-warn{border-color:var(--warn)}.hz-warn .hz-s{color:var(--warn)}
+.hz-bad{border-color:var(--bad);animation:mlalert 1s steps(1) infinite}.hz-bad .hz-s{color:var(--bad)}
+.ml-card.caution{border-color:var(--warn)}
+.an{position:relative;height:100%;max-width:100%;aspect-ratio:380/925;isolation:isolate;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.an-img,.an-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Tint, heat and sweep layers stay inside the body (img/anatomy-mask.png, made by tools/make-anatomy-mask.js) */
+.an-tint,.an-heat,.an-sweep{-webkit-mask:var(--an-mask) 0 0/100% 100% no-repeat;mask:var(--an-mask) 0 0/100% 100% no-repeat}
+.an-tint{mix-blend-mode:color}
+.an-z{fill:transparent}
+.an-z.z-warn{fill:var(--warn);opacity:.85}.an-z.z-bad{fill:var(--bad);opacity:.9}
+.an-o2.o2-warn{fill:var(--warn);opacity:.7}.an-o2.o2-bad{fill:var(--bad);opacity:.8}
+.an-heat{mix-blend-mode:soft-light}.an-heat .hot{fill:#ff3b1f}.an-heat .cold{fill:#1f8bff}
+.an-sweep{mix-blend-mode:screen}
+.an-empty{fill:#02080d;opacity:.72}
+.an-lvl{stroke:#9ff0ff;stroke-width:1.2;opacity:.9}
+.an-lvl.o2-warn{stroke:var(--warn)}.an-lvl.o2-bad{stroke:var(--bad)}
+.an-heart{mix-blend-mode:screen;opacity:0;animation:anglow var(--beat) ease-out var(--del) infinite}
+@keyframes anglow{0%{opacity:.05}8%{opacity:.95}18%{opacity:.25}28%{opacity:.7}45%,100%{opacity:.05}}
+.an-flow{mix-blend-mode:screen}
+.an-pulse{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:2.5 47.5;stroke-dashoffset:50;animation:anflow var(--beat) linear var(--del) infinite}
+/* Pulses show the oxygen level: warm white when good, violet when low, blue when critical */
+.o2-ok .an-pulse,.o2-none .an-pulse{stroke:#ffd6c8}.o2-warn .an-pulse{stroke:#d8a6ff}.o2-bad .an-pulse{stroke:#9fb4ff}
+@keyframes anflow{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+.an.still .an-pulse,.an.still .an-heart{display:none}
+.an-scan{opacity:.35;animation:anscan 5s linear infinite}
+/* Spacesuit figure on the EVA page (person.js suit()): same frame and size as the anatomy figure. */
+.sv-grid{opacity:.22}
+.sv-hud{fill:none;stroke:#3f9cc4;stroke-width:2;opacity:.45}.sv-hud.thin{stroke-width:1.5;opacity:.35}
+.sv-z{fill:transparent}.sv-z.z-warn{fill:var(--warn);opacity:.45}.sv-z.z-bad{fill:var(--bad);opacity:.65}
+.sv-ln{fill:none;stroke:#8fdcff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.sv-hose{fill:none;stroke:#5fb8dc;stroke-width:5;stroke-linecap:round;opacity:.55}
+.sv-unit{fill:#0b2438;stroke:#8fdcff;stroke-width:1.6}
+.sv-o2bg{fill:#06141f;stroke:#2a6d8f;stroke-width:1}
+.sv-o2.o2-ok,.sv-o2.o2-none{fill:#5fd3ea}.sv-o2.o2-warn{fill:var(--warn)}.sv-o2.o2-bad{fill:var(--bad)}
+.sv-t{font:600 11px "Segoe UI",Arial,sans-serif;fill:#8fdcff;text-anchor:middle;letter-spacing:1px}
+.sv-led{fill:#6fe0a0;opacity:.85}
+.sv-led.beat{fill:#ff7a5c;animation:svbeat var(--beat) ease-out var(--del) infinite}
+@keyframes svbeat{0%{opacity:.2}8%{opacity:1}30%,100%{opacity:.2}}
+.an.still .sv-led.beat{animation:none;opacity:.3}
+.sv-dome{stroke:none}
+.sv-visor{stroke:#bff3ff;stroke-width:1.2;stroke-opacity:.7}
+.sv-shine{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
+.sv-rim{fill:none;stroke-width:5;stroke:#5fd3ea;opacity:.7}.sv-rim.line{stroke-width:2;opacity:1}
+.sv-rim.o2-warn{stroke:var(--warn)}.sv-rim.o2-bad{stroke:var(--bad)}
+@keyframes anscan{from{transform:translateY(0)}to{transform:translateY(985px)}}
+
+/* ---- Death screen (#death, built by death.js; user 2026-12-19). Fixed colours. Over everything but the start-up screen. ---- */
+#death{--dr:#ff4545;--dt:#e9d6d6;--dq:#4fe6ff;--dg:#7fe3ad;--dd:#7d8c96;--dl:#26323c;
+  position:absolute;left:0;top:0;right:0;bottom:0;z-index:25;display:none;overflow:hidden;color:var(--dt);
+  background:radial-gradient(ellipse at 50% 38%,#1a0708 0%,#07080b 62%,#030405 100%);font-family:"Segoe UI",Bahnschrift,Arial,sans-serif}
+#death.on{display:block;animation:fadein .4s ease-out both}
+#death.on.out{animation:fadeout .5s ease-in forwards}
+#death::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(255,40,40,.55) 100%);opacity:0;animation:dxflash 1.6s ease-out both;pointer-events:none}
+@keyframes dxflash{0%{opacity:0}10%{opacity:1}100%{opacity:.18}}
+@keyframes dxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dxfade{from{opacity:0}to{opacity:1}}
+@keyframes dxfatal{0%{opacity:0}1%{opacity:1}16%{opacity:0}33%{opacity:1}50%{opacity:0}66%,100%{opacity:1}}
+@keyframes dxdraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes dxflow{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+@keyframes dxsrc{to{opacity:.35}}
+@keyframes dxsrcc{to{stroke:var(--dr);fill:var(--dr)}}
+@keyframes dxpulse{50%{opacity:.25}}
+@keyframes dxglow{from{opacity:.12}to{opacity:.55}}
+.dx-skull{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:500px;height:525px;color:#ff5a5a;opacity:0;animation:dxskull 2s ease-out .1s forwards}
+@keyframes dxskull{to{opacity:.075}}
+.dx-top{position:absolute;left:25px;right:25px;top:20px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dx-rod{width:96px;height:96px;animation:dxin .6s ease-out .2s both}
+.dx-rod{filter:drop-shadow(0 0 10px rgba(60,110,255,.45))}
+.dx-star-rim rect{fill:none;stroke:#2c55e8;stroke-width:12;stroke-linejoin:miter}
+.dx-star-edge rect{fill:none;stroke:#fff;stroke-width:7;stroke-linejoin:miter}
+.dx-star rect{fill:#1f45d8}
+.dx-staff{fill:#fff;stroke:#1f45d8;stroke-width:1.4}
+.dx-snake-o{fill:none;stroke:#1f45d8;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.dx-snake{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.dx-head{fill:#fff;stroke:#1f45d8;stroke-width:1.4}
+.dx-cap{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dd);animation:dxfade .4s .3s both}
+.dx-fatal{font-size:46px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--dr);text-shadow:0 0 18px rgba(255,69,69,.55);line-height:1.1;margin-top:4px;
+  animation:dxfatal 1.5s .5s both;animation-timing-function:steps(1,end)}
+.dx-term{font-size:22px;letter-spacing:7px;text-transform:uppercase;color:var(--dt);animation:dxin .4s ease-out 1s both}
+.dx-vit{display:flex;align-items:center;gap:14px;margin-top:6px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dr);animation:dxfade .3s 1.2s both}
+.dx-ecg{width:520px;height:46px}
+.dx-ecg-grid{stroke:#3a1416;stroke-width:1;stroke-dasharray:2 6}
+.dx-ecg-line{fill:none;stroke:var(--dr);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(255,69,69,.8));animation:dxdraw 1.6s linear 1.2s forwards}
+.dx-low{position:absolute;left:50px;right:50px;top:318px;display:flex;flex-direction:column;align-items:center;gap:7px;border-top:1px solid var(--dl);padding-top:12px}
+/* MicroTech / mobiLink branding: top left, and a footer like the On-foot page's */
+.dx-brand{position:absolute;left:42px;top:22px;display:flex;align-items:center;gap:10px;animation:dxfade .5s .2s both}
+.dx-brand .su-l1{stroke:#d6e8f2;animation:none}.dx-brand .su-l2{stroke:#5fb8dc;animation:none}
+.dx-brand .ml-wm{color:#d6e8f2}
+.dx-ft{position:absolute;left:42px;right:42px;top:722px;display:flex;justify-content:space-between;padding-top:5px;border-top:1px solid var(--dl);
+  font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dd);animation:dxfade .5s .2s both}
+.dx-ql{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dq);text-shadow:0 0 14px rgba(79,230,255,.45);animation:dxin .4s ease-out 2.8s both}
+.dx-cmd{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;color:var(--dg);opacity:.85;animation:dxfade .3s 3.3s both}
+.dx-link{width:680px;height:136px;animation:dxfade .5s 3.6s both;overflow:visible}
+.dx-strand{fill:none;stroke:var(--dq);stroke-width:2;stroke-dasharray:8 6;opacity:.75;animation:dxflow .9s linear infinite}
+.dx-strand2{stroke:#b98cff;opacity:.6}
+.dx-pk{fill:#eaffff;filter:drop-shadow(0 0 5px #4fe6ff)}
+.dx-src{animation:dxsrc 7s linear 4s forwards}
+.dx-src-ring{fill:rgba(79,230,255,.06);stroke:var(--dq);stroke-width:2;animation:dxsrcr 7s linear 4s forwards}
+@keyframes dxsrcr{to{stroke:var(--dr);fill:rgba(255,69,69,.06)}}
+.dx-src-fig{fill:var(--dq);opacity:.9;animation:dxsrcc 7s linear 4s forwards}
+.dx-sph{fill:rgba(79,230,255,.1);stroke:var(--dq);stroke-width:2}
+.dx-sph-l{fill:none;stroke:var(--dq);stroke-width:1;opacity:.55}
+.dx-sph-glow{fill:var(--dq);opacity:.12;filter:blur(10px);animation:dxglow 1.2s ease-in-out 4s infinite alternate}
+.dx-orb{fill:none;stroke:#b98cff;stroke-width:1.2;opacity:.7}
+.dx-orb-dot{fill:#e6d9ff}
+.dx-node{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;fill:var(--dd);text-anchor:middle}
+.dx-node-r{fill:var(--dq)}
+.dx-bar{display:flex;align-items:center;gap:12px;width:600px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--dd);animation:dxfade .3s 4s both}
+.dx-track{flex:1;height:10px;border:1px solid var(--dl);border-radius:5px;overflow:hidden}
+.dx-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98cff,var(--dq));box-shadow:0 0 8px var(--dq)}
+.dx-pct{width:52px;text-align:right;color:var(--dq);font-weight:700}
+.dx-st{list-style:none;width:600px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dd)}
+.dx-st li{display:flex;justify-content:space-between;line-height:21px;opacity:0;animation:dxfade .3s both}
+.dx-st li span{color:var(--dg)}
+.dx-st li:nth-child(1){animation-delay:4.6s}.dx-st li:nth-child(2){animation-delay:6.3s}.dx-st li:nth-child(3){animation-delay:8.5s}
+.dx-done{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dq);text-shadow:0 0 14px rgba(79,230,255,.5);margin-top:4px;animation:dxin .4s ease-out 11.2s both}
+.dx-wait{font-size:16px;letter-spacing:5px;text-transform:uppercase;color:var(--dt);animation:dxfade .4s 11.6s both,dxpulse 1.6s ease-in-out 12s infinite}
+/* EVA page, full screen (person.js evaPage; user 2026-12-19: EVA has no buttons, so the labels are hidden and the page
+   fills the safe area). Health and heart rate panels and vertical gauges either side of the suit figure. */
+#safe.nolab .os{display:none}
+#c.full{left:14px;right:14px;top:8px;bottom:8px}
+.mx .ml-hd{padding-right:74px} /* room for the clock */
+.mx-main{flex:1;min-height:0;display:grid;grid-template-columns:238px 1fr 238px;gap:10px}
+.mx-col{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.mx-col h3{flex:none;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mc);border-bottom:1px solid var(--mline);padding-bottom:2px}
+.mx-hero,.mx-exp,.mx-ecg,.vg{background:rgba(10,30,41,.75);border:1px solid var(--mline);border-radius:4px}
+.mx-hero{flex:none;height:132px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px 10px}
+.mx-hero.mx-warn{border-color:var(--warn)}
+.mx-hero.mx-bad{border-color:var(--bad);animation:mlalert 1s steps(1) infinite}
+.mx-big{display:flex;align-items:baseline;gap:10px}
+.mx-hero .ml-v{font-size:46px;line-height:1}
+.mx-hero .ml-bar{height:10px}
+.mx-word{font-size:25px;font-weight:700;line-height:1.1}
+.mx-heart{width:28px;height:28px;flex:none;fill:currentColor;fill-opacity:.25;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.mx-heart.beat{animation:mxbeat var(--beat) ease-out var(--del) infinite}
+@keyframes mxbeat{0%{transform:scale(1)}8%{transform:scale(1.22);fill-opacity:.8}18%{transform:scale(1.04)}28%{transform:scale(1.14);fill-opacity:.6}45%,100%{transform:scale(1);fill-opacity:.25}}
+.mx-exp{flex:none;height:116px;display:flex;flex-direction:column;gap:3px;padding:6px 8px}
+.mx-exp .ml-hzr{background:rgba(4,14,20,.6)}
+.mx-fig{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.mx-gs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+/* Vertical gauge */
+.vg{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 2px 5px;color:var(--md)}
+.vg-ok{color:var(--mg)}.vg-warn{color:var(--warn)}.vg-bad{color:var(--bad)}.vg-info{color:var(--mc)}
+.vg-v{font-size:16px;font-weight:600;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:currentColor}
+.vg-ok .vg-v,.vg-info .vg-v{color:var(--mt)}.vg-none .vg-v{color:var(--md)}
+.vg-v .pu{font-size:10px}
+.vg-t{flex:1;min-height:0;width:22px;position:relative;overflow:hidden;background:#0b1e29;border:1px solid var(--mline);border-radius:3px;
+  background-image:linear-gradient(to top,transparent calc(25% - 1px),var(--mline) 25%,transparent calc(25% + 1px),transparent calc(50% - 1px),var(--mline) 50%,transparent calc(50% + 1px),transparent calc(75% - 1px),var(--mline) 75%,transparent calc(75% + 1px))}
+.vg-f{position:absolute;left:2px;right:2px;bottom:2px;max-height:calc(100% - 4px);background:repeating-linear-gradient(to top,currentColor 0 4px,transparent 4px 6px);box-shadow:0 0 8px -2px currentColor}
+.vg-band{position:absolute;left:0;right:0;background:rgba(111,224,160,.1);border-top:1px dashed rgba(111,224,160,.55);border-bottom:1px dashed rgba(111,224,160,.55)}
+.vg-bad .vg-t{border-color:var(--bad);animation:mlalert 1s steps(1) infinite}
+.vg-k{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--md);white-space:nowrap}
+.vg-w{height:22px;display:flex;align-items:center;font-size:9px;line-height:1.15;letter-spacing:.5px;text-transform:uppercase;text-align:center;color:currentColor}
+/* EVA heart-rate strip across the bottom: readout on the left, monitor-style ECG (grid, glowing trace, fixed paper speed) */
+.mx-ecg{flex:none;height:96px;display:flex;align-items:stretch;gap:10px;padding:6px 10px}
+.mx-hrv{flex:none;width:170px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.mx-hrv .mx-big{align-items:center}
+.mx-hrv .ml-v{font-size:38px;line-height:1}
+.mx-trace{flex:1;min-width:0;height:100%;display:block;overflow:hidden;border-left:1px solid var(--mline);
+  background-color:#03110d;
+  background-image:linear-gradient(rgba(111,224,160,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(111,224,160,.16) 1px,transparent 1px),
+    linear-gradient(rgba(111,224,160,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(111,224,160,.06) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%)}
+.mx-trace path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mx-trace .mx-glow{stroke-width:6;opacity:.22}
+.mx-run{animation:mxrun var(--beat) linear var(--del) infinite}
+@keyframes mxrun{to{transform:translateX(calc(-1 * var(--bw)))}}
+/* EVA warning and alarm cells (user 2026-12-19: make them more obvious): coloured edge with a glow and a tinted centre
+   that draws the eye. Warning (amber) is steady; alarm (red) pulses softly. Covers the Health and Atmosphere panels,
+   the Exposure rows and the vertical gauges. */
+.mx-hero.mx-warn,.vg.vg-warn,.mx-exp .ml-hzr.hz-warn{--tc:var(--warn)}
+.mx-hero.mx-bad,.vg.vg-bad,.mx-exp .ml-hzr.hz-bad{--tc:var(--bad)}
+.mx-hero.mx-warn,.vg.vg-warn,.mx-exp .ml-hzr.hz-warn,.mx-hero.mx-bad,.vg.vg-bad,.mx-exp .ml-hzr.hz-bad{
+  border-color:var(--tc);
+  background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tc) 30%,transparent),color-mix(in srgb,var(--tc) 10%,transparent) 85%),rgba(10,30,41,.85);
+  box-shadow:inset 0 0 0 1px var(--tc),inset 0 0 18px color-mix(in srgb,var(--tc) 35%,transparent),0 0 12px -3px var(--tc);
+  animation:none}
+.mx-hero.mx-bad,.vg.vg-bad,.mx-exp .ml-hzr.hz-bad{animation:mxalarm 1.2s ease-in-out infinite}
+@keyframes mxalarm{50%{box-shadow:inset 0 0 0 2px var(--bad),inset 0 0 34px color-mix(in srgb,var(--bad) 60%,transparent),0 0 20px -2px var(--bad)}}
+.vg-bad .vg-t{animation:none}
+.vg-warn .vg-t,.vg-bad .vg-t{border-color:var(--tc);background-color:rgba(4,12,16,.85)}
+.vg-warn .vg-k,.vg-bad .vg-k{color:var(--mt)}
+.vg-warn .vg-k .ml-ic,.vg-bad .vg-k .ml-ic{stroke:var(--tc)}
+.mx-hero.mx-warn .ml-k,.mx-hero.mx-bad .ml-k,.mx-exp .ml-hzr.hz-warn .hz-k,.mx-exp .ml-hzr.hz-bad .hz-k{color:var(--mt)}
+.mx-hero.mx-warn .ml-ic,.mx-hero.mx-bad .ml-ic{stroke:var(--tc)}
+/* Hazard effects on the EVA suit (person.js suitEffects; user 2026-12-19). Delays come from the clock, so the 20/s
+   redraws don't restart the animations. */
+.sv-cold.sv-warn{opacity:.6}.sv-cold.sv-bad{opacity:1}
+.sv-hot{animation:svheat 2.4s ease-in-out infinite}
+.sv-hot.sv-warn{--hmax:.55}.sv-hot.sv-bad{--hmax:.95}
+@keyframes svheat{0%,100%{opacity:calc(var(--hmax) * .6)}50%{opacity:var(--hmax)}}
+.sv-vfrost{stroke:none}
+.sv-btemp{mix-blend-mode:screen}.vg-w{hyphens:manual}
+.sv-radrim{opacity:0;animation:svflick .9s steps(1) infinite}
+@keyframes svflick{0%{opacity:.75}12%{opacity:.15}20%{opacity:.85}38%{opacity:.3}55%{opacity:.7}70%{opacity:.1}84%{opacity:.6}}
+.sv-speck{fill:#f2ff9a;opacity:0;filter:drop-shadow(0 0 4px #d4ff3f) drop-shadow(0 0 2px #fff);animation:svspeck 1.7s ease-out infinite}
+@keyframes svspeck{0%{opacity:0;transform:scale(.4)}4%{opacity:1;transform:scale(1.8)}20%{opacity:.85;transform:scale(1.1)}45%{opacity:.35;transform:scale(.9)}60%,100%{opacity:0;transform:scale(.6)}}
+.sv-speck{transform-box:fill-box;transform-origin:center}
+/* EVA Atmosphere panel when the outside air can't be breathed (normal on EVA): calm cyan edge and tint, a slow breathing light */
+.mx-hero.mx-sealed{border-color:color-mix(in srgb,var(--mc) 45%,transparent);
+  background:radial-gradient(ellipse at 30% 50%,color-mix(in srgb,var(--mc) 12%,transparent),transparent 80%),rgba(10,30,41,.85)}
+.mx-sealed .mx-word{display:flex;align-items:center;gap:10px;font-size:24px;color:var(--mc)}
+.mx-breath{width:10px;height:10px;flex:none;border-radius:50%;background:var(--mc);box-shadow:0 0 8px var(--mc);animation:mxbreath 4s ease-in-out infinite}
+@keyframes mxbreath{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+/* Navigation page (renderer/nav.js): quantum drive box on top, Flight and Location boxes side by side under it */
+.nv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.nv-row .box{min-width:0;gap:4px;padding:10px 14px}
+.nv-q{gap:6px}
+.nv-qh{display:flex;align-items:center;justify-content:space-between}
+.nv-qs{font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 12px;border:2px solid transparent;border-radius:4px}
+.nv-qs.q-act{background:var(--acc);color:var(--ink,#000)}
+.nv-qs.q-idle{color:var(--text);border-color:var(--line)}
+.nv-qs.q-cool{color:var(--warn);border-color:var(--warn)}
+.nv-qs.q-off,.nv-qs.q-none{color:var(--dim)}
+.nv-dest{font-size:28px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-dest.none,.nv-here.none{color:var(--dim);font-weight:400}
+.nv-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nv-two .nv-s{flex-direction:column;align-items:flex-start;gap:0}
+.nv-two .nv-s b{font-size:32px}
+.nv-s{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px;min-width:0}
+.nv-s>span{color:var(--dim);white-space:nowrap}
+.nv-s b{font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-s .unit{font-size:16px;margin-left:4px}
+.nv-jur{flex-direction:column;align-items:flex-start;gap:0}
+.nv-jur b{max-width:100%}
+.nv-sm{font-size:20px}
+.nv-dn{color:var(--warn)}
+.nv-tags{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.nv-t{font-size:15px;font-weight:700;letter-spacing:1px;padding:3px 8px;color:var(--text);
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.nv-t.on{background:var(--acc);color:var(--ink,#000)}
+.nv-t.on.arm{background:var(--ok,#6fe0a0)}
+.nv-t.none{opacity:.4}
+.nv-trail{font-size:16px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-here{font-size:30px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Annunciator lamps (Systems and Weapons pages): nominal = dark with a green label, off = grey, minor = amber, major = red */
+.lp{--ok:#6fe0a0;display:flex;align-items:center;justify-content:center;height:34px;padding:0 10px;font-size:17px;font-weight:700;letter-spacing:1px;
+  border:2px solid var(--line);border-radius:3px;background:#05080c;color:var(--dim)}
+.lp.lp-nom{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.lp.lp-off{color:var(--dim);opacity:.6;text-decoration:line-through}
+.lp.lp-warn{background:var(--warn);border-color:var(--warn);color:var(--ink)}
+.lp.lp-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.lp.lp-none{opacity:.35}
+.lp.lp-flash{animation:lpflash .6s steps(1) infinite}
+@keyframes lpflash{50%{background:#05080c;color:var(--dim)}}
+/* Weapons page (renderer/weapons.js) */
+.wp-head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px}
+.wp-grp{font-size:30px;font-weight:700;line-height:1.1}
+.wp-lamps{display:flex;gap:8px;align-items:center}
+.wp-list{min-height:0;overflow:hidden;gap:6px}
+.wp-none{color:var(--dim);font-size:22px;padding-top:8px}
+.wp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.2)}
+.wp-row.out{opacity:.55}
+.wp-n{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-size:22px;font-weight:600;min-width:0}
+.wp-n small{flex-basis:100%;font-size:13px;font-weight:400;color:var(--dim);letter-spacing:.5px}
+.wp-c{font-style:normal;color:var(--acc)}
+.wp-s{font-style:normal;font-size:15px;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:0 5px}
+.wp-st{flex:none;font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border:2px solid currentColor;border-radius:3px}
+.w-ok{color:#6fe0a0}.w-warn{color:var(--warn)}.w-off{color:var(--dim)}
+.wp-row2{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;min-height:0}
+.wp-row2 .box{padding:10px 14px;gap:6px}
+.wp-cm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wp-cm div{display:flex;flex-direction:column}
+.wp-cm span{color:var(--dim);font-size:16px}
+.wp-cm b{font-size:38px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.wp-set{--ok:#6fe0a0;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.wp-set .fc{height:26px;font-size:13px}
+/* Systems page (renderer/systems.js) */
+.sy-grid{--ok:#6fe0a0;flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;min-height:0}
+.fc.sy-p{height:auto;flex-direction:column;gap:2px;font-size:18px;letter-spacing:.5px}
+.fc.sy-p small{font-size:12px;letter-spacing:2px;opacity:.8}
+.sy-ann{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sy-vit{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sy-v{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:4px;font-size:15px}
+.sy-v span{color:var(--dim)}
+.sy-v b{font-size:20px;font-variant-numeric:tabular-nums}
+.sy-v .bar{grid-column:1/-1;height:10px}
+.sy-ok{color:var(--text)}.sy-warn{color:var(--warn)}.sy-bad{color:var(--bad)}.sy-none{color:var(--dim)}
+
+/* Boost gauge (Ship page, strip above the hull gauge; gauge.js boostBar). Fixed blue-to-violet segments, not the theme. */
+.bstbox{padding:6px 14px 4px}
+.bst-svg{display:block;width:100%;height:auto}
+.bst-k{font-size:15px;font-weight:700;letter-spacing:2.5px;fill:var(--dim)}
+.bst-v{font-size:22px;font-weight:700;text-anchor:end;fill:var(--text);font-variant-numeric:tabular-nums}
+.bst-u{font-size:13px;font-weight:400;fill:var(--dim)}
+.bst-s{fill:#0b1222;stroke:#1f2d4a;stroke-width:1}
+.bst-lit{stroke:none;opacity:.85}
+.bst-on .bst-lit{opacity:1;filter:drop-shadow(0 0 3px #9b7dff)}
+.bst-on .bst-k{fill:#b48cff}
+.bst-out{fill:#eef2ff;filter:drop-shadow(0 0 3px #b48cff)}
+.bst-crit .bst-lit{fill:var(--bad);filter:none}
+.bst-crit .bst-k,.bst-crit .bst-v{fill:var(--bad)}
+.bst-crit .bst-k{animation:bstblink 1s steps(1) infinite}
+@keyframes bstblink{50%{opacity:.25}}
+/* CrimeStat badge (crime.js): bottom-right corner of the safe area, clear of the button labels, on every page. */
+#crime{position:absolute;right:6px;bottom:6px;width:62px;height:62px;z-index:5;display:none;pointer-events:none}
+#crime.on{display:block}
+.cs-svg{display:block;width:100%;height:100%}
+.cs-n{font-family:Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif;font-size:27px;font-weight:700;text-anchor:middle}
+/* EVA fills the screen: keep the heart-rate strip's trace clear of the badge. */
+#c.full .mx-ecg{padding-right:80px}#c.full .ml-ft{padding-right:72px}
+
+/* G-meter (Ship page, between the hull gauge and fuel; gauge.js gBar) */
+.gmbox{padding:5px 14px 3px}
+.gm-svg{display:block;width:100%;height:auto}
+.gm-k{font-size:15px;font-weight:700;letter-spacing:2.5px;fill:var(--dim)}
+.gm-track{fill:#060a10;stroke:var(--line);stroke-width:1}
+.gm-fill{fill:var(--acc)}.gm-fill.gm-warn{fill:var(--warn)}.gm-fill.gm-bad{fill:var(--bad)}
+.gm-zb{opacity:.55}.gm-zb.gm-warn{fill:var(--warn)}.gm-zb.gm-bad{fill:var(--bad)}
+.gm-tick{stroke:var(--ink);stroke-width:1.5;opacity:.8}
+.gm-l{font-size:10px;fill:var(--dim);text-anchor:middle}
+.gm-pk{fill:var(--text)}
+.gm-v{font-size:22px;font-weight:700;text-anchor:end;fill:var(--text);font-variant-numeric:tabular-nums}
+.gm-u{font-size:13px;font-weight:400;fill:var(--dim)}
+.gm-p{font-size:10px;letter-spacing:1px;text-anchor:end;fill:var(--dim);font-variant-numeric:tabular-nums}
+
+/* Crew role tag (top-right, between the clock and Gear) */
+#crew{position:absolute;right:8px;top:52px;z-index:5;display:none;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--acc);border:2px solid var(--acc);padding:2px 9px;clip-path:var(--cut)}
+#crew.on{display:block}
+/* Contract page (contract.js) */
+.ct-k{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
+.ct-head,.ct-obj,.ct-prog,.ct-time,.ct-wal{gap:4px;padding:10px 16px}
+.ct-title{font-size:26px;font-weight:700;line-height:1.15;color:var(--acc);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.ct-giver{font-size:17px;color:var(--dim)}.ct-giver b{color:var(--text);font-weight:600}
+.ct-obj{min-height:0}
+.ct-otext{font-size:22px;line-height:1.25;overflow:hidden}
+.ct-otext::before{content:"\25B8  ";color:var(--acc)}
+.ct-otext.none{color:var(--dim)}.ct-otext.none::before{content:""}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-big{font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-big .unit{font-size:18px}
+.ct-pips{display:flex;gap:5px;margin-top:4px}
+.ct-pips i{flex:1;height:12px;border:1px solid var(--line);background:#060a10;transform:skewX(-20deg)}
+.ct-pips i.f{background:var(--acc);border-color:var(--acc)}
+.ct-np{font-size:14px;color:var(--dim)}
+.ct-time.ct-none .ct-big{font-size:24px;color:var(--dim);font-weight:400;margin-top:8px}
+.ct-time.ct-warn .ct-big{color:var(--warn)}
+.ct-time.ct-bad .ct-big{color:var(--bad);animation:bstblink 1s steps(1) infinite}
+.ct-wal{flex-direction:row;align-items:baseline;justify-content:space-between}
+.ct-wal b{font-size:28px;font-variant-numeric:tabular-nums}
+.ct-id{font-size:11px;letter-spacing:1px;color:var(--dim);text-align:right;font-family:Consolas,monospace}
+.ct-none{align-items:center;justify-content:center;text-align:center;gap:10px}
+.ct-none b{font-size:28px;color:var(--dim)}.ct-none span{font-size:17px;color:var(--dim)}
+
+/* Ship page while the boost bar shows: everything a little smaller so the hull gauge keeps its room. */
+.sp-main.tight .gbox{padding:8px 16px}
+.sp-main.tight .gside{gap:3px}
+.sp-main.tight .gk{font-size:15px}
+.sp-main.tight .gside .big{font-size:46px}
+.sp-main.tight .srow{font-size:17px}.sp-main.tight .srow b{font-size:21px}
+.sp-main.tight .sgrid{gap:0 12px}
+.sp-main.tight>.box:not(.gbox):not(.gmbox):not(.altbox){padding:8px 16px;gap:6px}
+.sp-main.tight .row{font-size:20px}.sp-main.tight .bar{height:16px}
+.sp-main.tight .big.m{font-size:34px}
+.sp-main.tight .gmbox{padding:3px 14px 1px}
+.ct-prog,.ct-time{justify-content:center}
+.ct-row .ct-big{font-size:64px}.ct-row .ct-big .unit{font-size:24px}
+.ct-pips{margin-top:12px}.ct-pips i{height:18px}
+.ct-time.ct-none .ct-big{font-size:30px}
+
+/* Mining page (mining.js) */
+.mn-top{gap:6px;padding:10px 16px}
+.mn-hd{display:flex;align-items:center;justify-content:space-between}
+.mn-mode{font-size:17px;font-weight:700;letter-spacing:2px;padding:2px 12px;background:var(--acc);color:var(--ink);clip-path:var(--cut)}
+.mn-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:22px}
+.mn-hn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn-hn small{font-size:15px;color:var(--dim);margin-left:4px}
+.mn-st{font-size:18px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.mn-st.mn-ok{color:var(--ok,#6fe0a0)}.mn-st.mn-warn{color:var(--warn)}.mn-st.mn-off{color:var(--dim)}
+.mn-none{font-size:18px;color:var(--dim)}
+.mn-row{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;min-height:0}
+.mn-row .box{min-width:0;min-height:0;gap:4px;padding:10px 16px}
+.mn-spd{font-size:72px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.mn-spd .unit{font-size:20px}
+.mn-s{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px}
+.mn-s>span{color:var(--dim);white-space:nowrap}
+.mn-s b{font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mn-s .unit{font-size:14px;margin-left:4px}
+.mn-dn{color:var(--warn)}
+.mn-hull{justify-content:center}
+.mn-big{font-size:80px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
+.mn-big.warn{color:var(--warn)}.mn-big.bad{color:var(--bad)}.mn-big.none{color:var(--dim)}
+.mn-hull .row .k{width:80px;font-size:17px}.mn-hull .row .v{width:48px;font-size:18px}.mn-hull .row{font-size:18px;gap:8px}
+.mn-fuel{gap:8px;padding:10px 16px}
+.mn-fuel .row{font-size:20px}.mn-fuel .bar{height:16px}
+.mn-lamps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mn-lamps .lp{font-size:14px;padding:4px 0}
+.mn-sk{justify-content:center;gap:8px}
+
+/* ---- Mining mode: industrial look (user 2026-12-20). #safe.op-ind while the seat is in mining mode.
+   Muted mustard yellow (toned down 2026-12-20 so the amber missile warning stands out) and dark oiled steel replace the ship theme; hazard stripes, bolted panels, heavy condensed type.
+   Warning amber and red stay as they are, so cautions still read the same. ---- */
+#safe.op-ind{--ink:#0b0a07;--panel:#16140f;--line:#4d4532;--text:#f1ead8;--dim:#a2967a;--haz:repeating-linear-gradient(-45deg,var(--acc) 0 9px,#14120c 9px 18px);
+  background:radial-gradient(120% 90% at 50% 40%,var(--bg1,#12100b) 0,#070604 100%)}
+#safe.op-ind .o,#safe.op-ind .co,#safe.op-ind .hd-ttl h1,#safe.op-ind .mn-banner,#safe.op-ind .box h2,#safe.op-ind .mn-spd,#safe.op-ind .mn-big,
+#safe.op-ind .gm-k,#safe.op-ind .gm-v,#safe.op-ind #clock,#safe.op-ind #crew{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+#safe.op-ind .o{font-size:21px;letter-spacing:.5px}
+#safe.op-ind .o::before{background:var(--acc)}
+#safe.op-ind #hdr{border-bottom:0;position:relative;padding-bottom:10px}
+#safe.op-ind #hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--haz);opacity:.85}
+#safe.op-ind .hd-ttl h1{font-size:22px;letter-spacing:4px}
+#safe.op-ind #ftr{border-top:2px solid var(--line)}
+/* Bolted steel panels: brushed gradient, heavier border, a bolt in each corner. */
+#safe.op-ind .box{border:2px solid var(--line);border-radius:2px;
+  background:radial-gradient(circle,#8a7d5c 0 2px,#2a261c 2.4px,transparent 3.2px) 5px 5px/8px 8px no-repeat,
+    radial-gradient(circle,#8a7d5c 0 2px,#2a261c 2.4px,transparent 3.2px) calc(100% - 5px) 5px/8px 8px no-repeat,
+    radial-gradient(circle,#8a7d5c 0 2px,#2a261c 2.4px,transparent 3.2px) 5px calc(100% - 5px)/8px 8px no-repeat,
+    radial-gradient(circle,#8a7d5c 0 2px,#2a261c 2.4px,transparent 3.2px) calc(100% - 5px) calc(100% - 5px)/8px 8px no-repeat,
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,var(--st1,#1f1c15),var(--st2,#13110c))}
+#safe.op-ind .box h2{font-size:17px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:8px}
+#safe.op-ind .box h2::before{content:"";width:14px;height:10px;background:var(--haz);flex:none}
+#safe.op-ind .bar{border-radius:0;border-color:var(--line)}
+#safe.op-ind .bar i{background:repeating-linear-gradient(90deg,var(--acc) 0 10px,var(--acc2) 10px 12px)}
+#safe.op-ind .bar.warn i{background:var(--warn)}#safe.op-ind .bar.bad i{background:var(--bad)}
+#safe.op-ind .gm-track{fill:#0d0c08}
+#safe.op-ind #crew{border-color:var(--acc);color:var(--acc)}
+/* Banner */
+.mn-banner{display:flex;align-items:center;gap:12px;height:48px;padding:0 0 0 0;border:2px solid var(--line);background:linear-gradient(180deg,var(--bn1,#24201a),var(--bn2,#15130e));position:relative;overflow:hidden}
+.mn-badge{flex:none;width:58px;height:100%;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#14120c;
+  clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.mn-pick{width:30px;height:30px;fill:none;stroke:currentColor;stroke-linecap:round;margin-right:8px}
+.mn-bt{font-size:34px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:var(--acc);line-height:1}
+.mn-bs{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.mn-haz{flex:1;align-self:stretch;margin-left:10px;background:var(--haz);opacity:.9;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+/* Big readouts in the condensed face, numbers in safety yellow-white */
+#safe.op-ind .mn-spd{font-size:82px;letter-spacing:-1px}
+#safe.op-ind .mn-big{font-size:92px;letter-spacing:-1px}
+#safe.op-ind .mn-lamps .lp{border-radius:0}
+/* LASER call-out on the right edge (laser power arrows) */
+/* Outlined, not filled: filled call-outs mean "on", and the game sends no laser power state. */
+.co-lsr i{color:var(--acc);background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}
+/* Industrial look colours per operator mode (#safe.op-ind plus one of these; after the shared rules so they win).
+   Mining: muted mustard yellow (toned down 2026-12-20 so the amber missile warning stands out).
+   Salvage: muted teal (reclamation), well away from the warning amber and red. */
+#safe.op-mining{--acc:#c4a43c;--acc2:#9a8232}
+#safe.op-salvage{--acc:#4fae9a;--acc2:#3a8676;--line:#36493f;--panel:#111614;--st1:#18201d;--st2:#0e1311;--bg1:#0c1210;--bn1:#1a2420;--bn2:#101614}
+#safe.op-refuel{--acc:#5f93d0;--acc2:#4673a8;--line:#34405a;--panel:#10131a;--st1:#181d27;--st2:#0e1118;--bg1:#0b0f16;--bn1:#1a2030;--bn2:#10141c}
+/* Scanning: muted radar green on dark olive steel (2026-12-20), clear of the amber and red warnings. */
+#safe.op-scanning{--acc:#7fb069;--acc2:#5f8a4e;--line:#38452f;--panel:#111510;--st1:#192017;--st2:#0e130d;--bg1:#0b100a;--bn1:#1a2218;--bn2:#10150e}
+/* Scanning page (scanning.js): sensors and threats on top, flight and vessel below */
+.sc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.sc-row .box{gap:4px;padding:10px 16px;min-width:0;min-height:0}
+.sc-big{font-size:48px;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:1px}
+.sc-big.sc-ok{color:var(--acc)}.sc-big.sc-off,.sc-big.sc-none{color:var(--dim)}.sc-big.sc-warn{color:var(--warn)}.sc-big.sc-bad{color:var(--bad)}
+.sc-on{color:var(--acc)}.sc-off{color:var(--dim)}
+.sc-lamps{grid-template-columns:repeat(3,1fr);margin:2px 0 4px}
+#safe.op-ind .mn-big.sc-hull{font-size:64px;line-height:1}
+.sc-ves .row{font-size:18px;gap:8px}.sc-ves .row .k{width:80px;font-size:17px}.sc-ves .row .v{width:48px;font-size:18px}.sc-ves .bar{height:16px}
+#safe.op-ind .sc-big{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif;font-size:58px}
+/* Badge sweep: turns once every 4 s (decoration: the stream has no scan state) */
+.sc-sweep .sc-arm{transform-origin:16px 16px;animation:sc-turn 4s linear infinite}
+@keyframes sc-turn{to{transform:rotate(360deg)}}
+/* Refuel page (refuel.js): two big tanks with a stepped fill, then station keeping and vessel status */
+.rf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.rf-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf-tank{min-height:0;min-width:0;gap:6px;padding:10px 16px}
+.rf-body{flex:1;min-height:0;display:flex;gap:14px;align-items:stretch}
+.rf-glass{position:relative;width:54px;flex:none;border:2px solid var(--line);background:#07090d;overflow:hidden}
+.rf-fill{position:absolute;left:3px;right:3px;bottom:3px;max-height:calc(100% - 6px);
+  background:repeating-linear-gradient(to top,var(--acc) 0 6px,transparent 6px 9px);box-shadow:0 0 10px -3px var(--acc)}
+.rf-fill.warn{background:repeating-linear-gradient(to top,var(--warn) 0 6px,transparent 6px 9px)}
+.rf-fill.bad{background:repeating-linear-gradient(to top,var(--bad) 0 6px,transparent 6px 9px)}
+.rf-m{position:absolute;left:0;width:10px;height:2px;background:var(--dim)}
+.rf-read{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.rf-pct{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
+.rf-pct .unit{font-size:22px}
+.rf-pct.warn{color:var(--warn)}.rf-pct.bad{color:var(--bad)}.rf-pct.none{color:var(--dim)}
+.rf-rate{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+.rf-rate .unit{font-size:14px;margin-left:4px}
+.rf-up .rf-rate{color:var(--ok,#6fe0a0)}.rf-down .rf-rate{color:var(--acc)}
+.rf-eta{font-size:16px;color:var(--dim);white-space:nowrap}
+.rf-up .rf-glass{box-shadow:0 0 0 1px var(--ok,#6fe0a0)}
+.rf-sk,.rf-st{gap:4px;padding:10px 16px;min-width:0}
+.rf-spd{font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.rf-spd .unit{font-size:18px}
+.rf-warn{color:var(--warn)}.rf-bad{color:var(--bad)}
+.rf-lamps{grid-template-columns:repeat(3,1fr);margin-top:4px}
+#safe.op-ind .rf-pct,#safe.op-ind .rf-spd,#safe.op-ind .rf-rate{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+
+/* Shields (user 2026-12-20): softer than the ship silhouette. Halo glow, lighter translucent arc, moving cell texture. */
+.g-sh{--shc:color-mix(in srgb,var(--acc) 72%,#ffffff)}
+.g-sh.g-warn{--shc:color-mix(in srgb,var(--warn) 80%,#ffffff)}.g-sh.g-bad{--shc:color-mix(in srgb,var(--bad) 85%,#ffffff)}
+.g-sh .g-shield{stroke:var(--shc);stroke-opacity:.62}
+.g-sh-halo{fill:none;stroke:var(--shc);stroke-width:24;stroke-opacity:.22;filter:blur(4px)}
+.g-sh .g-shield{stroke-opacity:.45}
+.g-sh-rim{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-opacity:.7;stroke-linecap:round}
+.g-sh-in{fill:none;stroke:var(--shc);stroke-width:1.2;stroke-opacity:.9;stroke-linecap:round}
+/* glint: from the middle of the arc out to both ends (two half arcs), fading as it goes, then a pause */
+.g-sh-glint{fill:none;stroke:#ffffff;stroke-width:8;stroke-opacity:0;stroke-linecap:round;filter:blur(2px);
+  stroke-dasharray:22 178;stroke-dashoffset:22;animation:gShGlint 5s ease-out infinite}
+@keyframes gShGlint{0%{stroke-dashoffset:22;stroke-opacity:.65}40%{stroke-opacity:.15}45%,100%{stroke-dashoffset:-100;stroke-opacity:0}}
+/* Landing gear mark on the silhouette: three wheels, green when down, amber blinking while moving */
+.g-gear .g-gw{fill:#0b0f12;stroke:var(--ok,#6fe0a0);stroke-width:3}
+.g-gear .g-gs{stroke:var(--ok,#6fe0a0);stroke-width:2}
+.g-gear{filter:drop-shadow(0 0 3px rgba(111,224,160,.7))}
+.g-gear-move .g-gw,.g-gear-move .g-gs{stroke:var(--warn)}
+.g-gear-move{filter:drop-shadow(0 0 3px var(--warn));animation:gGearBl .6s steps(2,start) infinite}
+@keyframes gGearBl{50%{opacity:.25}}
+
+/* ---- Turret page (turret.js, 2026-12-20): muted violet on dark steel; guns on the left, shield ring and hull on the right ---- */
+#safe.op-turret{--acc:#a58bd8;--acc2:#7f6aab;--line:#3d3650;--panel:#131119;--st1:#1c1926;--st2:#110f17;--bg1:#0e0c14;--bn1:#1f1b2c;--bn2:#13111b}
+.tu-row{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;min-height:0}
+.tu-row .box{gap:6px;padding:10px 16px;min-width:0;min-height:0}
+.tu-gun{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:19px}
+.tu-gn{min-width:0;line-height:1.15}.tu-gn small{display:block;font-size:14px;color:var(--dim)}
+.tu-st{font-size:18px;padding:3px 10px;border:2px solid currentColor;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.tu-ready{color:var(--acc)}.tu-partial,.tu-notready{color:var(--warn)}.tu-off{color:var(--dim)}
+.tu-set{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.tu-ring{width:100%;max-height:230px;align-self:center}
+.tu-trk{fill:none;stroke:#26222f;stroke-width:12}
+.tu-arc{fill:none;stroke:var(--acc);stroke-width:12}.tu-arc.warn{stroke:var(--warn)}.tu-arc.bad{stroke:var(--bad)}
+.tu-x{fill:none;stroke:var(--dim);stroke-width:2;opacity:.7}
+.tu-hull{fill:var(--text);font-size:30px;font-weight:700;text-anchor:middle;font-family:"Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+.tu-hull.warn{fill:var(--warn)}.tu-hull.bad{fill:var(--bad)}
+.tu-hk,.tu-f{fill:var(--dim);font-size:11px;letter-spacing:2px;text-anchor:middle}
+.tu-lamps{grid-template-columns:repeat(3,1fr)}
+
+/* Ship page Fuel box while being refuelled (refuel.js fillRow): fill rate and time to full in place of Speed */
+.rf-filling{box-shadow:inset 3px 0 0 var(--ok,#6fe0a0)}
+.rf-fillrow .k{color:var(--ok,#6fe0a0)}
+.rf-fr{flex:1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ok,#6fe0a0)}
+.rf-fr .unit{font-size:14px;margin-left:3px}
+.rf-fe{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text)}
+
+/* Intoxicated (2026-12-20): the whole screen blurs, more with each level. Raised a step each later the same day at
+   the user's request (was 1.3 / 2 / 2.6 px), with overdose meant to be hard to read: its blur also swells slowly. */
+#safe{transition:filter 1.5s ease}
+#safe.intox-1{filter:blur(1.8px)}
+#safe.intox-2{filter:blur(2.8px)}
+#safe.intox-3{filter:blur(4.2px);animation:intoxOd 4s ease-in-out 1.5s infinite}
+@keyframes intoxOd{0%,100%{filter:blur(4.2px)}50%{filter:blur(5.6px)}}
+
+/* Diagnostics page (diagnostics.js): verdict line, then PC / connection / server / session boxes */
+.dg-v{flex-direction:row;align-items:baseline;gap:14px;padding:8px 16px;border-left:6px solid var(--acc)}
+.dg-v b{font-size:24px;font-weight:700;white-space:nowrap}.dg-v span{color:var(--dim);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg-v-ok{border-left-color:var(--ok,#6fe0a0)}.dg-v-ok b{color:var(--ok,#6fe0a0)}
+.dg-v-warn{border-left-color:var(--warn)}.dg-v-warn b{color:var(--warn)}
+.dg-v-bad{border-left-color:var(--bad)}.dg-v-bad b{color:var(--bad)}
+.dg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.dg-row .box{gap:3px;padding:8px 14px;min-width:0;min-height:0}
+.dg-big{font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}.dg-big .unit{font-size:16px;margin-left:4px}
+.dg-ok{color:var(--text)}.dg-warn{color:var(--warn)}.dg-bad{color:var(--bad)}.dg-none{color:var(--dim)}
+.dg-row .mn-s{font-size:17px}.dg-row .mn-s b{font-size:20px}
+.dg-shard{font-size:16px}
+.dg-row .bar{flex:none;height:10px;margin:2px 0}
+.box.dg-none{justify-content:center;align-items:center;text-align:center;gap:14px;font-size:20px;color:var(--dim)}
+.box.dg-none h2{font-size:26px;color:var(--warn)}.box.dg-none b{color:var(--text)}
+
+/* Stick shaker (2026-12-20): the whole safe area shakes a few pixels while the game's stick shaker is on.
+   --shk = amplitude in px (1.5 to 4, from the intensity), set by setShaker() in mfd.js. */
+#safe.shake{animation:shake .14s linear infinite}
+@keyframes shake{0%{transform:translate(0,0)}20%{transform:translate(calc(var(--shk) * -1),calc(var(--shk) * .5))}
+  40%{transform:translate(calc(var(--shk) * .7),calc(var(--shk) * -.8))}60%{transform:translate(calc(var(--shk) * -.5),calc(var(--shk) * .9))}
+  80%{transform:translate(var(--shk),calc(var(--shk) * -.3))}100%{transform:translate(0,0)}}
+#safe.shake.intox-3{animation:shake .14s linear infinite,intoxOd 4s ease-in-out 1.5s infinite}

@@ -1,0 +1,93 @@
+# mobiLink — Star Citizen MFD for the Moza AMPCD
+
+> **Unofficial fan project.** mobiLink is independent. It is not made, endorsed or supported by
+> Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Star Citizen is a trademark of
+> Cloud Imperium Rights LLC.
+
+mobiLink turns a **Moza AMPCD** (the 800 × 800 cockpit display with 20 buttons) into a live
+multi-function display for Star Citizen. It reads the game's official local telemetry and shows it
+full-screen on the AMPCD, with the screen labelling the buttons around its edge.
+
+## What it does
+
+- **Ship pages:** hull and shields on the ship's outline (with a landing-gear mark), fuel, speed,
+  altitude, air density, boost, G-meter, flight-assist indicators, quantum travel, location, weapons,
+  countermeasures, power switches and warning lights.
+- **Operator modes:** the screen switches by itself to a Mining, Salvage or Refuel page, each with its
+  own look and buttons, when your seat changes mode.
+- **Contract page:** the tracked contract's title, objective, progress, time left and your wallet.
+- **CrimeStat badge** and crew role on every page.
+- **Ground vehicles:** speedometer, heading, hull and fuel.
+- **On foot and EVA:** health, heart rate, oxygen, body temperature, hydration, nutrition, and
+  environment hazards (temperature, atmosphere, radiation).
+- **Alerts:** hit, incoming missile and radiation, shown as glows around the screen edge.
+- **Buttons:** the AMPCD buttons can trigger game actions (landing gear, doors, quantum drive,
+  emotes and so on) through the game's own telemetry interface.
+- Each manufacturer gets its own colour theme and boot screen.
+
+## Limitations
+
+- Shows only what the game's telemetry sends. There is no ammo, weapon heat, target or position
+  data, and power is on/off only (no pip levels).
+- Ground vehicles send very little data in the current game build.
+- No mining, salvage or refuel readings are sent (no laser power, rock data or fuel transfer), so those
+  pages show the ship's own data, and mining-head power can't be controlled.
+- Some readings (for example radiation) have no documented unit yet, so their warning levels are
+  best guesses.
+- The game can change or remove telemetry fields in any patch, which may break parts of the display.
+- Windows only, built and tested with one AMPCD. Provided as is, with no promise of support or updates.
+
+## How it uses your data
+
+- mobiLink connects only to the game on **your own PC** (`127.0.0.1`, port 2942). It sends nothing
+  over the internet and collects nothing.
+- To connect, it reads the telemetry passphrase the game saves in your Star Citizen profile
+  (`attributes.xml`). The passphrase stays on your PC.
+- It sends a game action **only when you press a button**. The display never triggers anything by itself.
+- It saves only its own settings (`config.json`) and which screen it runs on. The optional
+  `npm run probe` tool writes a log of telemetry values to `app/data/` on your PC; delete it any time.
+
+## Requirements
+
+- Windows 10 or 11, a Moza AMPCD (Windows display scaling for it set to **100%**).
+- Star Citizen 5.0 or later, with telemetry switched on in the game:
+  **Options > FOIP** (at the bottom): **Game Telemetry** on, and **Game Telemetry Actions** on if
+  you want the buttons to control the game. Keep Local Services Access on **Local Only**.
+- [Node.js](https://nodejs.org) (the LTS version).
+
+## Install and run
+
+In PowerShell, inside the `app` folder:
+
+```
+npm install
+npm start
+```
+
+`npm install` is needed once. `npm start` opens mobiLink full-screen on the AMPCD (it finds the
+800 × 800 screen by itself). To try it without the game: `npx electron . --mock`.
+See `app/README.md` for settings and the other commands.
+
+The six power arrows on the left are meant to be bound in the game's own keybindings
+(power increase / decrease for weapons, engines and shields), because the game offers no action for them.
+
+## Support and privacy contact
+
+Please report problems, questions and privacy concerns on this project's GitHub page,
+under **Issues**.
+
+## Licences
+
+- `proto-cig/` holds unchanged copies of CIG's telemetry schema (`api.proto`, `types.proto`) from the
+  Star Citizen SDK. They are covered by the **Star Citizen Developer Terms and Licence** in
+  `proto-cig/LICENSE` (free, non-commercial, Star Citizen only). Anyone who receives them takes their
+  licence directly from RSI.
+- mobiLink is free. It has no fees, adverts or paid features.
+- **Everything else in this project** (the mobiLink code, design and ship outlines) is
+  Copyright © 2026 the mobiLink author. **All rights reserved.** You are welcome to download and use
+  mobiLink for your own Star Citizen setup, but please do not modify it or redistribute modified
+  versions. This does not limit anyone's rights to CIG's files under CIG's own licence.
+
+## Roadmap
+
+- **1.1:** pages for hover (gravlev) vehicles.
