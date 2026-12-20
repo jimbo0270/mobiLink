@@ -36,7 +36,7 @@ fs.mkdirSync(OUT, { recursive: true });
 for (const n of fs.readdirSync(OUT)) if (n !== ".git") fs.rmSync(path.join(OUT, n), { recursive: true, force: true });
 
 // The app, minus generated or personal files.
-for (const n of ["package.json", "package-lock.json", "README.md", "src", "renderer", "tools", "test"]) copy(path.join(APP, n), path.join(OUT, "app", n));
+for (const n of ["package.json", "package-lock.json", "README.md", "src", "renderer", "tools", "test", "build"]) copy(path.join(APP, n), path.join(OUT, "app", n));
 for (const n of ["outlines.json", "ground-vehicles.json", "actions.json"]) {
   const f = path.join(APP, "data", n);
   if (fs.existsSync(f)) copy(f, path.join(OUT, "app", "data", n));

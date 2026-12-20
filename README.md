@@ -19,19 +19,24 @@ full-screen on the AMPCD, with the screen labelling the buttons around its edge.
   own look and buttons, when your seat changes mode.
 - **Contract page:** the tracked contract's title, objective, progress, time left and your wallet.
 - **CrimeStat badge** and crew role on every page.
-- **Ground vehicles:** speedometer, heading, hull and fuel.
+- **Ground vehicles:** their own page with a speedometer and heading strip, ready for when the game
+  sends those readings (see Limitations).
 - **On foot and EVA:** health, heart rate, oxygen, body temperature, hydration, nutrition, and
   environment hazards (temperature, atmosphere, radiation).
 - **Alerts:** hit, incoming missile and radiation, shown as glows around the screen edge.
 - **Buttons:** the AMPCD buttons can trigger game actions (landing gear, doors, quantum drive,
   emotes and so on) through the game's own telemetry interface.
 - Each manufacturer gets its own colour theme and boot screen.
+- **Imperial units:** the game reports metric, and mobiLink converts it: altitude and height above
+  ground in feet, climb rate in ft/s, ground vehicle speed in mph, temperatures in °F. Ship speed stays
+  in m/s, as in the game's HUD.
 
 ## Limitations
 
 - Shows only what the game's telemetry sends. There is no ammo, weapon heat, target or position
   data, and power is on/off only (no pip levels).
-- Ground vehicles send very little data in the current game build.
+- Ground vehicles send no speed, heading, hull or fuel in the current game build, so the vehicle page's
+  speedometer and heading don't work yet. mobiLink recognises the vehicle from your seat.
 - No mining, salvage or refuel readings are sent (no laser power, rock data or fuel transfer), so those
   pages show the ship's own data, and mining-head power can't be controlled.
 - Some readings (for example radiation) have no documented unit yet, so their warning levels are
@@ -55,11 +60,23 @@ full-screen on the AMPCD, with the screen labelling the buttons around its edge.
 - Star Citizen 5.0 or later, with telemetry switched on in the game:
   **Options > FOIP** (at the bottom): **Game Telemetry** on, and **Game Telemetry Actions** on if
   you want the buttons to control the game. Keep Local Services Access on **Local Only**.
-- [Node.js](https://nodejs.org) (the LTS version).
 
-## Install and run
+## Install
 
-In PowerShell, inside the `app` folder:
+1. Download **`mobiLink-Setup-<version>.exe`** from the [latest release](../../releases/latest) and run it.
+2. Windows may show **"Windows protected your PC"**, because mobiLink isn't code-signed (signing
+   certificates cost money). Click **More info**, then **Run anyway**.
+3. Choose where to install (no administrator rights needed). The installer adds mobiLink to the Start
+   menu and the desktop, and to **Settings > Apps** for uninstalling.
+4. Start **mobiLink**. It opens full-screen on the AMPCD by itself (it finds the 800 × 800 screen),
+   shows simulated data until the game connects, then switches to live data.
+
+Settings (`config.json`) are in the install folder under `resources\app`. Reinstalling or updating
+replaces them with the defaults.
+
+## Run from the source code (optional)
+
+For developers. Needs [Node.js](https://nodejs.org) (the LTS version). In PowerShell, inside the `app` folder:
 
 ```
 npm install

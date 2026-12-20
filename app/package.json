@@ -12,10 +12,12 @@
     "outlines": "node tools/clean-outlines.js",
     "ships": "node tools/build-outline-map.js",
     "release": "node tools/release.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "installer": "node tools/installer.js"
   },
   "devDependencies": {
-    "electron": "^45.7.0"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "@grpc/grpc-js": "^1.14.7",
@@ -24,5 +26,55 @@
   "allowScripts": {
     "@grpc/grpc-js@1.14.7": true,
     "@grpc/proto-loader@0.8.1": true
+  },
+  "build": {
+    "appId": "io.github.jimbo0270.mobilink",
+    "productName": "mobiLink",
+    "copyright": "Copyright © 2026 the mobiLink author",
+    "directories": {
+      "output": "../dist",
+      "buildResources": "build"
+    },
+    "asar": false,
+    "files": [
+      "package.json",
+      "src/**",
+      "renderer/**",
+      "tools/svgpath.js",
+      "data/*.json",
+      "config.json",
+      "!data/telemetry-log.jsonl"
+    ],
+    "extraResources": [
+      {
+        "from": "../Outlines-clean",
+        "to": "Outlines-clean"
+      },
+      {
+        "from": "../proto-cig",
+        "to": "proto-cig"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "mobiLink-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "mobiLink",
+      "uninstallDisplayName": "mobiLink"
+    }
   }
 }
