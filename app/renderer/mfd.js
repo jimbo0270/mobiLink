@@ -6,7 +6,7 @@
    - Chord timing, merge, themes and button numbering live in core.js, where the tests can reach them. */
 (function () {
 "use strict";
-var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics;
+var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics, HP = window.MFDHidPad;
 
 // ---- State: shape the telemetry sends (partial updates are fine) ----
 var S={
@@ -401,19 +401,55 @@ function extraButton(n){
 // Diagnostics page (user 2026-12-20): opened and closed with a spare AMPCD button (pad.extra "mfd:diagnostics"; demo key G),
 // over whatever screen is showing (seated, on foot, EVA). Not part of the Menu cycle.
 var DIAG=false;
-// ---- Gamepad (the AMPCD usually shows up as a game controller) ----
+// ---- AMPCD buttons ----
+// One AMPCD button pressed; n is its number in the user's button map (1-28).
+function padButton(n){var o=ALL[PAD_MAP[n-PAD_BASE]];if(o)input(o);else extraButton(n)}
+// Read straight from the device (WebHID, renderer/hidpad.js) when possible: the Gamepad API shows only 4 controllers,
+// and with vJoy and HidHide the AMPCD fell out of them (2026-12-21). While the direct read works, the Gamepad API's
+// copy of the AMPCD is ignored, so a press never counts twice. Main grants WebHID access to the AMPCD only.
+var hidOpen=0,hidHeld={},hidSeen=new WeakSet();
+function hidAttach(dev){
+  if(!dev||dev.opened||hidSeen.has(dev)||!C.padMatches(dev.productName||"",CFG.pad.device)||!HP.hasButtons(dev.collections))return;
+  hidSeen.add(dev);
+  var lay=HP.layout(dev.collections),key=dev.productName+":"+dev.productId;
+  dev.open().then(function(){
+    hidOpen++;console.log("[pad] Reading "+dev.productName+" directly (WebHID)");
+    dev.addEventListener("inputreport",function(e){
+      var f=lay[e.reportId];if(!f)return;
+      var now=HP.pressed(f,new Uint8Array(e.data.buffer,e.data.byteOffset,e.data.byteLength)),hk=key+":"+e.reportId;
+      HP.newlyPressed(hidHeld[hk],now).forEach(function(n){
+        if(CFG.padDebug){document.getElementById("sub").textContent="Map button "+n;console.log("[pad] "+dev.productName+" (WebHID): map button "+n+(document.hasFocus()?"  [MFD has focus]":"  [another window has focus]"))}
+        padButton(n)});
+      hidHeld[hk]=now});
+  }).catch(function(e){hidSeen.delete(dev);console.warn("[pad] Could not open "+dev.productName+" directly ("+e.message+"); using the Gamepad API")});
+}
+function hidStart(){
+  if(!navigator.hid){console.warn("[pad] WebHID not available; using the Gamepad API");return}
+  navigator.hid.addEventListener("connect",function(e){hidAttach(e.device)});
+  navigator.hid.addEventListener("disconnect",function(e){if(C.padMatches(e.device.productName||"",CFG.pad.device)&&hidOpen>0){hidOpen--;hidHeld={};console.log("[pad] "+e.device.productName+" disconnected")}});
+  var find=function(){return navigator.hid.getDevices().then(function(ds){ds.forEach(hidAttach);return ds.length})};
+  find().then(function(n){
+    // getDevices only lists devices already allowed. If the AMPCD isn't open yet, ask main to request it: Chromium only
+    // allows requestDevice during a click or key press, which main can stand in for. Main picks the AMPCD; no dialog appears.
+    setTimeout(function(){if(!hidOpen&&window.mfd.hidRequest)window.mfd.hidRequest()},300)});
+}
+// Called by main (as a user gesture) after mfd.hidRequest().
+window.mfdHidRequest=function(){if(!navigator.hid||hidOpen||!CFG)return;
+  navigator.hid.requestDevice({filters:[]}).then(function(ds){if(!ds.length)console.warn("[pad] No AMPCD found through WebHID; using the Gamepad API");ds.forEach(hidAttach)})
+    .catch(function(e){console.warn("[pad] WebHID: "+e.message+"; using the Gamepad API")})};
+// Gamepad API: the fallback for the AMPCD, and the only path when WebHID can't open it.
 var held={};
 function poll(){
   var pads=navigator.getGamepads?navigator.getGamepads():[];
   for(var p=0;p<pads.length;p++){var g=pads[p];if(!g)continue;
     // Only the AMPCD drives the MFD ("pad.device" in config.json); other controllers (stick, throttle) are ignored.
-    var mine=C.padMatches(g.id,CFG.pad.device);
+    var mine=C.padMatches(g.id,CFG.pad.device)&&!hidOpen;
     for(var b=0;b<g.buttons.length;b++){var k=p+"_"+b,d=g.buttons[b].pressed;
       if(d&&!held[k]){
         if(CFG.padDebug){var msg="Index "+b+" = map button "+(b+PAD_BASE);
           if(mine)document.getElementById("sub").textContent=msg;
-          console.log("[pad] "+g.id+": "+msg+(mine?"":" (ignored: not the AMPCD)")+(document.hasFocus()?"  [MFD has focus]":"  [another window has focus]"))}
-        if(mine){var o=ALL[PAD_MAP[b]];if(o)input(o);else extraButton(b+PAD_BASE)}}
+          console.log("[pad] "+g.id+": "+msg+(mine?"":hidOpen?" (ignored: read directly instead)":" (ignored: not the AMPCD)")+(document.hasFocus()?"  [MFD has focus]":"  [another window has focus]"))}
+        if(mine)padButton(b+PAD_BASE)}
       held[k]=d}}
   requestAnimationFrame(poll);
 }
@@ -567,6 +603,7 @@ function start(cfg){
   setInterval(simulate,1000);
   setInterval(tick,1000);tick();
   requestAnimationFrame(poll);
+  hidStart();
   // After the start-up screen: in demo mode show the first demo ship; with live data, play the boot screen for the ship already reported.
   // Then pick the display mode from the player's state (seated, on foot, EVA).
   var afterStart=function(){

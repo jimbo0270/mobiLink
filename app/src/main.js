@@ -106,11 +106,35 @@ function createWindow() {
   win.webContents.on("did-finish-load", () => win.webContents.setZoomFactor(1 / s));
   if (full) win.setFullScreen(true);
 
+  allowAmpcdHid(win.webContents.session);
+
   // Show the screen's console messages in this terminal.
   win.webContents.on("console-message", (e) => console.log("[screen] " + e.message));
   win.loadFile(path.join(ROOT, "renderer", "index.html"));
   win.on("closed", () => { win = null; });
 }
+
+// ---- AMPCD read directly (WebHID), past the Gamepad API's 4-controller limit (2026-12-21) ----
+// Only the device whose name contains pad.device ("AMPCD") is allowed; the screen gets no other HID device.
+function isAmpcd(dev) {
+  const want = String(config.pad.device || "").toLowerCase();
+  return !!dev && (!want || String(dev.name || dev.productName || "").toLowerCase().includes(want));
+}
+function allowAmpcdHid(ses) {
+  // Electron allows every permission check by default; keep that (it includes "hid"). Which HID device may be
+  // opened is decided by the two handlers below.
+  ses.setPermissionCheckHandler(() => true);
+  ses.setDevicePermissionHandler((d) => d.deviceType === "hid" && isAmpcd(d.device));
+  ses.on("select-hid-device", (event, details, callback) => {
+    event.preventDefault();
+    const dev = details.deviceList.find(isAmpcd);
+    if (!dev) console.warn(`[pad] No HID device named like "${config.pad.device}" found. Devices seen: ${details.deviceList.map((d) => d.name).join(", ") || "none"}`);
+    callback(dev ? dev.deviceId : "");
+  });
+}
+ipcMain.on("hid-request", (e) => {
+  e.sender.executeJavaScript("window.mfdHidRequest && window.mfdHidRequest()", true).catch((err) => console.warn("[pad] WebHID request failed:", err.message));
+});
 
 // ---- Messages from the screen ----
 ipcMain.handle("get-config", () => rendererConfig(config, { padDebug: PAD_DEBUG, version: app.getVersion() }));

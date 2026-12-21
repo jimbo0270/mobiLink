@@ -8,5 +8,6 @@ contextBridge.exposeInMainWorld("mfd", {
   send: (cmd) => ipcRenderer.send("command", String(cmd)),
   onTelemetry: (fn) => { ipcRenderer.on("telemetry", (_e, data) => fn(data)); },
   onNotice: (fn) => { ipcRenderer.on("notice", (_e, n) => fn(n)); },  // short message to show, e.g. a failed game action
-  onLink: (fn) => { ipcRenderer.on("link", (_e, s) => fn(s)); }        // connection to the game: {connected, message}
+  onLink: (fn) => { ipcRenderer.on("link", (_e, s) => fn(s)); },       // connection to the game: {connected, message}
+  hidRequest: () => ipcRenderer.send("hid-request")                     // ask main to open the AMPCD through WebHID (needs a "user gesture")
 });

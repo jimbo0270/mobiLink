@@ -90,6 +90,11 @@ See `app/README.md` for settings and the other commands.
 The six power arrows on the left are meant to be bound in the game's own keybindings
 (power increase / decrease for weapons, engines and shields), because the game offers no action for them.
 
+**Many controllers, vJoy or HidHide:** mobiLink reads the AMPCD's buttons straight from the device, so it
+works however many other controllers (real or vJoy) are connected (since 1.0.1). If you hide your real
+controllers from the game with **HidHide**, add mobiLink to HidHide's **Applications** list
+(`mobiLink.exe` in the install folder), or mobiLink can't see the AMPCD's buttons either.
+
 ## Support and privacy contact
 
 Please report problems, questions and privacy concerns on this project's GitHub page,

@@ -1,6 +1,6 @@
 {
   "name": "sc-mfd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Star Citizen MFD for the Moza AMPCD",
   "main": "src/main.js",
