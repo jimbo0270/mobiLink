@@ -1,0 +1,45 @@
+/* Argo Ship page (renderer/argo.js), user 2026-12-24. Everything is under #safe.ar-on, which mfd.js sets only while that
+   page shows. The casing, frame and glass are img/argo-panel.png (tools/make-argo-panel.js). */
+/* Saira, SIL Open Font License: fonts/Saira-OFL.txt */
+@font-face{font-family:"Saira";src:url("fonts/Saira.ttf");font-weight:100 900;font-stretch:50% 125%}
+@font-face{font-family:"Saira";src:url("fonts/Saira-Italic.ttf");font-weight:100 900;font-stretch:50% 125%;font-style:italic}
+#safe.ar-on{--acc:#f5e45a;--ink:#1a1d1b;--text:#f3f1e4;--dim:#a9b0ab;--line:#474f50;--arf:Saira,Bahnschrift,sans-serif;background:#343a36 url("img/argo-panel.png") 0 0/750px 745px no-repeat}
+/* Edge buttons: moulded keys with corner brackets, backlit teal when on */
+#safe.ar-on .o i{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:108px;height:35px;padding:0;border:2px solid #0b0d0c;border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);color:#f3f1e4;background:linear-gradient(#ffffff29 0 1px,transparent 1px),linear-gradient(#2a2f2c,#161917);font:italic 700 12.5px/13.5px var(--arf);font-stretch:125%;letter-spacing:0;white-space:nowrap}
+#safe.ar-on .o i::before,#safe.ar-on .o i::after{content:"";position:absolute;width:6px;height:6px;border:0 solid #f0c3ae}
+#safe.ar-on .o i::before{left:4px;top:4px;border-width:1.5px 0 0 1.5px}#safe.ar-on .o i::after{right:4px;bottom:4px;border-width:0 1.5px 1.5px 0}
+#safe.ar-on .o.on i::before,#safe.ar-on .o.on i::after,#safe.ar-on .o.arm i::before,#safe.ar-on .o.arm i::after{display:none}
+#safe.ar-on #B .o:first-child i{width:98px;left:4px}
+#safe.ar-on #R .o i{width:78px;height:46px;white-space:normal;left:3px}#safe.ar-on #R .o:nth-child(4) i{padding:0 14px}
+#safe.ar-on #L .o i{width:66px;height:40px;left:-2px}#safe.ar-on #G .o i{width:60px;height:38px;left:-5px}
+#safe.ar-on .o.on i{color:#06262a;background:linear-gradient(#ffffff99 0 1px,transparent 1px),linear-gradient(#7be0e6,#3aa9b4)}
+#safe.ar-on .o.on{filter:drop-shadow(0 0 4px #4fc3cc77)}
+#safe.ar-on .o.arm i{color:#1a1d1b;background:#ff4a3a}
+#safe.ar-on .o i svg{width:18px;height:14px}
+#safe.ar-on .o::before{background:#f5e45a}
+/* WPN / ENG / SHLD: outlined lamps with one cut corner, yellow while powered */
+#safe.ar-on .co i{position:relative;z-index:0;left:-2px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:56px;height:30px;padding:0;border:0;color:#8f9793;background:#747c7a;clip-path:polygon(0 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px));font:600 17px/28px var(--arf);font-stretch:75%;letter-spacing:0}
+#safe.ar-on .co i::before{content:"";position:absolute;z-index:-1;inset:2px;background:#1c201e;clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
+#safe.ar-on .co.on i{color:#f5e45a;background:#f5e45a}
+#safe.ar-on #clock{font:600 25px/24px var(--arf);font-stretch:75%;letter-spacing:0;right:9px;top:8px}
+#safe.ar-on #crew{right:9px;top:32px;padding:0;border:0;color:#ff9d78;background:none;clip-path:none;font:600 14px/16px var(--arf);font-stretch:75%;letter-spacing:0;text-transform:uppercase}
+#safe.ar-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.ar-on #page{position:absolute;inset:0;display:block}
+/* The ship's name is stamped in the plate; the page title and number sit in the bar at the foot of the glass */
+#safe.ar-on #hdr{position:absolute;z-index:1;left:112px;top:54px;width:526px;height:44px;padding:0;border:0}
+#safe.ar-on #hdr .ml-mark{width:40px}#safe.ar-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.ar-on .hd-ttl span{position:absolute;left:305px;top:4px;width:218px;text-align:center;font:800 var(--ar-name,21px)/35px var(--arf);font-stretch:var(--ar-wide,125%);letter-spacing:.1em;text-indent:.1em;text-transform:uppercase;white-space:nowrap;color:#c3c8b9;text-shadow:0 1.5px 0 #060706}
+#safe.ar-on .hd-ttl h1{position:absolute;left:71px;top:517px;width:384px;text-align:center;text-transform:uppercase;font:600 22px/34px var(--arf);font-stretch:75%;letter-spacing:1px;color:#2b1a12}
+#safe.ar-on .pgn{position:absolute;left:23px;top:517px;width:42px;text-align:center;font:600 17px/34px var(--arf);font-stretch:75%;letter-spacing:0;color:#ff9d78;border:0;border-radius:0;padding:0;background:none}
+#safe.ar-on #ftr{position:absolute;left:135px;top:618px;width:480px;padding:0;border:0;font:500 13.5px/18px var(--arf);font-stretch:75%;letter-spacing:0;color:#a9b0ab}
+.ar,.ar-q{position:absolute;left:0;top:0}
+.ar{width:750px;height:745px;display:block;font-family:Saira,Bahnschrift,sans-serif;font-weight:500;font-stretch:75%}
+.ar text{white-space:pre}
+.ar-q{left:241px;top:137px;width:268px;height:268px}.ar-q svg{width:268px;height:268px;display:block}
+/* Flight indicators */
+.ar-l path{fill:none;stroke:#747c7a;stroke-width:1.3}.ar-l text{fill:#959d9a}
+.ar-l.on path{fill:#f5e45a;stroke:#f5e45a}.ar-l.on text,.ar-l.warn text{fill:#1a1d1b}
+.ar-l.armed path{stroke:#f5e45a;stroke-dasharray:4 3}.ar-l.armed text{fill:#f5e45a}
+.ar-l.warn path{fill:#ff8f2e;stroke:#ff8f2e}.ar-l.none{opacity:.45}
+.ar-blink{animation:arblink .5s steps(1) infinite}
+@keyframes arblink{50%{opacity:.3}}

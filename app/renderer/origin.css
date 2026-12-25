@@ -1,0 +1,41 @@
+/* Origin Ship page (renderer/origin.js), user 2026-12-24. Everything is under #safe.og-on, which mfd.js sets only while that
+   page shows. The cabin and glass panels are img/origin-panel.png (tools/make-origin-panel.js). */
+/* Barlow Condensed, SIL Open Font License: fonts/BarlowCondensed-OFL.txt */
+@font-face{font-family:"Barlow Condensed";font-weight:400;src:url("fonts/BarlowCondensed-Regular.ttf")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url("fonts/BarlowCondensed-Medium.ttf")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url("fonts/BarlowCondensed-SemiBold.ttf")}
+#safe.og-on{--acc:#dbe7ff;--ink:#0a0b0d;--text:#fff;--dim:#c9dcff;--line:#3a3836;--ogf:"Barlow Condensed",Bahnschrift,sans-serif;background:#050505 url("img/origin-panel.png") 0 0/750px 745px no-repeat}
+#safe.og-on .o,#safe.og-on .co{font:600 21px/20px var(--ogf);letter-spacing:.8px}
+#safe.og-on .o i,#safe.og-on .co i{padding:5px 16px;clip-path:none}
+#safe.og-on .o.on i,#safe.og-on .co.on i{background:linear-gradient(#fff,#dbe7ff 50%,#a9c6fb);clip-path:polygon(0 50%,12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%)}
+#safe.og-on .o.arm i{background:#ff4a7d}
+#safe.og-on .o.on,#safe.og-on .co.on{filter:drop-shadow(0 0 4px rgba(201,220,255,.7))}
+#safe.og-on #L,#safe.og-on #G{margin-left:-5px}#safe.og-on #L .o::before{left:5px}#safe.og-on #R{margin-right:-6px}#safe.og-on #R .o::before{right:6px}
+#safe.og-on .o i path[d^="M11 1L"]{d:path("M11 1L21 19L11 14L1 19Z")}#safe.og-on .o i path[d^="M11 19"]{d:path("M11 19L21 1L11 6L1 1Z")}
+#safe.og-on #clock{font:500 26px/28px var(--ogf);letter-spacing:0;right:10px;top:9px}
+#safe.og-on #crew{right:10px;top:45px;font:500 16.500px/23px var(--ogf);letter-spacing:1.2px;padding:0 13px;border:0;color:#c9dcff;clip-path:none;isolation:isolate}
+#safe.og-on #crew::before,#safe.og-on .pgn::before{content:"";position:absolute;inset:0 4px;background:rgba(0,0,0,.55);border:1.2px solid #c9dcff;border-radius:2px;transform:skewX(-20deg);z-index:-1}
+#safe.og-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.og-on #page{position:absolute;inset:0;display:block}
+#safe.og-on #hdr{position:absolute;left:112px;top:53px;width:526px;height:50px;padding:0;border:0}
+#safe.og-on #hdr .ml-mark{width:42px}#safe.og-on #hdr .ml-wm{font-size:28px;color:#fff}
+#safe.og-on .hd-ttl h1{position:relative;isolation:isolate;font:600 19px/25px var(--ogf);letter-spacing:1.4px;padding:0 18px;color:#0a0b0d}
+#safe.og-on .hd-ttl h1::before{content:"";position:absolute;inset:0 5px;background:linear-gradient(#fff,#dbe7ff 50%,#a9c6fb);border-radius:2px;transform:skewX(-23deg);z-index:-1;box-shadow:0 0 7px rgba(201,220,255,.5)}
+#safe.og-on .hd-ttl span{font:500 18px/22px var(--ogf);letter-spacing:1.2px;color:#c9dcff;padding-right:4px}
+#safe.og-on .hd-ttl .pgn,#safe.og-on .pgn{position:relative;isolation:isolate;font:500 16.500px/25px var(--ogf);letter-spacing:0;color:#c9dcff;border:0;padding:0 14px}
+#safe.og-on .pgn:empty{display:none}
+#safe.og-on .hd-row{gap:0}
+#safe.og-on #ftr{position:absolute;left:136px;top:668px;width:476px;padding:0;border:0;font:500 15px/20px var(--ogf);letter-spacing:.5px;text-transform:none;color:#aaa7a2}
+.og,.og-q{position:absolute;left:0;top:0}
+.og{width:750px;height:745px;display:block;font-family:"Barlow Condensed",Bahnschrift,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;font-variant-ligatures:none}
+.og-ship{will-change:transform} /* a layer of its own: its soft shading isn't redrawn when a number changes */
+.og-q{left:262px;top:180px;width:210px;height:210px}.og-q svg{width:210px;height:210px;display:block}
+.og text{white-space:pre}
+.og-l .a{fill:none;stroke:none;stroke-width:6;opacity:.22;stroke-linejoin:round}.og-l .b{fill:rgba(0,0,0,.5);stroke:rgba(201,220,255,.35);stroke-width:1.3}.og-l text{fill:#aaa7a2}
+.og-l.on .a{stroke:#c9dcff}.og-l.on .b{fill:url(#og-ice);stroke:none}.og-l.on text,.og-l.warn text{fill:#0a0b0d}
+.og-l.armed .b{stroke:#c9dcff;stroke-dasharray:5 4}.og-l.armed text{fill:#c9dcff}
+.og-l.warn .a{stroke:#e9ee3c}.og-l.warn .b{fill:#e9ee3c;stroke:none}.og-l.none{opacity:.45}
+.og-m.none{opacity:.4}.og-m.spool text:last-child,.og-blink{animation:ogblink .5s steps(1) infinite}
+@keyframes ogblink{50%{opacity:.3}}
+.og-ring{transform-origin:203px 382px;animation:ogring 1.6s linear infinite}
+@keyframes ogring{to{transform:scale(.31)}}

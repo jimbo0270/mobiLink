@@ -19,6 +19,8 @@ function normalize(s) {
   t = t.replace(/\bmk (i{1,3}|iv|v|vi)\b/g, (_, r) => "mk " + ROMAN[r]);
   return t.replace(/\s+/g, " ");
 }
+// Manufacturer names of more than one word, already normalized.
+const MAKERS = /^(?:consolidated outland|c o|roberts space industries|grey s market|aegis dynamics|anvil aerospace|drake interplanetary|origin jumpworks|crusader industries|argo astronautics|kruger intergalactic|gatac manufacture|tumbril land systems|greycat industrial) (?=.)/;
 const tokenKey = (n) => n.split(" ").sort().join(" ");
 
 function createShipFinder(ships, overrides = {}) {
@@ -36,6 +38,7 @@ function createShipFinder(ships, overrides = {}) {
     return byVariant.get(n) || byOutline.get(n) || byTokens.get(tokenKey(n)) || null;
   }
   function stripPrefix(n) {
+    if (MAKERS.test(n)) return n.replace(MAKERS, "");
     const words = n.split(" ");
     return words.length > 1 && PREFIXES.includes(words[0]) ? words.slice(1).join(" ") : null;
   }

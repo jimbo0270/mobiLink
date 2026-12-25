@@ -83,6 +83,12 @@
     return h + "</g>";
   }
 
+  // The streaks on their own, for a page that draws its own ship (drake.js). which: "far" (behind) or "near" (over it).
+  function qtLayer(which, now) {
+    var id = "qtl-" + which;
+    return '<svg viewBox="0 0 400 400">' + qtDefs(id) + (which === "far" ? streaks(now, id, STREAKS, "qt-far", 0) : streaks(now, id, NEAR, "qt-near", 2)) + "</svg>";
+  }
+
   // Landing gear mark (user 2026-12-20): while the gear is down, three wheel symbols on the silhouette like a
   // three-green gear panel: nose wheel on the centre line a fifth of the way down, two mains wide at 70%. The game
   // doesn't say where a ship's gear really is, so the places are fixed shares of the outline's box. Green when
@@ -255,5 +261,5 @@
     return h + "</svg>";
   }
 
-  return { gearMark: gearMark, gBar: gBar, gZone: gZone, gText: gText, G_MAX: G_MAX, boostBar: boostBar, boostShown: boostShown, boostLit: boostLit, BOOST_N: BOOST_N, altTape: altTape, altText: altText, altFrac: altFrac, altZone: altZone, ALT_ZONES: ALT_ZONES, FT: FT, svg: svg, hasFace: hasFace, qtHidesShields: qtHidesShields, arc: arc, polar: polar, fillTop: fillTop, level: level, FALLBACK: FALLBACK, ARC_R: ARC_R, ARC_W: ARC_W, SHIP_SCALE: SHIP_SCALE };
+  return { gearMark: gearMark, qtLayer: qtLayer, gBar: gBar, gZone: gZone, gText: gText, G_MAX: G_MAX, boostBar: boostBar, boostShown: boostShown, boostLit: boostLit, BOOST_N: BOOST_N, altTape: altTape, altText: altText, altFrac: altFrac, altZone: altZone, ALT_ZONES: ALT_ZONES, FT: FT, svg: svg, hasFace: hasFace, qtHidesShields: qtHidesShields, arc: arc, polar: polar, fillTop: fillTop, level: level, FALLBACK: FALLBACK, ARC_R: ARC_R, ARC_W: ARC_W, SHIP_SCALE: SHIP_SCALE };
 });

@@ -1,0 +1,52 @@
+/* Mirai Ship page (renderer/mirai.js), user 2026-12-24. Everything is under #safe.mr-on, which mfd.js sets only while that
+   page shows. Pictures: img/mirai-panel.png, mirai-sky.png, mirai-space.png (tools/make-mirai-panel.js). */
+/* Audiowide and Chakra Petch, SIL Open Font License: fonts/Audiowide-OFL.txt, fonts/ChakraPetch-OFL.txt */
+@font-face{font-family:"Audiowide";src:url("fonts/Audiowide-Regular.ttf")}
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-Medium.ttf");font-weight:500}
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-Bold.ttf");font-weight:700}
+#safe.mr-on{--acc:#a5f7e6;--ink:#0b0c0e;--text:#f3f6f2;--dim:#c0c7d0;--line:#4d4636;--mrw:Audiowide,Bahnschrift,sans-serif;--mrf:"Chakra Petch",Bahnschrift,sans-serif;background:#0c0d10 url("img/mirai-panel.png") 0 0/750px 745px no-repeat}
+#safe.mr-on .o::before{background:#a5f7e6}
+#safe.mr-on #T .o::before,#safe.mr-on #B .o::before{height:7px}#safe.mr-on #L .o::before,#safe.mr-on #R .o::before{width:7px}
+/* Edge buttons: black keys, the name over a small lamp (i::after) */
+#safe.mr-on .o i{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100px;height:32px;padding:0 0 9px;border:1.1px solid #6a6f7a;border-radius:4px;clip-path:none;color:#d5d9de;background:linear-gradient(#26282b,#0e0f11);box-shadow:0 1.5px 2px #000a;font:400 10.5px/12px var(--mrw);letter-spacing:0;white-space:nowrap}
+#safe.mr-on .o i::after,#safe.mr-on .co i::after{content:"";position:absolute;box-sizing:border-box;left:50%;bottom:4px;width:22px;height:5.5px;margin-left:-11px;border:1.2px solid #5b5f66;border-radius:1.5px;background:#15171a}
+#safe.mr-on .o.on i{color:#f2fffc;border:1.6px solid #a5f7e6;text-shadow:0 0 6px #a5f7e6}
+#safe.mr-on .o.on i::after,#safe.mr-on .co.on i::after{border-color:#a5f7e6;background:#e6fff9;box-shadow:0 0 7px 1px #a5f7e6}
+#safe.mr-on .o.arm i{color:#fff;border-color:#ff3a2e}#safe.mr-on .o.arm i::after{border-color:#ff3a2e;background:#ff8a80}
+#safe.mr-on #T .o i{top:-4px}#safe.mr-on #B .o i{top:1px}#safe.mr-on #B .o:first-child i{width:92px;left:4px}
+#safe.mr-on #R .o i{width:64px;height:38px;left:11px;white-space:normal}#safe.mr-on #R .o:nth-child(4) i{height:48px;padding:0 4px 9px}
+#safe.mr-on #L .o i,#safe.mr-on #G .o i{width:48px;height:36px;left:-12px;padding:0;color:#f3f6f2}#safe.mr-on #G .o i{width:44px;height:30px;left:-18px;top:-2px}
+#safe.mr-on #L .o i::after,#safe.mr-on #G .o i::after{display:none}
+#safe.mr-on .o i svg{width:22px;height:17px}
+#safe.mr-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3} /* chevrons in place of the solid arrows */
+#safe.mr-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.mr-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: a glowing word over a lamp while powered */
+#safe.mr-on .co i{position:relative;left:-12px;display:inline-block;box-sizing:border-box;width:52px;height:30px;padding:0;text-align:center;clip-path:none;border:0;color:#7d86a0;background:none;font:400 12px/18px var(--mrw);letter-spacing:0}
+#safe.mr-on .co.on i{color:#f2fffc;text-shadow:0 0 6px #a5f7e6}
+#safe.mr-on #clock{font:600 23px/24px var(--mrf);letter-spacing:0;right:9px;top:7px}
+#safe.mr-on #crew{right:9px;top:31px;padding:0;border:0;color:#a5f7e6;background:none;clip-path:none;font:600 12.5px/16px var(--mrf);letter-spacing:0;text-transform:uppercase}
+#safe.mr-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.mr-on #page{position:absolute;inset:0;display:block}
+/* Name top right on the glass; the page number and title sit in the bar near the foot */
+#safe.mr-on #hdr{position:absolute;z-index:1;left:109px;top:57px;width:532px;height:44px;padding:0;border:0}
+#safe.mr-on #hdr .ml-mark{width:40px}#safe.mr-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.mr-on .hd-ttl span{position:absolute;right:0;top:9px;font:400 var(--mr-name,18px)/28px var(--mrw);letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:#f2fffc;text-shadow:0 0 7px #a5f7e6b0}
+#safe.mr-on .hd-ttl h1{position:absolute;left:126px;top:584px;width:280px;text-align:center;text-transform:uppercase;font:600 16px/24px var(--mrf);letter-spacing:1px;color:#f3f6f2}
+#safe.mr-on .pgn{position:absolute;left:62px;top:584px;width:58px;text-align:center;font:600 15px/24px var(--mrf);letter-spacing:0;color:#f3f6f2;border:0;border-radius:0;padding:0;background:none}
+#safe.mr-on #ftr{position:absolute;left:109px;top:672px;width:532px;padding:0;border:0;font:500 12.5px/18px var(--mrf);letter-spacing:0;text-transform:none;color:#c0c7d0}
+/* Behind the glass: space, and the sky over it, fading slowly from one to the other */
+.mr-bg{position:absolute;left:96px;top:51px;width:558px;height:450px;border-radius:12px;background:url("img/mirai-space.png") 0 0/558px 450px;box-shadow:inset 0 0 0 1px #b9c6d873}
+.mr-sky{background-image:url("img/mirai-sky.png");opacity:0;transition:opacity 2.5s}.mr-sky.on{opacity:1}
+.mr,.mr-q{position:absolute;left:0;top:0}
+.mr{width:750px;height:745px;display:block;font-family:"Chakra Petch",Bahnschrift,sans-serif;font-weight:500}
+.mr text{white-space:pre}.mr .mr-s{font-weight:600}.mr .mr-b{font-weight:700}.mr .mr-w{font-family:Audiowide,Bahnschrift,sans-serif;font-weight:400}
+.mr-q{left:247px;top:157px;width:256px;height:256px}.mr-q svg{width:256px;height:256px;display:block}
+/* Flight indicators: toggle switches */
+.mr-l .mr-tx{fill:#b5aa90}.mr-l .gl,.mr-l .mr-gw{display:none}.mr-l .mr-mid{display:none}.mr-l .mr-lv{transform:scaleY(-1);transition:transform .15s}.mr-l .mr-lp{fill:#15171a;stroke:#5b5f66;stroke-width:1.2}
+.mr-l.on .mr-tx{fill:#f2fffc}.mr-l.on .mr-gl{display:inline;fill:#a5f7e6;opacity:.75}.mr-l.on .mr-gw{display:inline;fill:#a5f7e6}.mr-l.on .mr-lv{transform:none}.mr-l.on .mr-lp{fill:#e6fff9;stroke:#a5f7e6}
+.mr-l.armed .mr-tx{fill:#f0ead8}.mr-l.armed .mr-lv{display:none}.mr-l.armed .mr-mid{display:inline}.mr-l.armed .mr-lp{stroke:#a5f7e6;stroke-width:1.4;stroke-dasharray:4 2.5}
+.mr-l.warn .mr-tx{fill:#ffd08a}.mr-l.warn .mr-gl{display:inline;fill:#ffb347;opacity:.75}.mr-l.warn .mr-gw{display:inline;fill:#ffb347}.mr-l.warn .mr-lp{fill:#ffe2b0;stroke:#ffb347}
+.mr-l.none{opacity:.55}
+.mr-blink{animation:mrblink .5s steps(1) infinite}
+@keyframes mrblink{50%{opacity:.3}}

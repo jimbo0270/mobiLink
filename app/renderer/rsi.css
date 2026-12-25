@@ -1,0 +1,38 @@
+/* RSI Ship page (renderer/rsi.js), user 2026-12-24. Everything is under #safe.rs-on, which mfd.js sets only while that page
+   shows. The housing, screen and title bar are img/rsi-panel.png (tools/make-rsi-panel.js). */
+/* Oxanium, SIL Open Font License: fonts/Oxanium-OFL.txt */
+@font-face{font-family:"Oxanium";font-weight:200 800;src:url("fonts/Oxanium.ttf")}
+#safe.rs-on{--acc:#eceafc;--ink:#15161e;--text:#f7f6ff;--dim:#cfc9ee;--line:#4a485a;--rsf:Oxanium,Bahnschrift,sans-serif;background:#0b0b0f url("img/rsi-panel.png") 0 0/750px 745px no-repeat}
+/* Edge buttons: eight-sided with a white outline, solid white when on */
+#safe.rs-on .o i{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:104px;height:34px;padding:0;border:0;border-radius:0;color:#f7f6ff;background:#dcd8f0;
+  clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);font:600 15px/15px var(--rsf);letter-spacing:.3px;white-space:nowrap;box-shadow:none}
+#safe.rs-on .o i::before{content:"";position:absolute;z-index:-1;inset:2px;background:#0c0c11;clip-path:polygon(8.200px 0,calc(100% - 8.200px) 0,100% 8.200px,100% calc(100% - 8.200px),calc(100% - 8.200px) 100%,8.200px 100%,0 calc(100% - 8.200px),0 8.200px)}
+#safe.rs-on #T .o i{top:2px}#safe.rs-on #B .o i{bottom:-2px}#safe.rs-on #B .o:first-child i{width:96px;left:3px}
+#safe.rs-on #R .o i{width:80px;height:40px;white-space:normal}
+#safe.rs-on #L .o i{width:64px;height:36px}#safe.rs-on #G .o i{width:54px;height:36px;left:-4px}
+#safe.rs-on .o.on i{color:#15161e;font-weight:700;background:#fff}#safe.rs-on .o.on i::before{background:#eceafc}
+#safe.rs-on .o.arm i{color:#fff;background:#ffc3bb}#safe.rs-on .o.arm i::before{background:#f4503f}
+#safe.rs-on .o i svg{width:22px;height:17px}
+/* WPN / ENG / SHLD: a white tag while powered, an outlined one while off */
+#safe.rs-on .co i{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:62px;height:24px;padding:0;clip-path:none;border:1.4px solid #6d6a82;border-radius:0;color:#cfc9ee;background:#0c0c11;font:600 15.5px/24px var(--rsf);letter-spacing:.8px}
+#safe.rs-on .co.on i{color:#15161e;font-weight:700;border-color:#eceafc;background:#eceafc}
+#safe.rs-on #clock{font:600 21px/24px var(--rsf);letter-spacing:0;right:10px;top:13px}
+#safe.rs-on #crew{right:9px;top:47px;box-sizing:border-box;min-width:69px;text-align:center;font:600 13px/21px var(--rsf);letter-spacing:.8px;padding:0 8px;border:1.6px solid #ffc78a;border-radius:4px;color:#ffc78a;background:#0c0c11;clip-path:none}
+#safe.rs-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.rs-on #page{position:absolute;inset:0;display:block}
+/* The page title sits on the bar at the foot of the screen, the page number on its left tab */
+#safe.rs-on #hdr{position:absolute;z-index:1;left:112px;top:53px;width:526px;height:46px;padding:0;border:0}
+#safe.rs-on #hdr .ml-mark{width:42px}#safe.rs-on #hdr .ml-wm{font-size:28px;color:#f7f6ff}
+#safe.rs-on .hd-ttl span{font:600 18px/28px var(--rsf);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;color:#f7f6ff;padding-top:14px}
+#safe.rs-on .hd-ttl h1{position:absolute;left:87px;top:572px;width:352px;text-align:center;text-transform:uppercase;font:600 18px/24px var(--rsf);letter-spacing:2.2px;color:#f7f6ff}
+#safe.rs-on .pgn{position:absolute;left:15px;top:570px;box-sizing:border-box;width:72px;text-align:center;font:600 15px/28px var(--rsf);letter-spacing:0;color:#f7f6ff;border:0;border-radius:0;padding:0;background:none}
+#safe.rs-on #ftr{position:absolute;left:113px;top:671px;width:525px;padding:0;border:0;font:600 12px/18px var(--rsf);letter-spacing:.7px;text-transform:uppercase;color:#cfc9ee}
+.rs,.rs-q{position:absolute;left:0;top:0}
+.rs{width:750px;height:745px;display:block;font-family:Oxanium,Bahnschrift,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.rs text{white-space:pre}
+.rs-q{left:242px;top:134px;width:210px;height:210px}.rs-q svg{width:210px;height:210px;display:block}
+.rs-l rect{fill:none}.rs-l text{fill:#8e8ba2}.rs-l path{fill:none;stroke:#4a4858;stroke-width:2.5}
+.rs-l.on text,.rs-l.armed text{fill:#ffc78a}.rs-l.on path{stroke:#ffc78a}.rs-l.armed path{stroke:#ffc78a;stroke-dasharray:3.2 2.2}
+.rs-l.warn rect{fill:#e8941f}.rs-l.warn text{fill:#15161e}.rs-l.warn path{stroke:#15161e}.rs-l.none{opacity:.45}
+.rs-blink{animation:rsblink .5s steps(1) infinite}
+@keyframes rsblink{50%{opacity:.3}}

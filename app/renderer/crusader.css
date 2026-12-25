@@ -1,0 +1,44 @@
+/* Crusader Ship page (renderer/crusader.js), user 2026-12-24. Everything is under #safe.cu-on, which mfd.js sets only while that
+   page shows. Picture: img/crusader-panel.png (tools/make-crusader-panel.js). */
+/* Exo 2, SIL Open Font License: fonts/Exo2-OFL.txt */
+@font-face{font-family:"Exo 2";src:url("fonts/Exo2.ttf");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Exo 2";src:url("fonts/Exo2-Italic.ttf");font-weight:100 900;font-style:italic}
+#safe.cu-on{--acc:#5aa9ff;--ink:#0c1420;--text:#d6efff;--dim:#a89f90;--line:#3a4a60;--cuf:"Exo 2",Bahnschrift,sans-serif;background:#5f4c38 url("img/crusader-panel.png") 0 0/750px 745px no-repeat}
+#safe.cu-on .o::before{background:#d6efff}
+#safe.cu-on #T .o::before,#safe.cu-on #B .o::before{height:7px}#safe.cu-on #L .o::before,#safe.cu-on #R .o::before{width:7px}
+/* Edge buttons: sand-coloured push keys in a dark well; blue with a lit ring when on */
+#safe.cu-on .o i{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:102px;height:30px;padding:0;border:0;border-radius:8px;clip-path:none;color:#1a140a;background:linear-gradient(#d3b892,#a48967);box-shadow:inset 0 0 0 1.5px #2f2614,inset 0 0 0 3px #1d170d,inset 0 4px 0 #ffffff50;font:800 13.5px/13px var(--cuf);letter-spacing:0;white-space:nowrap}
+#safe.cu-on .o.on i{color:#0c1420;background:#5aa9ff;box-shadow:inset 0 0 0 1.5px #d6efff,inset 0 0 0 3px #1d170d,inset 0 4px 0 #ffffff50,0 0 9px #7dbcffc0}
+#safe.cu-on .o.arm i{color:#fff;background:#d8341a;box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px #1d170d}
+#safe.cu-on #T .o i{top:-4px}#safe.cu-on #B .o i{top:1px}#safe.cu-on #B .o:first-child i{width:98px}
+#safe.cu-on #R .o i{width:62px;height:35px;left:11px;white-space:normal}#safe.cu-on #R .o:nth-child(4) i{height:42px;padding:0 10px}
+#safe.cu-on #L .o i{width:52px;height:35px;left:-13px}#safe.cu-on #G .o i{width:46px;height:29px;left:-18px;top:-4px}
+#safe.cu-on .o i svg{width:22px;height:17px}
+#safe.cu-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3.200} /* chevrons in place of the solid arrows */
+#safe.cu-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.cu-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: dark plates, mint while powered */
+#safe.cu-on .co i{position:relative;left:-13px;display:inline-block;box-sizing:border-box;width:52px;padding:0;text-align:center;clip-path:none;border:1px solid #0c0903;border-radius:7px;color:#8f8674;background:#15110a;font:800 14px/21px var(--cuf);letter-spacing:0}
+#safe.cu-on .co.on i{color:#8dffe6}
+#safe.cu-on #clock{font:700 24px/24px var(--cuf);letter-spacing:0;right:9px;top:6px;color:#fff}
+#safe.cu-on #crew{right:9px;top:31px;padding:0;border:0;color:#cfe8ff;background:none;clip-path:none;font:700 13px/16px var(--cuf);letter-spacing:0;text-transform:uppercase}
+#safe.cu-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.cu-on #page{position:absolute;inset:0;display:block}
+/* Logo and name at the top of the screen; the page number and title sit in the bar at its foot */
+#safe.cu-on #hdr{position:absolute;z-index:1;left:113px;top:56px;width:524px;height:46px;padding:0;border:0}
+#safe.cu-on #hdr .ml-mark{width:38px}#safe.cu-on #hdr .ml-wm{font-size:22.500px;color:#fff}
+#safe.cu-on .hd-ttl span{position:absolute;right:0;top:14px;font:italic 700 var(--cu-name,19px)/28px var(--cuf);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;color:#d6efff}
+#safe.cu-on .hd-ttl h1{position:absolute;left:58px;top:463px;width:408px;text-align:center;text-transform:uppercase;font:italic 700 17px/23px var(--cuf);letter-spacing:1px;color:#fff}
+#safe.cu-on .pgn{position:absolute;left:-4px;top:463px;width:56px;text-align:center;font:italic 700 15px/23px var(--cuf);letter-spacing:0;color:#d6efff;border:0;border-radius:0;padding:0;background:none}
+#safe.cu-on #ftr{position:absolute;left:111px;top:546px;width:528px;padding:0;border:0;font:italic 500 12.5px/18px var(--cuf);letter-spacing:0;text-transform:none;color:#a89f90}
+.cu,.cu-q{position:absolute;left:0;top:0}
+.cu{width:750px;height:745px;display:block;font-family:"Exo 2",Bahnschrift,sans-serif;font-weight:500;font-style:italic}
+.cu text{white-space:pre}
+.cu-q{left:243px;top:141px;width:264px;height:264px}.cu-q svg{width:264px;height:264px;display:block}
+/* Flight indicators: small push buttons with a light ring */
+.cu-l{color:#8f8674}.cu-l .g{fill:#7dbcff;fill-opacity:0}.cu-l .w{fill:#241d11;stroke:#4a3f28;stroke-width:2}.cu-l .f{fill:url(#cu-key);stroke:#1c160c}
+.cu-l.on{color:#7dbcff}.cu-l.on .g{fill-opacity:.4}.cu-l.on .w{stroke:#a9d6ff}.cu-l.on .f{fill:#9fd0ff}
+.cu-l.armed{color:#7dbcff}.cu-l.armed .w{stroke:#a9d6ff;stroke-dasharray:4 3}
+.cu-l.warn{color:#ffc928}.cu-l.warn .g{fill:#ffc928;fill-opacity:.4}.cu-l.warn .w{stroke:#ffe9a0}.cu-l.warn .f{fill:#ffc928}
+.cu-l.none{opacity:.5}
+.cu-blink{animation:cublink .5s steps(1) infinite}
+@keyframes cublink{50%{opacity:.3}}

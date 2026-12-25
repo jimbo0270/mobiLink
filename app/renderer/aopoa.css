@@ -1,0 +1,50 @@
+/* Aopoa Ship page (renderer/aopoa.js), user 2026-12-24. Everything is under #safe.ao-on, which mfd.js sets only while that
+   page shows. The well, light, crystals and metal slats are img/aopoa-panel.png (tools/make-aopoa-panel.js). */
+/* Jost, SIL Open Font License: fonts/Jost-OFL.txt. Its A with a line over it (San'tok.yai) comes out wrong, so the
+   unicode-range leaves accented letters outside Latin-1 to the next font. */
+@font-face{font-family:"Jost";src:url("fonts/Jost.ttf");font-weight:100 900;unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:"Jost";font-style:italic;src:url("fonts/Jost-Italic.ttf");font-weight:100 900;unicode-range:U+0-FF,U+2000-206F}
+#safe.ao-on{--acc:#ffb22e;--ink:#2a1a00;--text:#eafffd;--dim:#86bccb;--line:#1c5a66;--aof:Jost,"Segoe UI",Bahnschrift,sans-serif;background:#030b0f url("img/aopoa-panel.png") 0 0/750px 745px no-repeat}
+#safe.ao-on .o::before{background:#35e3e0}
+#safe.ao-on #T .o::before,#safe.ao-on #B .o::before{height:7px}#safe.ao-on #L .o::before,#safe.ao-on #R .o::before{width:7px}
+/* Edge buttons: leaning blue keys (i::before is the key), mirrored left and right; solid orange when on */
+#safe.ao-on .o i,#safe.ao-on .co i{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:96px;height:29px;padding:0;border:0;clip-path:none;color:#d6f0ff;background:none;font:600 14.5px/14px var(--aof);letter-spacing:0;white-space:nowrap;--k:-12.4deg}
+#safe.ao-on .o i::before,#safe.ao-on .co i::before{content:"";position:absolute;z-index:-1;inset:0;box-sizing:border-box;border:1.6px solid #4db2ee;border-radius:5px;background:linear-gradient(#0a2f47,#0a4a66);box-shadow:0 0 7px #2f9be055;transform:skewX(var(--k))}
+#safe.ao-on #T .o:nth-child(n+4) i,#safe.ao-on #B .o:nth-child(n+4) i,#safe.ao-on #R .o i{--k:12.4deg}
+#safe.ao-on #T .o i{top:-3px}#safe.ao-on #B .o i{top:0;height:30px}#safe.ao-on #B .o:first-child i{width:90px;left:4px}
+#safe.ao-on #R .o i{width:60px;height:36px;left:10px;white-space:normal}#safe.ao-on #R .o:nth-child(4) i{height:42px;padding:0 6px}
+#safe.ao-on #L .o i{width:54px;height:36px;left:-10px;color:#c4fffb}#safe.ao-on #G .o i{width:48px;height:30px;left:-14px;top:-2px;color:#c4fffb}
+#safe.ao-on .o.on i{color:#2a1a00;font-weight:700}
+#safe.ao-on .o.on i::before{border-color:#ffe3a1;background:linear-gradient(#ffc44d,#f08c0a);box-shadow:0 0 9px #ffb22eaa}
+#safe.ao-on .o.arm i{color:#fff}#safe.ao-on .o.arm i::before{border-color:#ffc0ba;background:#d8332a}
+#safe.ao-on .o i svg{width:22px;height:17px}
+#safe.ao-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3} /* chevrons in place of the solid arrows */
+#safe.ao-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.ao-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: a word beside a small light, lime while powered */
+#safe.ao-on .co i{left:-10px;width:56px;height:24px;justify-content:flex-end;padding-right:18px;color:#7f9aa5;font-size:14px}
+#safe.ao-on .co i::before{border:0;border-radius:0;background:#0a3b55d9;box-shadow:none}
+#safe.ao-on .co i::after{content:"";position:absolute;right:7px;top:4px;width:7px;height:16px;border-radius:1.5px;background:#06191d}
+#safe.ao-on .co.on i{color:#d6f0ff}#safe.ao-on .co.on i::after{background:#c3f52a;box-shadow:0 0 7px #c3f52aaa}
+#safe.ao-on #clock{font:500 23px/24px var(--aof);letter-spacing:0;right:9px;top:7px}
+#safe.ao-on #crew{right:9px;top:32px;padding:0;border:0;color:#c3f52a;background:none;clip-path:none;font:600 12.5px/16px var(--aof);letter-spacing:0;text-transform:uppercase}
+#safe.ao-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.ao-on #page{position:absolute;inset:0;display:block}
+/* Name top right; the page number and title sit in the bar near the foot */
+#safe.ao-on #hdr{position:absolute;z-index:1;left:97px;top:49px;width:557px;height:44px;padding:0;border:0}
+#safe.ao-on #hdr .ml-mark{width:40px}#safe.ao-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.ao-on .hd-ttl span{position:absolute;right:0;top:9px;font:400 var(--ao-name,25px)/32px var(--aof);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:#eafffd}
+#safe.ao-on .hd-ttl h1{position:absolute;left:153px;top:591px;width:250px;text-align:center;text-transform:uppercase;font:italic 600 16px/24px var(--aof);letter-spacing:.5px;color:#eafffd}
+#safe.ao-on .pgn{position:absolute;left:80px;top:591px;width:46px;text-align:center;font:600 14px/24px var(--aof);letter-spacing:0;color:#c3f52a;border:0;border-radius:0;padding:0;background:none}
+#safe.ao-on #ftr{position:absolute;left:101px;top:672px;width:544px;padding:0;border:0;font:500 13px/18px var(--aof);letter-spacing:0;text-transform:none;color:#86bccb}
+.ao,.ao-q{position:absolute;left:0;top:0}
+.ao{width:750px;height:745px;display:block;font-family:Jost,"Segoe UI",Bahnschrift,sans-serif;font-weight:500}
+.ao text{white-space:pre}.ao-i{font-style:italic}.ao-s{font-weight:600}.ao .ao-b{font-weight:700}
+.ao-q{left:253px;top:179px;width:244px;height:244px}.ao-q svg{width:244px;height:244px;display:block}
+/* Flight indicators: brushed-metal slats whose words glow while on */
+.ao-l path{fill:#04191d;fill-opacity:.4;stroke:#2c7077;stroke-width:1.2}.ao-l text{fill:#7f9a9f;font-weight:600}.ao-l .gl{fill:none}
+.ao-l.on path{fill:none;stroke:#c4fffb;stroke-width:1.6}.ao-l.on .tx{fill:#f2fffe;font-weight:700}.ao-l.on .gl{fill:#35e3e0;font-weight:700}
+.ao-l.armed path{stroke:#c4fffb;stroke-dasharray:4 3}.ao-l.armed .tx{fill:#9be9e6}
+.ao-l.warn path{fill:none;stroke:#ffb22e;stroke-width:1.6}.ao-l.warn .tx{fill:#ffd48a;font-weight:700}.ao-l.warn .gl{fill:#ffb22e;font-weight:700}
+.ao-l.none{opacity:.5}
+.ao-blink{animation:aoblink .5s steps(1) infinite}
+@keyframes aoblink{50%{opacity:.3}}

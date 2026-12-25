@@ -8,15 +8,21 @@ mobiLink turns a **Moza AMPCD** (the 800 × 800 cockpit display with 20 buttons)
 multi-function display for Star Citizen. It reads the game's official local telemetry and shows it
 full-screen on the AMPCD, with the screen labelling the buttons around its edge.
 
-**▶ Watch the demo video on YouTube: https://youtu.be/8GomyIIYpko**
+**▶ Watch the demo video on YouTube: https://youtu.be/8GomyIIYpko** (recorded with version 1, before the new Ship pages)
 
 ## What it does
 
+- **A cockpit for every manufacturer (new in 2.0):** the Ship page is styled after each maker's own cockpit:
+  Aegis, Anvil, Aopoa, Argo, Banu, Consolidated Outland, Crusader, Drake, Esperia, Gatac, Kruger, Mirai,
+  MISC, Origin and RSI. Other makers keep the standard page.
+- **Landing display (new in 2.0):** close to the ground, the new Ship pages show the distance to the ground in
+  each maker's own style (from 500 ft, or 3,000 to 5,000 ft for makers of big ships). Drake shows height
+  above ground on a counter instead.
 - **Ship pages:** hull and shields on the ship's outline (with a landing-gear mark), fuel, speed,
   altitude, air density, boost, G-meter, flight-assist indicators, quantum travel, location, weapons,
   countermeasures, power switches and warning lights.
-- **Operator modes:** the screen switches by itself to a Mining, Salvage or Refuel page, each with its
-  own look and buttons, when your seat changes mode.
+- **Operator modes:** the screen switches by itself to a Mining, Salvage, Refuel, Scanning or Turret page,
+  each with its own look and buttons, when your seat changes mode.
 - **Contract page:** the tracked contract's title, objective, progress, time left and your wallet.
 - **CrimeStat badge** and crew role on every page.
 - **Ground vehicles:** their own page with a speedometer and heading strip, ready for when the game
@@ -106,6 +112,8 @@ under **Issues**.
   Star Citizen SDK. They are covered by the **Star Citizen Developer Terms and Licence** in
   `proto-cig/LICENSE` (free, non-commercial, Star Citizen only). Anyone who receives them takes their
   licence directly from RSI.
+- The fonts in `app/renderer/fonts/` belong to their authors and are free fonts under the **SIL Open Font License**
+  (Yellowtail: **Apache License 2.0**). Each font's licence file is beside it.
 - mobiLink is free. It has no fees, adverts or paid features.
 - **Everything else in this project** (the mobiLink code, design and ship outlines) is
   Copyright © 2026 the mobiLink author. **All rights reserved.** You are welcome to download and use
@@ -114,4 +122,4 @@ under **Issues**.
 
 ## Roadmap
 
-- **1.1:** pages for hover (gravlev) vehicles.
+- Pages for hover (gravlev) vehicles.

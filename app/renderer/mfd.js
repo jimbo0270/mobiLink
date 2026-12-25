@@ -6,7 +6,7 @@
    - Chord timing, merge, themes and button numbering live in core.js, where the tests can reach them. */
 (function () {
 "use strict";
-var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics, HP = window.MFDHidPad;
+var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics, HP = window.MFDHidPad, DK = window.MFDDrake, AV = window.MFDAnvil, OG = window.MFDOrigin, AG = window.MFDAegis, RS = window.MFDRsi, MI = window.MFDMisc, KR = window.MFDKruger, AR = window.MFDArgo, GT = window.MFDGatac, OL = window.MFDOutland, AO = window.MFDAopoa, MR = window.MFDMirai, BN = window.MFDBanu, ES = window.MFDEsperia, CU = window.MFDCrusader;
 
 // ---- State: shape the telemetry sends (partial updates are fine) ----
 var S={
@@ -82,7 +82,8 @@ function input(o){if(chordInput)chordInput.input(o)}
 
 // ---- Manufacturer themes (from config.json) ----
 function themeFor(str){return C.themeFor(THEMES,str)}
-function setTheme(t){var st=document.documentElement.style;for(var k in DEF)st.setProperty("--"+k,t[k]||DEF[k]);
+var THEME=null; // the theme in use
+function setTheme(t){THEME=t;var st=document.documentElement.style;for(var k in DEF)st.setProperty("--"+k,t[k]||DEF[k]);
   // Altitude gauge colour: the theme's own "alt" if it has one, otherwise the complement of its accent (user 2026-12-19).
   st.setProperty("--cmp",t.alt||C.complement(t.acc||DEF.acc))}
 
@@ -94,14 +95,14 @@ function boot(t){
   // The boot screen carries the new ship's colours itself, since the page underneath may still have the old ones.
   for(var k in DEF)el.style.setProperty("--"+k,t&&t[k]||DEF[k]);
   document.getElementById("bm").textContent=S.ship.manufacturer||t.label||"";
-  document.getElementById("bs").textContent=S.ship.name||"";
+  document.getElementById("bs").textContent=C.shipLabel(S.ship.name);
   // A theme can set its own time ("bootMs" in its entry in config.json), otherwise the general "bootMs".
   // Straight after the start-up screen (bootLead > 0), the boot screen starts already shown, underneath the start-up
   // screen while that fades out, and runs that much longer so it is still seen for its full time.
   var lead=bootLead;bootLead=0;
   var ms=(t&&t.bootMs||BOOT_MS)+lead;el.style.setProperty("--bootms",ms+"ms");
   // Console line typed while it loads, e.g. "> link vessel://drake/cutlass-black"
-  var bc=document.getElementById("bc"),line="> link "+(isGround()?"vehicle":"vessel")+"://"+slug(t&&t.id!="default"?t.id:"unknown")+"/"+slug(S.ship.name||"vessel");
+  var bc=document.getElementById("bc"),line="> link "+(isGround()?"vehicle":"vessel")+"://"+slug(t&&t.id!="default"?t.id:"unknown")+"/"+slug(C.shipLabel(S.ship.name)||"vessel");
   bc.textContent=line;setTyping(bc,line.length+1,150,Math.round(ms*.35));
   clearTimeout(bootTimer);el.className="";void el.offsetWidth;el.className="on"+(lead?" nofadein":"");booting=true;
   bootTimer=setTimeout(function(){el.className="";booting=false},ms);
@@ -219,11 +220,26 @@ function flightGrid(s){
   return '<div class="box fbox"><div class="fgrid">'+h+'</div></div>';
 }
 
+// ---- Cockpit-style Ship pages (user 2026-12-23 on): for themes with a "cockpit" in config.json, in place of the normal
+// Ship page. Only that page: Navigation, Weapons and the rest, ground vehicles and the operator modes keep their own look.
+// Each is built once and then updated, so its parts can move (cockpit.js); ckPage is null while another page shows.
+// To add one: a module with html() and create(el), its styles under #safe.<cls>, an entry here, "cockpit" on the theme.
+var COCKPITS={drake:{mod:DK,cls:"dk-on"},anvil:{mod:AV,cls:"av-on"},origin:{mod:OG,cls:"og-on"},aegis:{mod:AG,cls:"ag-on"},rsi:{mod:RS,cls:"rs-on"},misc:{mod:MI,cls:"mi-on"},kruger:{mod:KR,cls:"kr-on"},argo:{mod:AR,cls:"ar-on"},gatac:{mod:GT,cls:"gt-on"},outland:{mod:OL,cls:"ol-on"},aopoa:{mod:AO,cls:"ao-on"},mirai:{mod:MR,cls:"mr-on"},banu:{mod:BN,cls:"bn-on"},esperia:{mod:ES,cls:"es-on"},crusader:{mod:CU,cls:"cu-on"}},ckPage=null,ckMod=null;
+function cockpitOn(){return !DIAG&&MODE=="ship"&&!OP&&PAGES[cur]=="Ship"&&!isGround()&&THEME&&COCKPITS[THEME.cockpit]||null}
+function drawCockpit(pg,ck){
+  if(!ckPage||ckMod!=ck.mod){pg.style.gridTemplateRows="";pg.innerHTML=ck.mod.html();ckPage=ck.mod.create(pg);ckMod=ck.mod}
+  var s=S.ship,qt=s.qt&&s.qt.state;
+  ckPage.update({ship:Object.assign({},s,{name:C.shipLabel(s.name)}),shape:SHIP&&SHIP.shape,note:!SHIP?"No outline for this ship":!SHIP.shape?"Outline file missing":"",clock:C.clockText(new Date(),CLOCK_24H),
+    rates:{fuel:FUEL_RATE.fuel.rate(),qfuel:FUEL_RATE.qfuel.rate()},ind:C.indState,
+    trend:function(p,r){return "\u25B2"+r.toFixed(r<10?1:0)+"%/min "+RF.dur((100-p)/r*60)}, // being refuelled: rate and time to full
+    traveling:qt=="traveling",hideShields:G.qtHidesShields(qt,s.master&&s.master.mode),qt:function(w){return G.qtLayer(w,Date.now())}});
+}
+
 // ---- Center pages (still the mockup pages; they get rebuilt around the real telemetry fields later) ----
 var needleFrom=null;
 var R={Ship:
 // Ground vehicles: the needle sweeps from the speed shown last time (needleFrom) to the new one.
-function(){if(isGround()){var gp=GV.page(S.ship,SHIP,SPEED_MAX_MPH,needleFrom);needleFrom=S.ship.speed;return {sub:S.ship.name,g:gp.g,html:gp.html}}
+function(){if(isGround()){var gp=GV.page(S.ship,SHIP,SPEED_MAX_MPH,needleFrom);needleFrom=S.ship.speed;return {sub:C.shipLabel(S.ship.name),g:gp.g,html:gp.html}}
  var s=S.ship,h=s.shields||{},hull=isNum(s.hull)?Math.max(0,Math.min(100,s.hull)):null;
  var anyFace=G.hasFace(s.shields);
  var faces=[["F","front"],["R","right"],["B","back"],["L","left"]].map(function(f){var v=h[f[1]];
@@ -237,7 +253,7 @@ function(){if(isGround()){var gp=GV.page(S.ship,SHIP,SPEED_MAX_MPH,needleFrom);n
  var bst=G.boostShown(s.boost)?'<div class="box bstbox">'+G.boostBar(s.boost)+'</div>':"";
  // Being refuelled (user 2026-12-20): while a tank is clearly filling, its fill rate and time to full replace the Speed row.
  var fill=RF.fillRow("Fill H\u2082",s.fuel,FUEL_RATE.fuel.rate())+RF.fillRow("Fill QT",s.qfuel,FUEL_RATE.qfuel.rate());
- return {sub:s.name,g:(bst?"auto ":"")+"1fr auto",html:bst+
+ return {sub:C.shipLabel(s.name),g:(bst?"auto ":"")+"1fr auto",html:bst+
  (isNum(s.altitude)?'<div class="sp-main has-alt'+(bst?" tight":"")+'" style="grid-template-rows:1fr'+" auto".repeat(nRows-1)+';--alt-rows:span '+nRows+'">':'<div class="sp-main'+(bst?" tight":"")+'" style="grid-template-rows:1fr'+" auto".repeat(nRows-1)+'">')+'<div class="box gbox"><div class="gauge">'+G.svg({shape:SHIP&&SHIP.shape,hull:hull,shields:s.shields,id:"hullclip",qt:s.qt&&s.qt.state,master:s.master&&s.master.mode,gear:s.gear,now:Date.now()})+
  '<div class="gside"><div class="gk">Hull</div><div class="big gv g-'+(hull===null?"none":G.level(hull))+'">'+(hull===null?"--":Math.round(hull)+'<span class="unit">%</span>')+'</div>'+
  (hull===null?'<div class="gnote">No hull data</div>':'')+(note?'<div class="gnote">'+note+'</div>':'')+
@@ -361,6 +377,7 @@ function draw(){
   // hard to read but never unreadable. Every screen, seated or not, since it is the player who is intoxicated.
   var ix=S.actor&&S.actor.vitals&&S.actor.vitals.intox;ix=typeof ix=="number"?Math.max(0,Math.min(3,Math.round(ix))):0;
   for(var il=1;il<=3;il++)sf.toggle("intox-"+il,ix==il);
+  var ck=cockpitOn();for(var ci in COCKPITS)sf.toggle(COCKPITS[ci].cls,ck==COCKPITS[ci]);if(!ck)ckPage=null;
   if(DIAG){var dg=DG.page(S.debug);setText("pgn","");setText("title","Diagnostics");setText("sub",dg.sub);
     var dl=linkText();setText("flink","Diagnostics \u2014 "+dl);document.getElementById("fdot").className="ml-dot ml-"+(dl=="Live"?"ok":dl=="Demo"?"warn":"bad");
     setText("fver","mobiLink OS v"+(CFG.version||""));pg.style.gridTemplateRows=dg.g;pg.innerHTML=dg.html;return}
@@ -369,7 +386,7 @@ function draw(){
     var keep=pg.querySelector(".an-img");pg.style.gridTemplateRows="1fr";pg.innerHTML=q.html;
     var fresh=pg.querySelector(".an-img");if(keep&&fresh)fresh.replaceWith(keep);return}
   ["wpn","eng","shd"].forEach(function(k){document.getElementById("co_"+k).className="co"+(S.sys[k]?" on":"")});
-  var r=R[PAGES[cur]],g=PAGES[cur]=="Ship"&&isGround();r=r();
+  var r=R[PAGES[cur]],g=PAGES[cur]=="Ship"&&isGround();r=ck?{sub:C.shipLabel(S.ship.name)}:r();
   // Header: page title in the theme colour, the ship's name under it. Footer: link state and mobiLink OS version.
   setText("title",g?"Vehicle status":PAGES[cur]=="Ship"?"Vessel status":PAGES[cur]);
   setText("sub",r.sub||"");
@@ -379,7 +396,7 @@ function draw(){
   setText("flink",(g?"Vehicle":"Vessel")+" telemetry \u2014 "+link);
   document.getElementById("fdot").className="ml-dot ml-"+(link=="Live"?"ok":link=="Demo"?"warn":"bad");
   setText("fver","mobiLink OS v"+(CFG.version||""));
-  pg.style.gridTemplateRows=r.g;pg.innerHTML=r.html;
+  if(ck)drawCockpit(pg,ck);else{pg.style.gridTemplateRows=r.g;pg.innerHTML=r.html}
 }
 function setText(id,t){var el=document.getElementById(id);if(el.textContent!==t)el.textContent=t}
 // Footer link word, with the reason when the link is down: "No link · Wrong passphrase".
@@ -514,9 +531,10 @@ function simulate(){
   var ap=t%60;if(ap<40){var k=1-ap/40;S.ship.altitude=20000*k*k;S.ship.radarAlt=S.ship.altitude*0.85;S.ship.vsi=-1000*k}else{S.ship.altitude=null;S.ship.radarAlt=0;S.ship.vsi=0}
   S.ship.shields={front:55+45*Math.sin(t/3),back:50+50*Math.sin(t/7),left:70+25*Math.cos(t/5),right:30+15*Math.cos(t/4)};
   // Flight indicators: decoupled for 8 s every 40 s, G-Safe overridden by boost 2 s in 10, master mode NAV/SCM every 20 s (spooling 2.5 s).
-  var on={enabled:true,active:true};
-  S.ship.ifcs={coupled:{enabled:t%40<32,active:t%40<32},gsafe:{enabled:true,active:t%10>=2},stability:on,gravComp:{enabled:t%60<45,active:t%60<45},
-    esp:on,cruise:{enabled:t%30>=20,active:t%30>=20},speedLimiter:on,proximity:{enabled:true,active:t%16<8}};
+  // A new object for each indicator: live data is merged into these, so a shared one would tie the lamps together.
+  var on=function(){return {enabled:true,active:true}};
+  S.ship.ifcs={coupled:{enabled:t%40<32,active:t%40<32},gsafe:{enabled:true,active:t%10>=2},stability:on(),gravComp:{enabled:t%60<45,active:t%60<45},
+    esp:on(),cruise:{enabled:t%30>=20,active:t%30>=20},speedLimiter:on(),proximity:{enabled:true,active:t%16<8}};
   // Boost: 4.5 s burn every 20 s that nearly empties the reserves (critical below 12%), then they refill.
   // G-meter: about 1 G, pulling up to 8 G for 3 s in every 15 (peak kept until a reset).
   var gc=t%15,gl=gc<3?1+7*Math.sin(gc/3*Math.PI):1+0.3*Math.sin(t);S.ship.g={current:gl,peak:Math.max((S.ship.g&&S.ship.g.peak)||1,gl)};
@@ -565,7 +583,7 @@ function simulate(){
 }
 
 // ---- Clock (system time and time zone) ----
-function tick(){var t=C.clockText(new Date(),CLOCK_24H),el=document.getElementById("clock");if(el.textContent!=t)el.textContent=t}
+function tick(){var t=C.clockText(new Date(),CLOCK_24H),el=document.getElementById("clock");if(el.textContent!=t){el.textContent=t;if(ckPage)draw()}}
 
 // ---- Start-up: fetch settings, then build the screen ----
 function start(cfg){

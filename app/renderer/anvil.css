@@ -1,0 +1,28 @@
+/* Anvil Ship page (renderer/anvil.js), user 2026-12-24. Everything is under #safe.av-on, which mfd.js sets only while that
+   page shows. The casing and frames are img/anvil-panel.png (tools/make-anvil-panel.js). */
+@font-face{font-family:"Aldrich";src:url("fonts/Aldrich-Regular.ttf")} /* SIL Open Font License: fonts/Aldrich-OFL.txt */
+#safe.av-on{--acc:#5fe8bf;--ink:#0f1a14;--text:#c9f5e4;--dim:#7fb4dc;--line:#4a4632;background:#262318 url("img/anvil-panel.png") 0 0/750px 745px no-repeat}
+#safe.av-on .o,#safe.av-on .co{font-family:"Aldrich",Bahnschrift,sans-serif;font-size:16.5px;font-weight:400;line-height:19px}
+#safe.av-on .o i,#safe.av-on .co i{padding:6px 10px 3px}
+#safe.av-on .o.on,#safe.av-on .co.on{filter:drop-shadow(0 0 2px #0d0c08) drop-shadow(0 0 2px #0d0c08)}
+#safe.av-on #clock{font:400 21px/22px "Aldrich",Bahnschrift,sans-serif;letter-spacing:0;color:#d5fff0;right:10px;top:15px}
+#safe.av-on #crew{right:10px;top:47px;font:400 13.5px/18px "Aldrich",Bahnschrift,sans-serif;letter-spacing:1px;padding:2px 8px 0;color:#7fb4dc;border-color:#7fb4dc;clip-path:none}
+#safe.av-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.av-on #page{position:absolute;inset:0;display:block}
+#safe.av-on #hdr{position:absolute;left:112px;top:56px;width:526px;height:50px;padding:0;border:0}
+#safe.av-on #hdr .ml-mark{width:42px}#safe.av-on #hdr .ml-wm{font-size:28px;color:#d5fff0}
+#safe.av-on .hd-ttl h1{font:400 18px/22px "Aldrich",Bahnschrift,sans-serif;letter-spacing:1.6px;padding:2px 14px 0 16px;height:22px;color:#0f1a14;background:#5fe8bf}
+#safe.av-on .hd-ttl h1{line-height:22px}
+#safe.av-on .hd-ttl span{font:400 14px/20px "Aldrich",Bahnschrift,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#7fb4dc;margin-top:3px}
+#safe.av-on .pgn{font:400 12.5px/17px "Aldrich",Bahnschrift,sans-serif;letter-spacing:0;color:#7fb4dc;border:1.3px solid #6594b6;border-radius:0;padding:2px 6px 0}
+#safe.av-on .hd-row{gap:7px}
+#safe.av-on #ftr{position:absolute;left:112px;top:667px;width:526px;padding:0;border:0;font:400 11.5px/18px "Aldrich",Bahnschrift,sans-serif;letter-spacing:.6px;color:#7fb4dc}
+.av{position:absolute;inset:0;width:750px;height:745px;display:block;font-family:"Aldrich",Bahnschrift,sans-serif}
+.av text{white-space:pre}
+.av-glow{fill:none;stroke-width:5;opacity:.2;stroke-linejoin:round}
+.av-l path{fill:none;stroke:none;stroke-width:1.5}.av-l text{fill:#8c8468}
+.av-l.on path{fill:#1b3a30;stroke:#5fe8bf}.av-l.on text,.av-l.armed text{fill:#5fe8bf}
+.av-l.armed path{stroke:#5fe8bf;stroke-dasharray:5 4}
+.av-l.warn path{fill:#ecd94f;stroke:#ecd94f}.av-l.warn text{fill:#0f1a14}.av-l.none{opacity:.45}
+.av-m path{fill:#5fe8bf}.av-m.none{opacity:.35}.av-m.spool text:last-child,.av-blink{animation:avblink .5s steps(1) infinite}
+@keyframes avblink{50%{opacity:.3}}

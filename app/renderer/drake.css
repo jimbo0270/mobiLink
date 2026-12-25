@@ -1,0 +1,77 @@
+/* Drake Ship page (renderer/drake.js), user 2026-12-23. Everything is under #safe.dk-on, which mfd.js sets only while
+   that page shows. The metalwork is img/drake-panel.png (tools/make-drake-panel.js). */
+@font-face{font-family:"Share Tech Mono";src:url("fonts/ShareTechMono-Regular.ttf")} /* SIL Open Font License: fonts/ShareTechMono-OFL.txt */
+#safe.dk-on{--acc:#ffd99a;--ink:#1d1406;--text:#ffe6bd;--dim:#c9a36b;--line:#57504a;background:#28241f url("img/drake-panel.png") 0 0/750px 745px no-repeat}
+/* Button labels: lit = solid cream, like the cockpit's own "Power management" bar */
+#safe.dk-on .o,#safe.dk-on .co{font-size:18px}
+#safe.dk-on .o i,#safe.dk-on .co i{clip-path:none;padding:5px 9px}
+#safe.dk-on .o.on i,#safe.dk-on .co.on i{box-shadow:0 0 0 2px #191613,0 0 10px rgba(255,200,120,.35)}
+#safe.dk-on #clock{display:none}
+#safe.dk-on #crew{right:21px;top:47px;font-size:15px;font-weight:400;letter-spacing:0;line-height:20px;padding:1px 9px;color:#ff8058;border-color:#ff8058;clip-path:none}
+#safe.dk-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.dk-on #hdr{position:absolute;left:112px;top:55px;width:526px;height:50px;padding:0 18px;border:0}
+#safe.dk-on #hdr .ml-mark{width:42px}#safe.dk-on #hdr .ml-wm{font-size:25px;color:#ffd99a}
+#safe.dk-on .hd-ttl h1{font:400 21px/22px "Share Tech Mono",Consolas,monospace;letter-spacing:0;color:#ff8058}
+#safe.dk-on .hd-ttl span{font:14px/18px "Share Tech Mono",Consolas,monospace;letter-spacing:0;color:#ffd99a}
+#safe.dk-on .pgn{font:13px/16px "Share Tech Mono",Consolas,monospace;letter-spacing:0;color:#ffd99a;border-color:#7d7263}
+#safe.dk-on #page{position:absolute;inset:0;display:block}
+#safe.dk-on #ftr{position:absolute;left:112px;top:669px;width:526px;padding:0;border:0;font:14px/18px "Share Tech Mono",Consolas,monospace;letter-spacing:0;text-transform:none;color:#d0ab72}
+
+.dk{position:absolute;inset:0;color:#ffd99a;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums}
+.dk>*,.dk-crt>*{position:absolute}
+.dk i,.dk u{font-style:normal;text-decoration:none}
+.dk-t{transform:translate(-50%,-50%);font-size:14px;line-height:1.05;font-weight:400;white-space:nowrap}
+.dk-t.d{font-size:13px;color:#e0b878}.dk-t.vs{font-size:13px;color:#ff8058}
+/* Split-flap counters */
+.dk-fl{position:absolute;display:flex;gap:2px;padding:4px;background:#000;border-radius:4px;box-shadow:0 -1px 0 1px #0d0b09,1px 1px 0 1px #7d7263,inset 0 2px 5px #000}
+.dk-f{position:relative;flex:none;height:var(--h);border-radius:2px;overflow:hidden}
+.dk-f::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h)/2 - .5px);height:1px;background:#000}
+.dk-f i{position:absolute;left:0;top:0;width:100%;height:calc(var(--h)/2);overflow:hidden;background:#2b241a;transform-origin:bottom}
+.dk-f .b,.dk-f .lb{top:calc(var(--h)/2);background:#1f1a12;transform-origin:top}
+.dk-f .lt,.dk-f .lb{opacity:0}
+.dk-f u{position:absolute;left:0;top:0;width:100%;height:var(--h);line-height:var(--h);font-size:var(--s);font-weight:600;text-align:center;white-space:pre}
+.dk-f .b u,.dk-f .lb u{top:calc(var(--h)/-2)}
+.dk-clock{right:18px;top:6px}.dk-clock .dk-fl{position:relative}
+/* Height warning (gauge.js zones), low boost, high G */
+.dk .z1{color:#ffe14a}.dk .z2{color:#ffa531}.dk .z3{color:#ff5a3c}
+.dk .hot{color:#ff8058}.dk .amb{color:#f0a848}
+.dk .crit{color:#ff5a3c;fill:#ff5a3c;animation:dkblink .5s steps(1) infinite}
+@keyframes dkblink{50%{opacity:.35}}
+/* Drums */
+.dk-drum{background:#33291a;border-radius:3px;overflow:hidden;box-shadow:0 0 0 4px #000,0 -1px 0 5px #0d0b09,1px 1px 0 5px #7d7263}
+.dk-drum .n{position:absolute;left:0;top:74px;width:50px;height:34px;line-height:34px;padding-right:13px;text-align:right;font-size:27px;will-change:transform}
+.dk-drum .n.l3{font-size:20px}.dk-drum .n.l4{font-size:15px}
+.dk-drum .n::after{content:"";position:absolute;right:0;top:16px;width:10px;height:2px;background:#ffd99a}
+.dk-drum .m{position:absolute;right:0;top:90px;width:7px;height:2px;background:#d8923c;will-change:transform}
+.dk-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,2,.96),rgba(8,5,2,.55) 20%,rgba(8,5,2,.05) 40%,rgba(255,225,170,.07) 50%,rgba(8,5,2,.05) 60%,rgba(8,5,2,.55) 80%,rgba(8,5,2,.96))}
+.dk-ndl{fill:#ff8058;stroke:#1a0d06}
+.dk-z{font-size:27px;line-height:24px}.dk-z.s{font-size:17px}
+.dk-u{font-size:13px;line-height:16px;font-weight:400;color:#e0b878}
+/* OFF flag: drops over the altitude drum when there is no altitude */
+.dk-flag{position:absolute;padding-right:9px;left:0;right:0;top:66px;height:50px;transform:translateY(-130px);transition:transform .35s ease-in;display:flex;align-items:center;justify-content:center;
+  color:#1a0d06;font-size:18px;font-weight:700;background:linear-gradient(180deg,#ff9068,#d9593a);box-shadow:0 3px 6px rgba(0,0,0,.7)}
+.dk-drum.off .dk-flag{transform:none}
+/* Ship screen */
+.dk-crt{background:radial-gradient(ellipse at 50% 40%,#3d2c0f,#1d1406 85%);border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px #0b0907,1px 1px 0 2px #6b6155}
+.dk-scan{inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);box-shadow:inset 0 5px 9px rgba(0,0,0,.75),inset 4px 0 7px rgba(0,0,0,.45)}
+.dk-ship{left:22px;top:2px;width:250px;height:250px}
+.dk-ship .dim{fill:#7a5626}.dk-ship .h{fill:#ffd08a}.dk-ship .h.warn{fill:#ff9a3c}.dk-ship .h.bad{fill:#ff4a30}
+.dk-ship .s{fill:#f0a848}.dk-ship .s.warn{fill:#ff7048}.dk-ship .s.bad{fill:#ff3a26}
+.dk-ship .gear{fill:#1d1406;stroke:#fff3dc;stroke-width:2}.dk-ship .gear.move{stroke:#ff8058;animation:dkblink .6s steps(1) infinite}
+.dk-hull{right:10px;bottom:6px;text-align:right}
+.dk-hull small{display:block;font:15px/16px "Share Tech Mono",Consolas,monospace;color:#ff8058}
+.dk-hull b{display:block;font-size:28px;line-height:30px;font-weight:600}.dk-hull .warn{color:#ff9a3c}.dk-hull .bad{color:#ff4a30}
+.dk-note{left:10px;bottom:8px;width:72px;font:13px/14px "Share Tech Mono",Consolas,monospace;color:#e0b878}
+.dk-qt{left:22px;top:2px;width:250px;height:250px}.dk-qt svg{display:block;width:100%;height:100%}
+/* Dials and fuel meters */
+.dk-dial{overflow:visible;text-anchor:middle;font-size:13px;font-weight:600;fill:#ffd99a}.dk-dial .on{fill:#ff8058}
+.dk-meter{border-radius:5px;box-shadow:0 -1px 0 1px #0d0b09,1px 1px 0 1px #7d7263;font-size:14px;font-weight:600;fill:#ffd99a}
+.dk-meter text{font-weight:700}.dk-meter text.e{fill:#ff8058}.dk-meter .nm{font-style:italic}.dk-meter .pc{font-weight:600;white-space:pre}
+.dk-meter .low{fill:#ff5a3c}.dk-meter .fill{fill:#fff3dc}
+/* Lamps, like the cockpit's caution box: on = amber outline, off = plain dim, dashed = switched on but overridden */
+.dk-l{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#94866f;border:2px solid transparent}
+.dk-l.on{color:#ffd99a;background:#2e1f0a;border-color:#d8923c}.dk-l.armed{color:#ffd99a;border:2px dashed #d8923c}
+.dk-l.warn{color:#1d1406;background:#ff8058;border-color:#ff8058}.dk-l.none{opacity:.45}
+.dk-mode{background:#ffd99a;color:#1d1406;text-align:center;font-size:24px;line-height:26px;font-weight:700}
+.dk-mode small{display:block;font-size:13px;line-height:14px;padding-top:6px;font-weight:400}
+.dk-mode.none{background:none;color:#94866f}.dk-mode.spool span{animation:dkblink .5s steps(1) infinite}

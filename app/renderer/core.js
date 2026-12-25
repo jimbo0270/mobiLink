@@ -152,6 +152,11 @@
     return list.some(function (w) { var n = norm(w); return n && hay.indexOf(n) >= 0; });
   }
 
+  // The ship's name without its manufacturer, for the screen (user 2026-12-25): "Consolidated Outland Nomad" -> "Nomad".
+  // S.ship.name keeps the game's full name, which the theme and the outline lookup use.
+  var MAKER = /^(?:roberts space industries|rsi|aegis(?: dynamics)?|anvil(?: aerospace)?|drake(?: interplanetary)?|musashi industrial (?:and|&) starflight concern|misc|origin(?: jumpworks)?|crusader(?: industries)?|mirai|argo(?: astronautics)?|esperia|consolidated outland|c\.? ?o\.?|cnou|kruger(?: intergalactic)?|gatac(?: manufacture)?|aopoa|banu|grey['\u2019]?s market|tumbril(?: land systems)?|greycat(?: industrial)?)[\s_]+(?=\S)/i;
+  function shipLabel(name) { return String(name || "").trim().replace(MAKER, ""); }
+
   function merge(a, b) {
     if (!isPlainObject(b)) return a;
     Object.keys(b).forEach(function (k) {
@@ -305,7 +310,7 @@
 
   return {
     defaultButtons: defaultButtons,
-    opShipOk: opShipOk,
+    opShipOk: opShipOk, shipLabel: shipLabel,
     flattenButtons: flattenButtons,
     buildPadMap: buildPadMap,
     merge: merge, complement: complement,

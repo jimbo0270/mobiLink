@@ -1,0 +1,45 @@
+/* Gatac Ship page (renderer/gatac.js), user 2026-12-24. Everything is under #safe.gt-on, which mfd.js sets only while that
+   page shows. The sky, black frames and hologram shapes are img/gatac-panel.png (tools/make-gatac-panel.js). */
+/* Lexend, SIL Open Font License: fonts/Lexend-OFL.txt */
+@font-face{font-family:"Lexend";src:url("fonts/Lexend.ttf");font-weight:100 900}
+#safe.gt-on{--acc:#74f1ec;--ink:#0f0d26;--text:#f7f3ff;--dim:#c9bbf5;--line:#4a4290;--gtf:Lexend,Bahnschrift,sans-serif;--gth:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);--gts:-1.2px 0 0 #ff6ebe8c,1.2px 0 0 #5af0ff80,0 0 9px #9678ff8c;background:#17173d url("img/gatac-panel.png") 0 0/750px 745px no-repeat}
+/* Edge buttons: floating long hexagons, solid light when on */
+#safe.gt-on .o i{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:108px;height:31px;padding:0;border:0;clip-path:var(--gth);color:#f7f3ff;background:linear-gradient(90deg,#ff8cc4,#a78dff 12% 88%,#74f1ec);font:500 12.5px/13.5px var(--gtf);letter-spacing:0;white-space:nowrap}
+#safe.gt-on .o i::before{content:"";position:absolute;z-index:-1;inset:1.6px 2px;clip-path:var(--gth);background:#1b1842}
+#safe.gt-on #B .o:first-child i{width:92px;left:6px}#safe.gt-on #B .o:last-child i{width:92px;left:-2px}
+#safe.gt-on #R .o i{width:68px;height:34px;left:13px;white-space:normal}#safe.gt-on #R .o:nth-child(4) i{height:42px;padding:0 10px}
+#safe.gt-on #L .o i{width:58px;height:32px;left:-10px}#safe.gt-on #G .o i{width:50px;height:32px;left:-13px}
+#safe.gt-on .o.on i{color:#0f0d26;font-weight:600;background:#e2fffe}#safe.gt-on .o.on i::before{background:#74f1ec}
+#safe.gt-on .o.on{filter:drop-shadow(0 0 5px #74f1ec88)}
+#safe.gt-on .o.arm i{color:#0f0d26;background:#ffd5d9}#safe.gt-on .o.arm i::before{background:#ff5b6b}
+#safe.gt-on .o i svg{width:22px;height:17px}
+#safe.gt-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3} /* chevrons in place of the solid arrows */
+#safe.gt-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.gt-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: plain words over a line of light while powered */
+#safe.gt-on .co i{position:relative;left:-10px;display:inline-block;box-sizing:border-box;width:44px;height:28px;padding:0;text-align:center;clip-path:none;border:0;border-bottom:2.2px solid #4a4290;border-radius:0;color:#8f86c4;background:none;font:600 15px/25px var(--gtf);letter-spacing:0}
+#safe.gt-on .co.on i{color:#74f1ec;border-color:#74f1ec;box-shadow:0 5px 6px -4px #74f1ec99}
+#safe.gt-on #clock{font:400 22px/24px var(--gtf);letter-spacing:0;right:9px;top:8px}
+#safe.gt-on #crew{right:9px;top:33px;padding:0;border:0;color:#74f1ec;background:none;clip-path:none;font:500 11px/16px var(--gtf);letter-spacing:0;text-transform:uppercase}
+#safe.gt-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.gt-on #page{position:absolute;inset:0;display:block}
+/* Name top right; the page title and number sit between the triple chevrons */
+#safe.gt-on #hdr{position:absolute;z-index:1;left:112px;top:51px;width:526px;height:44px;padding:0;border:0}
+#safe.gt-on #hdr .ml-mark{width:40px}#safe.gt-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.gt-on .hd-ttl span{position:absolute;right:0;top:7px;font:300 var(--gt-name,25px)/32px var(--gtf);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:#f7f3ff;text-shadow:var(--gts)}
+#safe.gt-on .hd-ttl h1{position:absolute;left:83px;top:551px;width:360px;text-align:center;text-transform:uppercase;font:500 20px/28px var(--gtf);letter-spacing:1.5px;color:#f7f3ff}
+#safe.gt-on .pgn{position:absolute;left:4px;top:551px;width:44px;text-align:center;font:400 15px/28px var(--gtf);letter-spacing:0;color:#c9bbf5;border:0;border-radius:0;padding:0;background:none}
+#safe.gt-on #ftr{position:absolute;left:113px;top:671px;width:522px;padding:0;border:0;font:400 11.5px/18px var(--gtf);letter-spacing:0;text-transform:none;color:#c9bbf5}
+.gt,.gt-q{position:absolute;left:0;top:0}
+.gt{width:750px;height:745px;display:block;font-family:Lexend,Bahnschrift,sans-serif}
+.gt text{white-space:pre}
+.gt-q{left:258px;top:130px;width:234px;height:234px}.gt-q svg{width:234px;height:234px;display:block}
+/* The floating numbers, with a pink and a blue ghost either side */
+.gt-r{position:absolute;white-space:nowrap;font-family:Lexend,Bahnschrift,sans-serif;font-weight:400;color:#f7f3ff;text-shadow:var(--gts)}
+.gt-r[data-k=spdc],.gt-r[data-k=lnc]{font-weight:500}.gt-z{color:#6d62ad}.gt-u{color:#c9bbf5;margin-left:4px}.gt-r [data-k=fueltu],.gt-r [data-k=qfueltu]{margin-left:1px}.gt-r [data-k=bsttu]{margin-left:1px;color:inherit}
+/* Flight indicators */
+.gt-l .bx{fill:#2a2560;fill-opacity:.5;stroke:#7f78b0;stroke-width:1.2}.gt-l .gl{fill:none;stroke:none}.gt-l text{fill:#a49dcf}
+.gt-l.on .bx{fill:#74f1ec;fill-opacity:.92;stroke:#d4fffd}.gt-l.on .gl{stroke:#74f1ec;stroke-width:6;opacity:.22}.gt-l.on text,.gt-l.warn text{fill:#0f0d26;font-weight:600}
+.gt-l.armed .bx{stroke:#74f1ec;stroke-dasharray:4 3}.gt-l.armed text{fill:#74f1ec}
+.gt-l.warn .bx{fill:#ffb24d;fill-opacity:1;stroke:#ffe0b0}.gt-l.none{opacity:.5}
+.gt-blink{animation:gtblink .5s steps(1) infinite}
+@keyframes gtblink{50%{opacity:.3}}

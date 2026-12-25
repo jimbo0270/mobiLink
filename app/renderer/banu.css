@@ -1,0 +1,47 @@
+/* Banu Ship page (renderer/banu.js), user 2026-12-24. Everything is under #safe.bn-on, which mfd.js sets only while that
+   page shows. Picture: img/banu-panel.png (tools/make-banu-panel.js). */
+/* Quantico, SIL Open Font License: fonts/Quantico-OFL.txt */
+@font-face{font-family:"Quantico";src:url("fonts/Quantico-Regular.ttf");font-weight:400}
+@font-face{font-family:"Quantico";src:url("fonts/Quantico-Bold.ttf");font-weight:700}
+#safe.bn-on{--acc:#e2fb62;--ink:#141006;--text:#fff3df;--dim:#cbb08f;--line:#6b3a26;--bnf:Quantico,Bahnschrift,sans-serif;background:#0c0a08 url("img/banu-panel.png") 0 0/750px 745px no-repeat}
+#safe.bn-on .o::before{background:#f3ab82}
+#safe.bn-on #T .o::before,#safe.bn-on #B .o::before{height:7px}#safe.bn-on #L .o::before,#safe.bn-on #R .o::before{width:7px}
+/* Edge buttons: long hexagons (outline = ::before, face = ::after), dark red, solid lime when on */
+#safe.bn-on .o i{--hx:polygon(8.500px 0,calc(100% - 8.500px) 0,100% 50%,calc(100% - 8.500px) 100%,8.500px 100%,0 50%);position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:109px;height:30px;padding:0;border:0;clip-path:none;color:#fff3df;background:none;font:700 12.5px/13px var(--bnf);letter-spacing:0;white-space:nowrap}
+#safe.bn-on .o i::before,#safe.bn-on .o i::after{content:"";position:absolute;z-index:-1;inset:0;clip-path:var(--hx);background:#e4552f}
+#safe.bn-on .o i::after{inset:1.5px;background:#35100a}
+#safe.bn-on .o.on i{color:#141006;filter:drop-shadow(0 0 4px #e2fb6280)}
+#safe.bn-on .o.on i::before{background:#f6ffc4}#safe.bn-on .o.on i::after{background:#e2fb62}
+#safe.bn-on .o.arm i{color:#fff}#safe.bn-on .o.arm i::before{background:#fff}#safe.bn-on .o.arm i::after{background:#ff2440}
+#safe.bn-on #T .o i{top:-3px}#safe.bn-on #B .o i{top:1px}
+#safe.bn-on #R .o i{width:69px;height:35px;left:11px;white-space:normal}#safe.bn-on #R .o:nth-child(4) i{height:43px;padding:0 14px}
+#safe.bn-on #L .o i{width:59px;height:35px;left:-12px}#safe.bn-on #G .o i{width:51px;height:30px;left:-18px;top:-4px}
+#safe.bn-on .o i svg{width:22px;height:17px}
+#safe.bn-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3} /* chevrons in place of the solid arrows */
+#safe.bn-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.bn-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: lime over a line while powered */
+#safe.bn-on .co i{position:relative;left:-12px;display:inline-block;box-sizing:border-box;padding:0 1px 1px;clip-path:none;border:0;border-bottom:2.5px solid #6b2415;color:#a8745c;background:none;font:700 14.5px/19px var(--bnf);letter-spacing:0}
+#safe.bn-on .co.on i{color:#e2fb62;border-color:#e2fb62}
+#safe.bn-on #clock{font:700 22px/24px var(--bnf);letter-spacing:0;right:9px;top:6px}
+#safe.bn-on #crew{right:9px;top:31px;padding:0;border:0;color:#e2fb62;background:none;clip-path:none;font:700 12.5px/16px var(--bnf);letter-spacing:0;text-transform:uppercase}
+#safe.bn-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.bn-on #page{position:absolute;inset:0;display:block}
+/* Logo and name over the panels; the page number and title sit in the strip near the foot */
+#safe.bn-on #hdr{position:absolute;z-index:1;left:95px;top:43px;width:560px;height:46px;padding:0;border:0}
+#safe.bn-on #hdr .ml-mark{width:42px}#safe.bn-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.bn-on .hd-ttl span{position:absolute;right:0;top:15px;font:700 var(--bn-name,22px)/28px var(--bnf);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;color:#fff3df}
+#safe.bn-on .hd-ttl h1{position:absolute;left:84px;top:596px;width:392px;text-align:center;text-transform:uppercase;font:700 16px/23px var(--bnf);letter-spacing:1.5px;color:#fff3df}
+#safe.bn-on .pgn{position:absolute;left:10px;top:596px;width:64px;text-align:center;font:700 15px/23px var(--bnf);letter-spacing:0;color:#e2fb62;border:0;border-radius:0;padding:0;background:none}
+#safe.bn-on #ftr{position:absolute;left:105px;top:669px;width:540px;padding:0;border:0;font:400 12px/18px var(--bnf);letter-spacing:0;text-transform:none;color:#cbb08f}
+.bn,.bn-q{position:absolute;left:0;top:0}
+.bn{width:750px;height:745px;display:block;font-family:Quantico,Bahnschrift,sans-serif;font-weight:400}
+.bn text{white-space:pre}
+.bn-q{left:225px;top:185px;width:300px;height:300px}.bn-q svg{width:300px;height:300px;display:block}
+/* Flight indicators */
+.bn-l{color:#ff9474}.bn-l rect{fill:#5a1a0e;fill-opacity:.7;stroke:#e4552f;stroke-opacity:.9}
+.bn-l.on{color:#e2fb62;font-weight:700}.bn-l.on rect{fill:#e2fb62;fill-opacity:.16;stroke:#e2fb62;stroke-opacity:.85}
+.bn-l.armed{color:#e2fb62}.bn-l.armed rect{stroke:#e2fb62;stroke-opacity:.85;stroke-dasharray:4 3}
+.bn-l.warn{color:#141006;font-weight:700}.bn-l.warn rect{fill:#ffb02e;fill-opacity:1;stroke:#ffb02e}
+.bn-l.none{opacity:.5}
+.bn-blink{animation:bnblink .5s steps(1) infinite}
+@keyframes bnblink{50%{opacity:.3}}

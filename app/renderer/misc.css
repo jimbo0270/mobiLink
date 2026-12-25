@@ -1,0 +1,40 @@
+/* MISC Ship page (renderer/misc.js), user 2026-12-24. Everything is under #safe.mi-on, which mfd.js sets only while that page
+   shows. The housing and screen are img/misc-panel.png (tools/make-misc-panel.js). */
+/* Sofia Sans Condensed, SIL Open Font License: fonts/SofiaSansCondensed-OFL.txt */
+@font-face{font-family:"Sofia Sans Condensed";font-weight:1 1000;src:url("fonts/SofiaSansCondensed.ttf")}
+#safe.mi-on{--acc:#45e6d6;--ink:#0d0f10;--text:#fffaf0;--dim:#aab2d4;--line:#3a3d4c;--mif:"Sofia Sans Condensed",Bahnschrift,sans-serif;background:#0a0b11 url("img/misc-panel.png") 0 0/750px 745px no-repeat}
+/* Edge buttons: plain words, a solid turquoise tile only when on */
+#safe.mi-on .o i{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;position:relative;width:102px;height:32px;padding:0;border:0;border-radius:6px;clip-path:none;color:#fffaf0;background:none;font:600 18px/16px var(--mif);letter-spacing:.6px;white-space:nowrap;box-shadow:none}
+#safe.mi-on #T .o i{top:3px}#safe.mi-on #B .o i{bottom:-2px}#safe.mi-on #B .o:first-child i{width:94px;left:3px}
+#safe.mi-on #R .o i{width:76px;height:42px;padding:0 9px;white-space:normal}
+#safe.mi-on #L .o i{width:62px;height:34px}#safe.mi-on #G .o i{width:52px;height:34px;left:-4px}
+#safe.mi-on .o.on i{color:#0d0f10;font-weight:700;background:#45e6d6}
+#safe.mi-on .o.arm i{color:#0d0f10;font-weight:700;background:#ff5560}
+#safe.mi-on .o i svg{width:22px;height:17px}
+#safe.mi-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round} /* thin chevrons in place of the solid arrows */
+#safe.mi-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.mi-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+/* WPN / ENG / SHLD: turquoise and underlined while powered, grey while off */
+#safe.mi-on .co i{display:inline-block;box-sizing:border-box;width:62px;height:27px;padding:0;text-align:center;clip-path:none;border:0;border-radius:0;color:#7d8092;font:700 17px/24px var(--mif);letter-spacing:1.2px;background:none}
+#safe.mi-on .co.on i{color:#45e6d6;background:linear-gradient(#45e6d6,#45e6d6) 50% 100%/28px 2px no-repeat}
+#safe.mi-on #clock{font:600 25px/26px var(--mif);letter-spacing:0;right:10px;top:12px}
+#safe.mi-on #crew{right:10px;top:42px;padding:0;border:0;color:#f4dc9c;background:none;clip-path:none;font:600 15px/18px var(--mif);letter-spacing:1px;text-transform:uppercase}
+#safe.mi-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.mi-on #page{position:absolute;inset:0;display:block}
+/* The page title sits at the foot of the screen with its Japanese beside it, the page number on its left */
+#safe.mi-on #hdr{position:absolute;z-index:1;left:112px;top:53px;width:526px;height:46px;padding:0;border:0}
+#safe.mi-on #hdr .ml-mark{width:42px}#safe.mi-on #hdr .ml-wm{font-size:28px;color:#fffaf0}
+#safe.mi-on .hd-ttl span{font:600 23px/28px var(--mif);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;color:#f4dc9c;padding-top:14px}
+#safe.mi-on .hd-ttl h1{position:absolute;left:87px;top:571px;width:352px;text-align:center;text-transform:uppercase;font:600 19px/24px var(--mif);letter-spacing:2px;color:#f4dc9c}
+#safe.mi-on .hd-ttl h1::after{content:"\8239\4F53\72B6\6CC1";margin-left:10px;font:500 13px/24px "Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;letter-spacing:2px;color:#9b8c68}
+#safe.mi-on .pgn{position:absolute;left:25px;top:571px;font:600 16px/24px var(--mif);letter-spacing:0;color:#9b8c68;border:0;border-radius:0;padding:0;background:none}
+#safe.mi-on #ftr{position:absolute;left:113px;top:671px;width:525px;padding:0;border:0;font:600 13px/18px var(--mif);letter-spacing:.6px;text-transform:uppercase;color:#8087a3}
+.mi,.mi-q{position:absolute;left:0;top:0}
+.mi{width:750px;height:745px;display:block;font-family:"Sofia Sans Condensed",Bahnschrift,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.mi text{white-space:pre}
+.mi-q{left:270px;top:146px;width:210px;height:210px}.mi-q svg{width:210px;height:210px;display:block}
+/* Flight indicators: turquoise when on, dashed when armed, grey when off, amber when decoupled */
+.mi-l rect{fill:#45e6d6;fill-opacity:0;stroke:#9b8c68;stroke-opacity:.35}.mi-l text{fill:#9b8c68}
+.mi-l.on text,.mi-l.armed text{fill:#45e6d6}.mi-l.on rect{fill-opacity:.13;stroke:#45e6d6;stroke-opacity:.6}.mi-l.armed rect{stroke:#45e6d6;stroke-opacity:.9;stroke-dasharray:4 3}
+.mi-l.warn text{fill:#ffb43c}.mi-l.warn rect{fill:#ffb43c;fill-opacity:.16;stroke:#ffb43c;stroke-opacity:.8}.mi-l.none{opacity:.45}
+.mi-blink{animation:miblink .5s steps(1) infinite}
+@keyframes miblink{50%{opacity:.3}}

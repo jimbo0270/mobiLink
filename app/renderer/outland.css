@@ -1,0 +1,54 @@
+/* Consolidated Outland Ship page (renderer/outland.js), user 2026-12-24. Everything is under #safe.ol-on, which mfd.js sets
+   only while that page shows. The dash and panels are img/outland-panel.png (tools/make-outland-panel.js). */
+/* Michroma, SIL Open Font License: fonts/Michroma-OFL.txt */
+@font-face{font-family:"Michroma";src:url("fonts/Michroma-Regular.ttf")}
+#safe.ol-on{--acc:#ffe45c;--ink:#101312;--text:#f4f6f1;--dim:#a9b4b6;--line:#4a5050;--olf:Michroma,Bahnschrift,sans-serif;background:#141717 url("img/outland-panel.png") 0 0/750px 745px no-repeat}
+#safe.ol-on .o::before{background:#dcf352}
+#safe.ol-on #T .o::before,#safe.ol-on #B .o::before{height:7px}#safe.ol-on #L .o::before,#safe.ol-on #R .o::before{width:7px}
+/* Edge buttons: a name over a slide switch (i::after is the track, i::before the knob) */
+#safe.ol-on .o i,#safe.ol-on .co i{position:relative;display:block;box-sizing:border-box;width:112px;height:33px;padding:0;border:0;clip-path:none;color:#f4f6f1;background:none;font:400 11.5px/14px var(--olf);-webkit-text-stroke:.3px;letter-spacing:0;white-space:nowrap;text-align:center}
+#safe.ol-on #T .o i{top:-1px}#safe.ol-on #B .o i{top:2px}
+#safe.ol-on .o i::after,#safe.ol-on .co i::after{content:"";position:absolute;box-sizing:border-box;left:50%;bottom:0;width:44px;height:16px;margin-left:-22px;border:1.4px solid #8d999b;border-radius:9px;background:#070909}
+#safe.ol-on .o i::before,#safe.ol-on .co i::before{content:"";position:absolute;z-index:1;left:50%;bottom:2.5px;width:11px;height:11px;margin-left:-19.500px;border-radius:50%;background:#5c6668;transition:transform .15s,background .15s}
+#safe.ol-on .o.on i::after,#safe.ol-on .co.on i::after{border-color:#e9eef0;background:#4b4618}
+#safe.ol-on .o.on i::before,#safe.ol-on .co.on i::before{transform:translateX(28px);background:#fff6bd;box-shadow:0 0 9px 3px #ffe45cb0}
+#safe.ol-on #R .o i{left:11px;width:64px;height:54px;padding-top:8px;border:1.2px solid #e9eef099;background:#0a0e0e;font-size:11px}
+#safe.ol-on #R .o i::after{bottom:6px}#safe.ol-on #R .o i::before{bottom:8.5px}
+#safe.ol-on #R .o:nth-child(4) i{white-space:normal;padding-top:4px;font-size:10.5px;line-height:12.5px}#safe.ol-on #R .o:nth-child(4) i::after{bottom:4px}
+/* Square keys, for what is pressed once: they light while pressed */
+#safe.ol-on #T .o:nth-child(n+3) i::after,#safe.ol-on #R .o:nth-child(3) i::after,#safe.ol-on #R .o:nth-child(4) i::after,#safe.ol-on #B .o:nth-child(3) i::after,#safe.ol-on #B .o:nth-child(5) i::after{width:16px;margin-left:-8px;border:1.4px solid #e9eef0;border-radius:0;background:#6f7a7c;box-shadow:inset 0 0 0 2px #070909}
+#safe.ol-on #T .o:nth-child(n+3) i::before,#safe.ol-on #R .o:nth-child(3) i::before,#safe.ol-on #R .o:nth-child(4) i::before,#safe.ol-on #B .o:nth-child(3) i::before,#safe.ol-on #B .o:nth-child(5) i::before{display:none}
+#safe.ol-on #T .o.on:nth-child(n+3) i::after,#safe.ol-on #R .o.on:nth-child(3) i::after,#safe.ol-on #R .o.on:nth-child(4) i::after,#safe.ol-on #B .o.on:nth-child(3) i::after,#safe.ol-on #B .o.on:nth-child(5) i::after{background:#fff6bd;box-shadow:inset 0 0 0 2px #4b4618,0 0 9px 3px #ffe45cb0}
+/* Power arrows: plain keys with a chevron */
+#safe.ol-on #L .o i,#safe.ol-on #G .o i{display:flex;align-items:center;justify-content:center;top:0;left:-12px;width:44px;height:32px;border:1.4px solid #e9eef0;color:#45dccd;background:#0a0e0e}
+#safe.ol-on #G .o i{left:-19px;height:28px}
+#safe.ol-on #L .o i::before,#safe.ol-on #L .o i::after,#safe.ol-on #G .o i::before,#safe.ol-on #G .o i::after{display:none}
+#safe.ol-on #L .o.on i,#safe.ol-on #G .o.on i{color:#101312;background:#ffe45c}
+#safe.ol-on .o i svg{width:22px;height:17px}
+#safe.ol-on .o i svg path{fill:none;stroke:currentColor;stroke-width:3}
+#safe.ol-on .o i svg path[d^="M11 1L"]{d:path("M2 15L11 5.500L20 15")}#safe.ol-on .o i svg path[d^="M11 19L"]{d:path("M2 5.500L11 15L20 5.500")}
+#safe.ol-on .co i{left:18px;width:44px;height:34px;font-size:12px;top:1px}
+#safe.ol-on #clock{font:400 19px/24px var(--olf);letter-spacing:0;right:9px;top:9px}
+#safe.ol-on #crew{right:9px;top:33px;padding:0;border:0;color:#dcf352;background:none;clip-path:none;font:400 10px/16px var(--olf);letter-spacing:0;text-transform:uppercase}
+#safe.ol-on #c{left:0;right:0;top:0;bottom:0;display:block}
+#safe.ol-on #page{position:absolute;inset:0;display:block}
+/* Name top right; the page title is a small tab under the flight switches */
+#safe.ol-on #hdr{position:absolute;z-index:1;left:94px;top:48px;width:561px;height:44px;padding:0;border:0}
+#safe.ol-on #hdr .ml-mark{width:40px}#safe.ol-on #hdr .ml-wm{font-size:27px;color:#fff}
+#safe.ol-on .hd-ttl span{position:absolute;right:0;top:11px;font:400 var(--ol-name,21px)/30px var(--olf);-webkit-text-stroke:.4px;letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:#f4f6f1}
+#safe.ol-on .hd-ttl h1{position:absolute;left:181px;top:561px;width:200px;text-align:center;text-transform:uppercase;font:400 11.5px/20px var(--olf);-webkit-text-stroke:.3px;letter-spacing:0;color:#f4f6f1}
+#safe.ol-on .pgn{position:absolute;left:107px;top:561px;width:54px;text-align:right;font:400 11.5px/20px var(--olf);letter-spacing:0;color:#a9b4b6;border:0;border-radius:0;padding:0;background:none}
+#safe.ol-on #ftr{position:absolute;left:88px;top:666px;width:555px;padding:0;border:0;font:400 10px/18px var(--olf);letter-spacing:0;text-transform:none;color:#a9b4b6}
+.ol,.ol-q{position:absolute;left:0;top:0}
+.ol{width:750px;height:745px;display:block;font-family:Michroma,Bahnschrift,sans-serif}
+.ol text{white-space:pre}.ol-w{stroke:currentColor;stroke-width:0}
+.ol-q{left:243px;top:136px;width:264px;height:264px}.ol-q svg{width:264px;height:264px;display:block}
+/* Flight indicators: a small slide switch each */
+.ol-l text{fill:#8a9698}.ol-l rect{fill:#070909;stroke:#8d999b;stroke-width:1.4}.ol-l .k{fill:#5c6668}.ol-l .gl{fill:none}.ol-l .kn{transform:translateX(-11.5px);transition:transform .15s}
+.ol-l.on text,.ol-l.warn text,.ol-l.armed text{fill:#f4f6f1}
+.ol-l.on rect{fill:#4b4618;stroke:#e9eef0}.ol-l.on .kn{transform:translateX(11.5px)}.ol-l.on .k{fill:#fff6bd}.ol-l.on .gl{fill:#ffe45c;opacity:.35}
+.ol-l.armed rect{stroke:#e9eef0;stroke-dasharray:3 2.5}.ol-l.armed .kn{transform:none}.ol-l.armed .k{fill:none;stroke:#ffe45c;stroke-width:1.5}
+.ol-l.warn rect{stroke:#ffae3b;fill:#3d2a0c}.ol-l.warn text{fill:#ffae3b}.ol-l.warn .k{fill:#ffae3b}.ol-l.warn .gl{fill:#ffae3b;opacity:.35}
+.ol-l.none{opacity:.45}
+.ol-blink{animation:olblink .5s steps(1) infinite}
+@keyframes olblink{50%{opacity:.3}}
