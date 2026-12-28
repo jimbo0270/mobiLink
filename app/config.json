@@ -34,7 +34,7 @@
       "L": [1, 2, 3, 4, 5],
       "G": [26]
     },
-    "extra": { "22": "lights", "24": "mfd:diagnostics" }
+    "extra": { "22": "lights", "23": "mfd:units", "24": "mfd:diagnostics" }
   },
 
   "footButtons": {

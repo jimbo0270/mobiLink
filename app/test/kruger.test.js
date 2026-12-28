@@ -15,8 +15,10 @@ describe("Kruger Ship page", () => {
   test("the name badge shrinks for long names", () => {
     assert.equal(KR.nameSize("Kruger L-21 Wolf"), 35); assert.equal(KR.nameSize("Kruger P-72 Archimedes Emerald"), 26); assert.equal(KR.nameSize(null), 35);
   });
-  test("speedometer changes scale above 300 m/s, without flickering there", () => {
-    assert.equal(KR.scale(250, 300), 300); assert.equal(KR.scale(301, 300), 1500); assert.equal(KR.scale(290, 1500), 1500); assert.equal(KR.scale(279, 1500), 300);
+  test("speedometer changes scale above 600 mph (300 m/s in metric), without flickering there", () => {
+    const U = require("../renderer/units.js"), sc = (v, was) => KR.scale(v, was);
+    assert.equal(sc(550, 600), 600); assert.equal(sc(601, 600), 3600); assert.equal(sc(590, 3600), 3600); assert.equal(sc(500, 3600), 600);
+    U.set(true); try { assert.equal(sc(250, 300), 300); assert.equal(sc(301, 300), 1500); assert.equal(sc(290, 1500), 1500); assert.equal(sc(279, 1500), 300); } finally { U.set(false); }
     assert.equal(KR.sweep(150), "100 300"); assert.equal(KR.sweep(null), "0 300");
   });
   test("landing display from 500 ft, and the ladder goes out from the top", () => {

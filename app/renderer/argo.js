@@ -10,7 +10,7 @@
   else root.MFDArgo = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var CR = "#f3f1e4", YE = "#f5e45a", SA = "#ff9d78", OR = "#ff8f2e", R = "#ff4a3a", SG = "#a9b0ab", DM = "#747c7a", TR = "#474f50", INK = "#1a1d1b", GRN = "#7fe3b0";
   var ZONE = { hi: CR, z1: YE, z2: OR, z3: R };
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -18,12 +18,12 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? Math.round(clamp(p, 0, 100)) + "%" : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
   function heading(h) { if (!num(h)) return ["---", ""]; h = (Math.round(h) % 360 + 360) % 360; return [String(h), ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]]; }
   function gearText(g) { return g === "deployed" ? ["GEAR DOWN", GRN] : g === "retracted" ? ["GEAR UP", OR] : g === "deploying" || g === "retracting" ? ["GEAR MOVING", OR] : ["", GRN]; }
   function nameFit(name) { // the stamped name plate: wide letters for short names, narrow ones for long names [size px, width %]
@@ -70,8 +70,8 @@
   }
 
   function landLayer() {
-    var h = '<g data-k="land"><path data-k="lchip" d="' + cut(270, 131, 116, 24, 8) + '"/>' + T(328, 149.5, "", 18, INK, "middle", "lname", BB + ' letter-spacing="1"') + T(267, 224, "", 66, YE, "", "ln", B) + T(270, 254, "FEET TO GROUND", 16, CR) + T(270, 288, "", 23, CR, "", "sink", B) + T(270, 314, "", 17, GRN, "", "gears", B);
-    [[5000, 1], [2500, 1], [500, 1], [400, 0], [300, 0], [250, 1], [200, 0], [100, 0], [0, 1]].forEach(function (q) { var y = groundY(q[0]); h += '<path d="M' + (q[1] ? 468 : 474) + " " + y + 'H482" stroke="' + (q[1] ? CR : DM) + '" stroke-width="1.500"/>' + (q[1] ? T(463, f1(y + 5), commas(q[0]), 14, SG, "end") : ""); });
+    var h = '<g data-k="land"><path data-k="lchip" d="' + cut(270, 131, 116, 24, 8) + '"/>' + T(328, 149.5, "", 18, INK, "middle", "lname", BB + ' letter-spacing="1"') + T(267, 224, "", 66, YE, "", "ln", B) + T(270, 254, U_.TOGO(), 16, CR) + T(270, 288, "", 23, CR, "", "sink", B) + T(270, 314, "", 17, GRN, "", "gears", B);
+    [[5000, 1], [2500, 1], [500, 1], [400, 0], [300, 0], [250, 1], [200, 0], [100, 0], [0, 1]].forEach(function (q) { var y = groundY(q[0]); h += '<path d="M' + (q[1] ? 468 : 474) + " " + y + 'H482" stroke="' + (q[1] ? CR : DM) + '" stroke-width="1.500"/>' + (q[1] ? T(463, f1(y + 5), commas(U_.mark(q[0])), 14, SG, "end") : ""); });
     h += '<rect x="486" y="150" width="12" height="265" fill="' + TR + '"/><rect data-k="lbar" x="486" y="415" width="12" height="0"/>' +
       '<g data-k="mark" transform="translate(481 387)"><path data-k="markf" d="M1 28H49V14L41 6H1Z" stroke="' + INK + '" stroke-width="2"/><path d="M18 11L25 21L32 11Z" fill="' + INK + '"/></g>';
     return h + '<pattern id="ar-hz" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="20" height="20" fill="#1b1d1a"/><rect width="10" height="20" fill="' + YE + '"/></pattern><rect x="268" y="426" width="282" height="20" fill="url(#ar-hz)"/><rect x="365" y="425" width="88" height="22" fill="#262c2e"/>' + T(409, 442, "GROUND", 17, CR, "middle", "", BB + ' letter-spacing="1.500"') + "</g>";
@@ -80,7 +80,7 @@
   function liveLayer() {
     var h = '<svg class="ar" viewBox="25 5 750 745" role="img" aria-label="Ship status">';
     // Left: speed, G-load, boost
-    h += T(160, 148, "SPEED", 15, SG) + T(159, 192, "", 52, CR, "", "spd", B) + T(161, 208, "M/S", 14, SG);
+    h += T(160, 148, "SPEED", 15, SG) + T(159, 192, "", 52, CR, "", "spd", B) + T(161, 208, U_.MPH(), 14, SG);
     h += T(160, 244, "G-LOAD", 15, SG) + '<text x="159" y="272" font-size="28" data-k="gc"><tspan data-k="gt"></tspan><tspan dx="4" font-size="14" fill="' + SG + '">G</tspan></text><text data-k="pk" x="161" y="293" font-size="14" fill="' + SG + '">PEAK <tspan data-k="pkt" fill="' + CR + '"></tspan></text>';
     h += '<g data-k="bsg">' + T(160, 331, "BOOST", 15, SG) + T(159, 360, "", 28, CR, "", "bstt") + '<rect x="160" y="370" width="90" height="7" fill="' + TR + '"/><rect data-k="bst" x="160" y="370" width="0" height="7"/></g>';
     // Right: fuel
@@ -88,8 +88,8 @@
     // Hull, and why something is missing
     h += T(395, 426, "HULL", 16, SG, "end", "hulln") + T(403, 428, "", 26, CR, "", "hullt", B) + T(400, 448, "", 13, SG, "middle", "note") + landLayer();
     // Flight strip: only what is being sent
-    h += '<g data-k="hdg">' + T(160, 482, "HEADING", 14, SG) + U(159, 508, 25, "hdt", "", 16) + '</g><g data-k="altg">' + T(262, 482, "ALTITUDE", 14, SG) + U(261, 508, 25, "altt", "FT", 14) + "</g>" +
-      '<g data-k="far">' + T(388, 482, "ABOVE GROUND", 14, SG) + U(387, 508, 25, "aglt", "FT", 14) + '</g><g data-k="vsg">' + T(640, 482, "CLIMB", 14, SG, "end") + U(640, 508, 25, "vst", "FT/S", 14, "end") + "</g>";
+    h += '<g data-k="hdg">' + T(160, 482, "HEADING", 14, SG) + U(159, 508, 25, "hdt", "", 16) + '</g><g data-k="altg">' + T(262, 482, "ALTITUDE", 14, SG) + U(261, 508, 25, "altt", U_.FT(), 14) + "</g>" +
+      '<g data-k="far">' + T(388, 482, "ABOVE GROUND", 14, SG) + U(387, 508, 25, "aglt", U_.FT(), 14) + '</g><g data-k="vsg">' + T(640, 482, "CLIMB", 14, SG, "end") + U(640, 508, 25, "vst", U_.FTS(), 14, "end") + "</g>";
     // Flight indicators
     LAMPS.forEach(function (q, i) { var x = 160 + i * 60.6; h += '<g data-k="l_' + q[0] + '" class="ar-l"><path d="' + cut(f1(x), 530, 55.5, 22, 6) + '"/><text x="' + f1(x + 28.5) + '" y="546" font-size="14" text-anchor="middle"' + B + (i ? "" : ' data-k="cpl"') + ">" + q[1] + "</text></g>"; });
     // Master mode at the end of the title bar; fill rates above it while being refuelled
@@ -114,7 +114,7 @@
     }
 
     function update(d) {
-      var s = d.ship, now = performance.now(), hasAlt = num(s.altitude), b = s.boost || {}, gm = s.g || {}, r = d.rates || {}, v = num(s.speed) ? Math.abs(s.speed) : null;
+      var s = d.ship, now = performance.now(), hasAlt = num(s.altitude), b = s.boost || {}, gm = s.g || {}, r = d.rates || {}, v = num(s.speed) ? Math.abs(U_.spd(s.speed)) : null;
       gnd = CK.ground(s); close = landing(gnd, close);
       CK.aim(g.agl, gnd.ft, now); CK.aim(g.boost, num(b.reserves) ? b.reserves : null, now); CK.aim(g.fuel, s.fuel, now); CK.aim(g.qfuel, s.qfuel, now);
       set("name", s.name || "", function (n) { var q = nameFit(n), st = document.documentElement.style; st.setProperty("--ar-name", q[0] + "px"); st.setProperty("--ar-wide", q[1] + "%"); });
@@ -144,7 +144,7 @@
       // Landing: yellow, orange below 500 ft, red below 50 ft
       if (close) {
         var land = gnd.state === "landed", c = land ? GRN : gnd.state === "low" ? R : gnd.state === "near" ? OR : YE, gt = gearText(s.gear);
-        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(gnd.ft)); text("sink", land ? "" : rate(s.vsi, " ") + " FT/S"); text("gears", gt[0]); attr("gears", "fill", gt[1]);
+        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(U_.h(gnd.ft))); text("sink", land ? "" : rate(s.vsi, " ") + " " + U_.FTS()); text("gears", gt[0]); attr("gears", "fill", gt[1]);
         ["lchip", "ln", "lbar", "markf"].forEach(function (k) { attr(k, "fill", c); });
       }
       // Heading, altitude (in the height-warning colours, zones in gauge.js, except while landing), height above ground, climb rate

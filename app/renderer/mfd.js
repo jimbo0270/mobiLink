@@ -6,7 +6,7 @@
    - Chord timing, merge, themes and button numbering live in core.js, where the tests can reach them. */
 (function () {
 "use strict";
-var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics, HP = window.MFDHidPad, DK = window.MFDDrake, AV = window.MFDAnvil, OG = window.MFDOrigin, AG = window.MFDAegis, RS = window.MFDRsi, MI = window.MFDMisc, KR = window.MFDKruger, AR = window.MFDArgo, GT = window.MFDGatac, OL = window.MFDOutland, AO = window.MFDAopoa, MR = window.MFDMirai, BN = window.MFDBanu, ES = window.MFDEsperia, CU = window.MFDCrusader;
+var C = window.MFDCore, G = window.MFDGauge, P = window.MFDPerson, GV = window.MFDGround, D = window.MFDDeath, NV = window.MFDNav, WP = window.MFDWeapons, SY = window.MFDSystems, CS = window.MFDCrime, CT = window.MFDContract, MN = window.MFDMining, RF = window.MFDRefuel, SC = window.MFDScanning, TU = window.MFDTurret, DG = window.MFDDiagnostics, HP = window.MFDHidPad, DK = window.MFDDrake, AV = window.MFDAnvil, OG = window.MFDOrigin, AG = window.MFDAegis, RS = window.MFDRsi, MI = window.MFDMisc, KR = window.MFDKruger, AR = window.MFDArgo, GT = window.MFDGatac, OL = window.MFDOutland, AO = window.MFDAopoa, MR = window.MFDMirai, BN = window.MFDBanu, ES = window.MFDEsperia, CU = window.MFDCrusader, QM = window.MFDQuantum, U = window.MFDUnits;
 
 // ---- State: shape the telemetry sends (partial updates are fine) ----
 var S={
@@ -224,15 +224,34 @@ function flightGrid(s){
 // Ship page. Only that page: Navigation, Weapons and the rest, ground vehicles and the operator modes keep their own look.
 // Each is built once and then updated, so its parts can move (cockpit.js); ckPage is null while another page shows.
 // To add one: a module with html() and create(el), its styles under #safe.<cls>, an entry here, "cockpit" on the theme.
+// Quantum travel (quantum.js, user 2026-12-28): the button's state, and the jump screen that covers the Ship page while travelling.
+var QT={p:""},JUMP=QM.createJump(),jumpPct=null,qxPage=null,STD={mod:QM.blank,cls:"qx-std"};
+function trackJump(){QT=QM.phase(S.ship.qt);jumpPct=JUMP.push(S.ship.qt)}
+// Landing screen (landing.js, user 2026-12-28): gear down and near the ground, the Ship page shows only the landing. A jump comes first.
+var LAND=MFDLanding.createWatch(),LD={on:false},ldPage=null;
+function trackLanding(){LD=LAND.push(S.ship,qtMaker(),Date.now());if(QT.p=="go")LD.on=false}
+function landData(){var s=S.ship,h=AO.heading(s.heading);return {ft:LD.ft,landed:LD.landed,vs:isNum(s.vsi)?s.vsi*G.FT:null,spd:U.spd(s.speed),gear:s.gear,vtol:S.sys.vtol,hdg:h[1]?h[0]+"\u00B0 "+h[1]:""}}
+function qtMaker(){return THEME&&QM.MAKERS[THEME.cockpit]?THEME.cockpit:"std"}
+function drawQuantum(ck){
+  var m=QM.maker(qtMaker()),st=document.getElementById("safe").style,c=QT.p=="rdy"?m.rdy:m.cal,on=!!ck&&!!QT.word&&PAGES[cur]=="Ship";
+  if(QT.p=="cal"||QT.p=="rdy"){st.setProperty("--qc",c);st.setProperty("--qk",m.ink);st.setProperty("--qd",m.title?m.title[0]:c);st.setProperty("--qe",m.title?m.title[1]:c);st.setProperty("--qp",QT.pct===null?0:QT.pct/100)}
+  document.getElementById("safe").classList.toggle("qt-word",on);document.getElementById("safe").classList.toggle("ld-word",!!ck&&LD.on&&!QT.word);
+  document.getElementById("title").style.color=(on||QT.word&&PAGES[cur]=="Ship"&&MODE=="ship"&&!DIAG&&!isGround())&&!m.plain&&QT.p!="go"?(m.title?m.title[QT.p=="rdy"?1:0]:c):"";
+}
 var COCKPITS={drake:{mod:DK,cls:"dk-on"},anvil:{mod:AV,cls:"av-on"},origin:{mod:OG,cls:"og-on"},aegis:{mod:AG,cls:"ag-on"},rsi:{mod:RS,cls:"rs-on"},misc:{mod:MI,cls:"mi-on"},kruger:{mod:KR,cls:"kr-on"},argo:{mod:AR,cls:"ar-on"},gatac:{mod:GT,cls:"gt-on"},outland:{mod:OL,cls:"ol-on"},aopoa:{mod:AO,cls:"ao-on"},mirai:{mod:MR,cls:"mr-on"},banu:{mod:BN,cls:"bn-on"},esperia:{mod:ES,cls:"es-on"},crusader:{mod:CU,cls:"cu-on"}},ckPage=null,ckMod=null;
-function cockpitOn(){return !DIAG&&MODE=="ship"&&!OP&&PAGES[cur]=="Ship"&&!isGround()&&THEME&&COCKPITS[THEME.cockpit]||null}
+function cockpitOn(){return !DIAG&&MODE=="ship"&&!OP&&PAGES[cur]=="Ship"&&!isGround()&&THEME&&(COCKPITS[THEME.cockpit]||(QT.p=="go"||LD.on)&&STD)||null}
 function drawCockpit(pg,ck){
-  if(!ckPage||ckMod!=ck.mod){pg.style.gridTemplateRows="";pg.innerHTML=ck.mod.html();ckPage=ck.mod.create(pg);ckMod=ck.mod}
-  var s=S.ship,qt=s.qt&&s.qt.state;
+  if(!ckPage||ckMod!=ck.mod){pg.style.gridTemplateRows="";pg.innerHTML=ck.mod.html();pg.classList.remove("qx","ld");qxPage=ldPage=null;ckPage=ck.mod.create(pg);ckMod=ck.mod}
+  var s=S.ship,q=s.qt||{},qt=q.state,id=qtMaker(),go=QT.p=="go",own=id=="drake",shape=SHIP&&SHIP.shape||G.FALLBACK;
+  // The jump screen comes and goes on top of the page underneath, which carries on. Drake has its own parts for it.
+  if(qxPage&&(!go||qxPage.shape!=shape)){qxPage.remove();qxPage=null}
+  if(ldPage&&!LD.on){ldPage.remove();ldPage=null}
   ckPage.update({ship:Object.assign({},s,{name:C.shipLabel(s.name)}),shape:SHIP&&SHIP.shape,note:!SHIP?"No outline for this ship":!SHIP.shape?"Outline file missing":"",clock:C.clockText(new Date(),CLOCK_24H),
     rates:{fuel:FUEL_RATE.fuel.rate(),qfuel:FUEL_RATE.qfuel.rate()},ind:C.indState,
     trend:function(p,r){return "\u25B2"+r.toFixed(r<10?1:0)+"%/min "+RF.dur((100-p)/r*60)}, // being refuelled: rate and time to full
-    traveling:qt=="traveling",hideShields:G.qtHidesShields(qt,s.master&&s.master.mode),qt:function(w){return G.qtLayer(w,Date.now())}});
+    traveling:go&&own,landing:LD.on&&own?landData():null,jump:{eta:q.eta,dist:q.dist,dest:q.dest,pct:jumpPct},hideShields:G.qtHidesShields(qt,s.master&&s.master.mode),qt:function(w){return QM.layer(w,QM.maker(id).st||QM.FIXED,294,254)}});
+  if(LD.on&&!own){if(!ldPage)ldPage=MFDLanding.create(pg,id);ldPage.update(landData())}
+  if(go&&!own){if(!qxPage)qxPage=QM.create(pg,id,shape);qxPage.update({eta:q.eta,dist:q.dist,dest:q.dest,pct:jumpPct,qfuel:s.qfuel})}
 }
 
 // ---- Center pages (still the mockup pages; they get rebuilt around the real telemetry fields later) ----
@@ -258,7 +277,7 @@ function(){if(isGround()){var gp=GV.page(S.ship,SHIP,SPEED_MAX_MPH,needleFrom);n
  '<div class="gside"><div class="gk">Hull</div><div class="big gv g-'+(hull===null?"none":G.level(hull))+'">'+(hull===null?"--":Math.round(hull)+'<span class="unit">%</span>')+'</div>'+
  (hull===null?'<div class="gnote">No hull data</div>':'')+(note?'<div class="gnote">'+note+'</div>':'')+
  '<div class="gk">Shields</div><div class="sgrid">'+faces+'</div></div></div></div>'+gm+
- '<div class="box'+(fill?" rf-filling":"")+'">'+bar("Fuel",s.fuel)+bar("Quantum",s.qfuel)+(fill||'<div class="row"><span class="k">Speed</span><span class="big m">'+Math.round(s.speed)+'<span class="unit">m/s</span></span></div>')+'</div>'+
+ '<div class="box'+(fill?" rf-filling":"")+'">'+bar("Fuel",s.fuel)+bar("Quantum",s.qfuel)+(fill||'<div class="row"><span class="k">Speed</span><span class="big m">'+Math.round(U.spd(s.speed))+'<span class="unit">'+U.mph()+'</span></span></div>')+'</div>'+
  // Altitude gauge: its own column on the right, the height of both boxes; only while the game sends altitude (near a planet).
  (isNum(s.altitude)?'<div class="box altbox">'+G.altTape(s.altitude,s.radarAlt,s.vsi,s.density)+'</div>':"")+'</div>'+
  flightGrid(s)}},
@@ -356,11 +375,12 @@ function drawCrew(){var r=MODE=="ship"&&S.actor.locomotion=="seated"&&CREW_TEXT[
   if(el.textContent!==r)el.textContent=r;el.className=r?"on":""}
 function draw(){
   if(holdDraw)return; // the boot screen is fading in over the old ship's page (applyShip)
-  syncButtons();drawCrime();drawCrew();
+  syncButtons();drawCrime();drawCrew();trackJump();trackLanding();
   ORDER.forEach(function(e){OSB[e].forEach(function(o,i){
     var d=document.getElementById("o_"+e+i),c="o";
     if(o.go!==undefined)c+=o.go==cur?" on":"";
     else if(o.arm)c+=armed?" arm":" danger";
+    else if(o.k=="qdrive"&&(QT.p=="cal"||QT.p=="rdy"))c+=" qb qb-"+QT.p;
     else if(o.k)c+=S.sys[o.k]?" on":"";
     else if(o.flash)c+=" on";
     d.className=c;if(!o.g)d.firstChild.textContent=(o.arm&&armed)?"Confirm":o.mm?mmLabel():o.l;
@@ -377,7 +397,7 @@ function draw(){
   // hard to read but never unreadable. Every screen, seated or not, since it is the player who is intoxicated.
   var ix=S.actor&&S.actor.vitals&&S.actor.vitals.intox;ix=typeof ix=="number"?Math.max(0,Math.min(3,Math.round(ix))):0;
   for(var il=1;il<=3;il++)sf.toggle("intox-"+il,ix==il);
-  var ck=cockpitOn();for(var ci in COCKPITS)sf.toggle(COCKPITS[ci].cls,ck==COCKPITS[ci]);if(!ck)ckPage=null;
+  var ck=cockpitOn();for(var ci in COCKPITS)sf.toggle(COCKPITS[ci].cls,ck==COCKPITS[ci]);sf.toggle("qx-std",ck==STD);if(!ck){ckPage=qxPage=ldPage=null;pg.classList.remove("qx","ld")}drawQuantum(ck);
   if(DIAG){var dg=DG.page(S.debug);setText("pgn","");setText("title","Diagnostics");setText("sub",dg.sub);
     var dl=linkText();setText("flink","Diagnostics \u2014 "+dl);document.getElementById("fdot").className="ml-dot ml-"+(dl=="Live"?"ok":dl=="Demo"?"warn":"bad");
     setText("fver","mobiLink OS v"+(CFG.version||""));pg.style.gridTemplateRows=dg.g;pg.innerHTML=dg.html;return}
@@ -388,7 +408,7 @@ function draw(){
   ["wpn","eng","shd"].forEach(function(k){document.getElementById("co_"+k).className="co"+(S.sys[k]?" on":"")});
   var r=R[PAGES[cur]],g=PAGES[cur]=="Ship"&&isGround();r=ck?{sub:C.shipLabel(S.ship.name)}:r();
   // Header: page title in the theme colour, the ship's name under it. Footer: link state and mobiLink OS version.
-  setText("title",g?"Vehicle status":PAGES[cur]=="Ship"?"Vessel status":PAGES[cur]);
+  setText("title",g?"Vehicle status":PAGES[cur]=="Ship"?QT.word||(LD.on?LD.landed?"Landed":"Landing":"Vessel status"):PAGES[cur]);
   setText("sub",r.sub||"");
   // Page number (user 2026-12-20): "2/6", so it is clear how many Menu presses are left before the first page again.
   setText("pgn",PAGES.length>1?(cur+1)+"/"+PAGES.length:"");
@@ -413,8 +433,12 @@ function extraButton(n){
   if(booting||starting||switching||dead)return;
   // "mfd:..." commands work on the MFD itself and send nothing to the game.
   if(cmd=="mfd:diagnostics"){DIAG=!DIAG;draw();return}
+  if(cmd=="mfd:units"){setUnits(!U.metric(),true);return}
   send(cmd);
 }
+// Units (user 2026-12-28): AMPCD button 23 switches imperial / metric on every page (units.js); remembered between runs.
+function setUnits(m,say){U.set(m);try{localStorage.setItem("units",m?"metric":"imperial")}catch(e){}
+  ckPage=null;needleFrom=null;if(say){toast("Units: "+(m?"metric":"imperial"));draw()}} // the cockpit page is built again, with the new unit names
 // Diagnostics page (user 2026-12-20): opened and closed with a spare AMPCD button (pad.extra "mfd:diagnostics"; demo key G),
 // over whatever screen is showing (seated, on foot, EVA). Not part of the Menu cycle.
 var DIAG=false;
@@ -519,16 +543,19 @@ function trackFuel(){var t=Date.now();FUEL_RATE.fuel.push(t,S.ship.fuel);FUEL_RA
 // Demo hooks for tools/video.js (demo mode only): jump straight to a ship, quantum state or point in the demo cycle,
 // so the video doesn't flash through the steps in between (user 2026-12-20).
 window.mfdDemo={
+  units:function(u){setUnits(u=="metric",true)},
   ship:function(name){if(live)return;for(var i=0;i<DEMO.length;i++)if(DEMO[i].n==name){demoI=i;demoShip(0);return true}return false},
-  qt:function(state){if(live)return;S.ship.qt={state:state};draw()},
+  qt:function(state){if(live)return;S.ship.qt={state:state};simulate()},
   time:function(sec){if(live)return;t0=Date.now()-sec*1000;simulate()}};
 var t0=Date.now(), demoFill=0, demoIntox=0; // demoIntox: 0 to 3 (key I) // demoFill: time (s) the demo refuel started (key U), 0 = off
 function simulate(){
   if(live)return;var t=(Date.now()-t0)/1000;
   // Ground vehicles drive at up to about 65 mph; ships fly at 120 to 240 m/s. Heading swings slowly through the compass.
   S.ship.speed=isGround()?Math.max(0,15+14*Math.sin(t/5)):180+60*Math.sin(t/4);S.ship.heading=(t*5+40*Math.sin(t/7)+360)%360;S.ship.hull=100-(t%60)*1.6;S.ship.fuel=demoFill?Math.min(100,30+(t-demoFill)*0.15):82-(t%90)/4;
-  // Altitude: a 40 s descent from 20 km to the ground, then 20 s in space with no altitude (the gauge goes away).
-  var ap=t%60;if(ap<40){var k=1-ap/40;S.ship.altitude=20000*k*k;S.ship.radarAlt=S.ship.altitude*0.85;S.ship.vsi=-1000*k}else{S.ship.altitude=null;S.ship.radarAlt=0;S.ship.vsi=0}
+  // Altitude, every minute: 24 s down from 20 km, a 20 s landing from about 3,000 ft (with the gear down the landing screen comes up),
+  // 8 s on the ground, then 8 s in space with no altitude (the gauge goes away).
+  var ap=t%60,k;S.ship.landed=ap>=44&&ap<52;if(ap<24){k=1-ap/24;S.ship.altitude=18940*k*k+1060;S.ship.radarAlt=S.ship.altitude*0.85;S.ship.vsi=-1578*k}
+  else if(ap<52){k=Math.max(0,1-(ap-24)/20);S.ship.altitude=1035*k*k+25;S.ship.radarAlt=1035*k*k;S.ship.vsi=-103.5*k;if(!isGround())S.ship.speed=60*k}else{S.ship.altitude=null;S.ship.radarAlt=0;S.ship.vsi=0}
   S.ship.shields={front:55+45*Math.sin(t/3),back:50+50*Math.sin(t/7),left:70+25*Math.cos(t/5),right:30+15*Math.cos(t/4)};
   // Flight indicators: decoupled for 8 s every 40 s, G-Safe overridden by boost 2 s in 10, master mode NAV/SCM every 20 s (spooling 2.5 s).
   // A new object for each indicator: live data is merged into these, so a shared one would tie the lamps together.
@@ -554,10 +581,10 @@ function simulate(){
   var bc=t%20,bon=bc<4.5,res=bon?100-21*bc:Math.min(100,5.5+(bc-4.5)*8);
   S.ship.boost={engaged:bon,output:bon?90+10*Math.sin(t*3):0,reserves:res,critical:res<12};
   S.ship.master={mode:Math.floor(t/20)%2?"nav":"scm",spooled:t%20>=2.5};
-  // Navigation: quantum figures follow the state set with the Q key; a fixed location; landed for the first 10 s of each minute.
+  // Navigation: quantum figures follow the state set with the Q key; a fixed location.
   var qs=(S.ship.qt&&S.ship.qt.state)||"",tr=qs=="traveling",al=qs=="aligning";
-  S.ship.qt={state:qs,spool:tr?1:al?(t%4)/4:0,calibration:tr?1:al?Math.min(1,(t%6)/5):0,dest:tr||al?"Everus Harbor":null,eta:tr?Math.max(0,95-(t%95)):null,dist:tr?Math.max(0,(95-(t%95))*2.1e8):null};
-  S.ship.landed=t%60<10;
+  S.sys.qdrive=tr||al?1:0;
+  S.ship.qt={state:qs,spool:tr?1:al?Math.min(1,(t%12)/6):0,calibration:tr?1:al?Math.min(1,(t%12)/8):0,dest:tr||al?"Everus Harbor":null,eta:tr?Math.max(0,95-(t%95)):null,dist:tr?Math.max(0,(95-(t%95))*2.1e8):null};
   S.actor.location={path:["Stanton System","Stanton","Hurston","Lorville"],jurisdiction:"Hurston Dynamics",armistice:t%60<10};
   // Weapons, as the game sends them (internal item names): the repeaters are not ready for 3 s in every 10.
   var rdy=t%10>=3;
@@ -588,6 +615,7 @@ function tick(){var t=C.clockText(new Date(),CLOCK_24H),el=document.getElementBy
 // ---- Start-up: fetch settings, then build the screen ----
 function start(cfg){
   CFG=cfg;
+  try{U.set(localStorage.getItem("units")=="metric")}catch(e){}
   THEMES=cfg.themes;DEF=THEMES[0];
   CLOCK_24H=!!cfg.clock24h;
   BOOT_MS=cfg.bootMs;STARTUP_MS=cfg.startupMs;SPEED_MAX_MPH=cfg.speedMaxMph||120;
@@ -605,7 +633,9 @@ function start(cfg){
   addEventListener("keydown",function(e){if(e.repeat)return;if(!live&&(e.key=="m"||e.key=="n")){demoShip(e.key=="m"?1:-1);return}
     if(!live&&e.key=="f"&&!starting){demoMode();return}
     if(!live&&e.key=="d"&&!starting){setDead(!dead);return} // demo: death screen on / off
-    if(!live&&e.key=="q"&&!starting){var qs=["off","idle","aligning","traveling","cooldown"],qi=(qs.indexOf(S.ship.qt&&S.ship.qt.state)+1)%qs.length;S.ship.qt={state:qs[qi]};toast("Quantum: "+qs[qi]);draw();return}
+    if(!live&&e.key=="q"&&!starting){var qs=["off","idle","aligning","traveling","cooldown"],qi=(qs.indexOf(S.ship.qt&&S.ship.qt.state)+1)%qs.length;S.ship.qt={state:qs[qi]};toast("Quantum: "+qs[qi]);simulate();return}
+    if(!starting&&e.key=="p"){setUnits(!U.metric(),true);return} // units (AMPCD button 23 does the same)
+    if(!live&&!starting&&e.key=="L"){S.sys.gear=1;t0=Date.now()-23000;simulate();return} // demo (Shift+L): jump to the landing
     if(!live&&!starting&&(e.key=="h"||e.key=="H")){hitFlash(e.key=="H"?2:1);return}
     if(!live&&!starting&&e.key=="s"){var sv=[0,0.4,1],si=(sv.indexOf(S.shaker)+1)%3;S.shaker=sv[si];setShaker(S.shaker);toast(["Stick shaker off","Stick shaker: light","Stick shaker: full"][si]);return}
     if(!live&&!starting&&e.key=="j"){demoRad=(demoRad+1)%3;S.actor.env=S.actor.env||{};S.actor.env.radiation=DEMO_RAD[demoRad];setRadiation(radLevel());draw();toast(["Radiation off","Radiation: elevated","Radiation: severe"][demoRad]);return}

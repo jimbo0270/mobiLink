@@ -9,9 +9,9 @@
    - Shields: four arcs outside the ship, front at the top, then right, back (bottom), left.
      Each arc has a dim full-length track, and a bright arc centred on it whose length is the shield level. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDGauge = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDGauge = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   var C = 200, SHIP_SCALE = 0.8, ARC_R = 188, ARC_W = 12, ARC_SPAN = 70;
@@ -166,8 +166,8 @@
   // Metres in, feet out: "54,321 ft", or "328k ft" from 100,000 ft.
   function altText(m) {
     if (!num(m)) return "--";
-    var f = Math.abs(m * FT), sign = m < 0 ? "\u2212" : "";
-    return sign + (f >= 100000 ? Math.round(f / 1000) + "k" : commas(f)) + '<tspan class="alt-u"> ft</tspan>';
+    var f = Math.abs(m * U.k()), sign = m < 0 ? "\u2212" : "";
+    return sign + (f >= 100000 ? Math.round(f / 1000) + "k" : commas(f)) + '<tspan class="alt-u"> ' + U.ft() + "</tspan>";
   }
   // Height on the bar, 0 (bottom) to 1 (top), from metres.
   function altFrac(m) { return num(m) ? Math.max(0, Math.min(1, Math.log10(Math.max(1, m * FT)) / ALT_TOP)) : 0; }
@@ -187,7 +187,7 @@
     h += '<rect class="alt-fill alt-' + altZone(num(agl) ? agl : alt) + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + r2(bot - y) + '"/>';
     [[1, "10"], [2, "100"], [3, "1k"], [4, "10k"], [5, "100k"], [6, "1M"]].forEach(function (t) {
       var ty = r2(bot - (bot - top) * t[0] / ALT_TOP);
-      h += '<path class="alt-tick" d="M' + (x + w) + " " + ty + "h6\"/>" + '<text class="alt-l" x="' + (x + w + 9) + '" y="' + r2(ty + 4) + '">' + t[1] + "</text>";
+      h += '<path class="alt-tick" d="M' + (x + w) + " " + ty + "h6\"/>" + '<text class="alt-l" x="' + (x + w + 9) + '" y="' + r2(ty + 4) + '">' + U.mark(t[1]) + "</text>";
     });
     // Zone marks inside the track at 15,000, 10,000 and 5,000 ft, in the colour that starts there.
     ALT_ZONES.forEach(function (z) { h += '<path class="alt-zm alt-' + z[1] + '" d="M' + x + " " + yAt(z[0]) + "h5\"/>"; });
@@ -196,7 +196,7 @@
     h += '<text class="alt-s" x="48" y="388">AGL ' + altText(agl) + "</text>";
     var up = num(vsi) && vsi > 0.15, dn = num(vsi) && vsi < -0.15;
     h += '<text class="alt-s' + (dn ? " alt-dn" : "") + '" x="48" y="412">' + (up ? "\u25B2 " : dn ? "\u25BC " : "") +
-      (num(vsi) ? commas(Math.abs(vsi * FT)) : "--") + '<tspan class="alt-u"> ft/s</tspan></text>';
+      (num(vsi) ? commas(Math.abs(vsi * U.k())) : "--") + '<tspan class="alt-u"> ' + U.fts() + "</tspan></text>";
     // Air density (kg/m3; about 1.2 at sea level on Earth-like planets), 2026-12-20.
     h += '<text class="alt-s" x="48" y="436"><tspan class="alt-u">AIR </tspan>' + (num(dens) ? dens.toFixed(dens < 0.1 ? 3 : 2) : "--") + '<tspan class="alt-u"> kg/m\u00B3</tspan></text>';
     return h + "</svg>";
@@ -261,5 +261,5 @@
     return h + "</svg>";
   }
 
-  return { gearMark: gearMark, qtLayer: qtLayer, gBar: gBar, gZone: gZone, gText: gText, G_MAX: G_MAX, boostBar: boostBar, boostShown: boostShown, boostLit: boostLit, BOOST_N: BOOST_N, altTape: altTape, altText: altText, altFrac: altFrac, altZone: altZone, ALT_ZONES: ALT_ZONES, FT: FT, svg: svg, hasFace: hasFace, qtHidesShields: qtHidesShields, arc: arc, polar: polar, fillTop: fillTop, level: level, FALLBACK: FALLBACK, ARC_R: ARC_R, ARC_W: ARC_W, SHIP_SCALE: SHIP_SCALE };
+  return { U: U, gearMark: gearMark, qtLayer: qtLayer, gBar: gBar, gZone: gZone, gText: gText, G_MAX: G_MAX, boostBar: boostBar, boostShown: boostShown, boostLit: boostLit, BOOST_N: BOOST_N, altTape: altTape, altText: altText, altFrac: altFrac, altZone: altZone, ALT_ZONES: ALT_ZONES, FT: FT, svg: svg, hasFace: hasFace, qtHidesShields: qtHidesShields, arc: arc, polar: polar, fillTop: fillTop, level: level, FALLBACK: FALLBACK, ARC_R: ARC_R, ARC_W: ARC_W, SHIP_SCALE: SHIP_SCALE };
 });

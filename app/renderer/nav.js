@@ -11,9 +11,9 @@
      actor.location: {path: [system, star, planet, moon, place], jurisdiction, armistice (true / false)}
    The stream has no position coordinates, so there are none on this page. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDNav = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDNav = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   function num(v) { return typeof v === "number" && isFinite(v); }
@@ -39,7 +39,7 @@
   var CARD = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   function heading(d) { return num(d) ? Math.round(d) % 360 + "°" + unit(CARD[Math.round(d / 45) % 8]) : "--"; }
   // Altitude in feet (user 2026-12-19, as on the Ship page's altitude gauge); the game sends metres.
-  function alt(m) { return num(m) ? String(Math.round(m * 3.28084)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + unit("ft") : "--"; }
+  function alt(m) { return num(m) ? String(Math.round(m * U.k())).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + unit(U.ft()) : "--"; }
 
   // Quantum drive state: word and style. Traveling and aligning stand out in the accent colour.
   var QT = { off: ["Off", "q-off"], idle: ["Ready", "q-idle"], aligning: ["Aligning", "q-act"], traveling: ["Traveling", "q-act"], cooldown: ["Cooldown", "q-cool"] };
@@ -58,7 +58,7 @@
   function page(ship, sys, actor) {
     ship = ship || {}; sys = sys || {}; actor = actor || {};
     var q = ship.qt || {}, st = qtState(q), loc = actor.location || {}, path = loc.path || [];
-    var vs = ship.vsi, vsTxt = num(vs) ? (vs > 0.15 ? "▲ " : vs < -0.15 ? "▼ " : "") + Math.round(Math.abs(vs) * 3.28084).toLocaleString("en-US") + unit("ft/s") : "--";
+    var vs = ship.vsi, vsTxt = num(vs) ? (vs > 0.15 ? "▲ " : vs < -0.15 ? "▼ " : "") + Math.round(Math.abs(vs) * U.k()).toLocaleString("en-US") + unit(U.fts()) : "--";
 
     var quantum = '<div class="box nv-q"><div class="nv-qh"><h2>Quantum drive</h2><b class="nv-qs ' + st[1] + '">' + st[0] + "</b></div>" +
       '<div class="nv-dest' + (q.dest ? "" : " none") + '">' + (q.dest ? esc(q.dest) : "No destination") + "</div>" +

@@ -11,9 +11,9 @@
    Builds markup as text, so the tests can check it. Loaded in the renderer as window.MFDScanning.
    deps = {lamp}: the shared lamp from systems.js. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDScanning = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDScanning = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   var LAMPS = [["prox", "PROX"], ["misl", "MISL"], ["hit", "HIT"], ["shld", "SHLD"], ["radr", "RADR"], ["qdrv", "QDRV"]];
@@ -68,7 +68,7 @@
     var ann = ship.ann || {}, on = sensorsOn(ship, sys), st = sensorState(on, ann.radr);
     var hull = num(ship.hull) ? Math.max(0, Math.min(100, ship.hull)) : null, sh = shieldLevel(ship.shields);
     var cm = (wpn && wpn.cm) || {}, mm = ship.master && ship.master.mode ? String(ship.master.mode).toUpperCase() : "--";
-    var qs = ship.qt && ship.qt.state, spd = num(ship.speed) ? (Math.abs(ship.speed) < 100 ? Math.abs(ship.speed).toFixed(1) : Math.round(Math.abs(ship.speed))) + unit("m/s") : "--";
+    var qs = ship.qt && ship.qt.state, v = U.spd(ship.speed), spd = num(v) ? (Math.abs(v) < 100 ? Math.abs(v).toFixed(1) : Math.round(Math.abs(v))) + unit(U.mph()) : "--";
     var html = banner(now) +
       '<div class="sc-row">' +
         '<div class="box sc-sen"><h2>Sensors</h2><div class="sc-big sc-' + st.c + '">' + st.t + "</div>" +

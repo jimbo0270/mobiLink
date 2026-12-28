@@ -5,6 +5,8 @@
 "use strict";
 const { app, BrowserWindow } = require("electron");
 const path = require("path"), fs = require("fs"), os = require("os");
+// "jump" after the script's name draws the panel for quantum travel instead (<maker>-panel-jump.png): the same without the empty gauges.
+const JUMP = process.argv.includes("jump");
 const CR = "#f7f3ff", VI = "#a78dff", CY = "#74f1ec", PK = "#ff8cc4"; let s = "";
 const f=v=>+v.toFixed(1);
 const hex=(x,y,w,H,c)=>`M${x+c} ${y}H${x+w-c}L${x+w} ${y+H/2}L${x+w-c} ${y+H}H${x+c}L${x} ${y+H/2}Z`; // the long hexagon every Gatac label sits in
@@ -24,7 +26,7 @@ s+=`</g>`;
 // ---- The two glossy black frames beside the seat, lit from inside: they carry the button columns ----
 [0,1].forEach(m=>{const F="M25 84L44 64H98L124 96V692L118 702V750H25Z",N="M33 98L50 78H90L112 104V690L106 700V742";s+=`<g transform="${m?"matrix(-1 0 0 1 800 0)":""}"><path d="${F}" fill="#000" opacity=".5" filter="url(#g9)"/><path d="${F}" fill="url(#bk)" stroke="#37354a" stroke-width="1.200"/><path d="${N}" fill="none" stroke="${VI}" stroke-width="7" opacity=".55" filter="url(#g3)"/><path d="${N}" fill="none" stroke="#d8caff" stroke-width="2.400"/><path d="M39 103L53 86H87L104.500 107V688L99 698V742" fill="none" stroke="${VI}" stroke-width="1.300" opacity=".7"/></g>`});
 // ---- Empty fuel bars ----
-[0,1].forEach(m=>{const X=x=>m?800-x:x;s+=`<path d="M${X(150)} 352L${X(246)} 132" stroke="#4a4290" stroke-width="13" opacity=".55"/><path d="M${X(137)} 352L${X(233)} 132" stroke="${PK}" stroke-width="1.300" opacity=".6"/><path d="M${X(132)} 356H${X(162)}M${X(228)} 128H${X(258)}" stroke="${CR}" stroke-width="1.500"/>`});
+(JUMP?[]:[0,1]).forEach(m=>{const X=x=>m?800-x:x;s+=`<path d="M${X(150)} 352L${X(246)} 132" stroke="#4a4290" stroke-width="13" opacity=".55"/><path d="M${X(137)} 352L${X(233)} 132" stroke="${PK}" stroke-width="1.300" opacity=".6"/><path d="M${X(132)} 356H${X(162)}M${X(228)} 128H${X(258)}" stroke="${CR}" stroke-width="1.500"/>`});
 // ---- Speed panel ----
 const panel=(x,y,w,H,c)=>{s+=`<path d="${hex(x,y,w,H,c)}" fill="url(#pn)"/><path d="${hex(x,y,w,H,c)}" fill="url(#sl)"/>`;holo(hex(x,y,w,H,c),VI,1.500,.9)};
 panel(268,410,264,86,26);
@@ -38,7 +40,7 @@ app.whenReady().then(async () => {
   await w.loadFile(tmp); w.webContents.setZoomFactor(1);
   await new Promise((r) => setTimeout(r, 1200));
   const img = await w.webContents.capturePage({ x: 0, y: 0, width: 750, height: 745 });
-  const out = path.join(__dirname, "..", "renderer", "img", "gatac-panel.png");
+  const out = path.join(__dirname, "..", "renderer", "img", JUMP ? "gatac-panel-jump.png" : "gatac-panel.png");
   fs.writeFileSync(out, img.resize({ width: 750, height: 745 }).toPNG()); fs.unlinkSync(tmp);
   console.log("wrote " + out); app.quit();
 });

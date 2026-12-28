@@ -12,10 +12,11 @@
    - Boost and G-load dials, two edgewise fuel meters, AGL / vertical speed / air density flaps, flight lamps.
    The first part has no DOM, so the tests can check it. Coordinates are safe-area pixels (750 x 745). */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./gauge.js"), require("./cockpit.js"));
-  else root.MFDDrake = factory(root.MFDGauge, root.MFDCockpit);
-})(typeof self !== "undefined" ? self : this, function (G, CK) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./gauge.js"), require("./cockpit.js"), require("./quantum.js"), require("./landing.js"));
+  else root.MFDDrake = factory(root.MFDGauge, root.MFDCockpit, root.MFDQuantum, root.MFDLanding);
+})(typeof self !== "undefined" ? self : this, function (G, CK, QM, LG) {
   "use strict";
+  var U = G.U; // units on screen (units.js)
 
   var CR = "#ffd99a", CO = "#ff8058", RED = "#ff5a3c";
   function num(v) { return typeof v === "number" && isFinite(v); }
@@ -28,19 +29,24 @@
   function speedText(v) { return num(v) ? pad(Math.min(9999, Math.round(Math.abs(v))), 4) : dashes(4); }
   // Feet: "47391"; "-0120" below sea level; "0328k" from 100,000 ft; dashes for nonsense (in space the game sends huge figures).
   function feetText(m) {
-    if (!num(m) || Math.abs(m * G.FT) >= 9999500) return dashes(5);
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U.k()) >= 9999500) return dashes(5);
+    var v = Math.round(m * U.k());
     if (v < 0) return "-" + pad(Math.min(9999, -v), 4);
     return v < 100000 ? pad(v, 5) : pad(Math.round(v / 1000), 4) + "k";
   }
-  function vsText(ms) { return num(ms) ? pad(Math.min(9999, Math.round(Math.abs(ms * G.FT))), 4) : dashes(4); }
+  function vsText(ms) { return num(ms) ? pad(Math.min(9999, Math.round(Math.abs(ms * U.k()))), 4) : dashes(4); }
   function pctText(p) { return num(p) ? pad(Math.round(clamp(p, 0, 100)), 3) : dashes(3); }
   function gText(g) { if (!num(g)) return "--.-"; var s = Math.min(99.9, Math.abs(g)).toFixed(1); return s.length < 4 ? " " + s : s; }
+  function right(s, n) { while (s.length < n) s = " " + s; return s.slice(0, n); }
+  function etaText(s) { var t = QM.eta(s); return num(s) ? right(t.length < 5 ? "0" + t : t, 7) : "  --:--"; }
+  function landText(l) { var t = (l.landed ? "LANDED" : "LANDING") + "  GEAR " + (l.gear === "deployed" ? "DOWN" : "MOVING"); while (t.length < 20) t += " "; return t; }
+  function destText(s) { s = String(s || "NOT GIVEN").toUpperCase().slice(0, 20); while (s.length < 20) s += " "; return s; }
   function airText(d) { return num(d) ? Math.min(9.99, Math.max(0, d)).toFixed(2) : "-.--"; }
 
   // Altitude drum: feet per number. Hundreds when low (above sea level or ground), but only while three digits are enough.
+  // In metres (user 2026-12-28) hundreds start below 3,000 m.
   function altUnit(altFt, aglFt) {
-    var low = Math.min(altFt, num(aglFt) && aglFt >= 0 ? aglFt : altFt) < 10000;
+    var low = Math.min(altFt, num(aglFt) && aglFt >= 0 ? aglFt : altFt) < (U.metric() ? 3000 : 10000);
     return low && altFt < 99900 ? 100 : 1000;
   }
 
@@ -126,6 +132,21 @@
   // ---- Markup (static; every moving part has a data-k name) ----
   function at(l, t, w, h) { return "left:" + l + "px;top:" + t + "px" + (w ? ";width:" + w + "px;height:" + h + "px" : ""); }
   function txt(cx, cy, s, cls, key) { return '<span class="dk-t ' + (cls || "") + '" style="' + at(cx, cy) + '"' + (key ? ' data-k="' + key + '"' : "") + ">" + s + "</span>"; }
+  // The landing on the pixel screen: a ship seen from the front comes down to hatched ground beside a height scale. The ship
+  // moves a whole pixel (PX) at a time.
+  var CRAFT = ["...........####...........", "..........######..........", ".........##....##.........", "###......########......###", "###..################..###", "##########################", "###..################..###", "###...##############...###", ".......##........##.......", ".......##........##.......", "......####......####......"];
+  var PX = 5, G0 = 212, LSPAN = 185, LTRIP = 145;
+  function dots(list) { return list.map(function (p) { return "M" + p[0] + " " + p[1] + "h4v4h-4z"; }).join(""); }
+  function landY(ft) { return Math.round((G0 - CRAFT.length * PX - LG.part(ft, LG.ent("drake")) * LTRIP) / PX) * PX; } // top of the ship
+  function landPic() {
+    var ship = [], beam = [], gr = [], i, j;
+    CRAFT.forEach(function (r, j) { for (i = 0; i < r.length; i++) if (r[i] === "#") ship.push([88 + i * PX, j * PX]); });
+    for (j = 2; j < 42; j += 10) [118, 128, 173, 183].forEach(function (x) { beam.push([x, j], [x, j + 40], [x, j + 80], [x, j + 120]); });
+    for (i = 0; i < 54; i++) for (j = 0; j < 4; j++) if ((i + j) % 6 < 3 || !j) gr.push([12 + i * PX, G0 + j * PX]);
+    return '<svg class="dk-lp" viewBox="0 0 294 254"><clipPath id="dk-air"><rect x="0" y="0" width="294" height="' + (G0 - 4) + '"/></clipPath><path d="' + dots(gr) + '" fill="#d8923c"/><path d="M74 27V' + G0 + '" stroke="#d8923c" stroke-width="2" opacity=".6"/>' +
+      [3000, 1500, 500, 250].map(function (v) { var y = f1(G0 - LG.part(v, LG.ent("drake")) * LSPAN); return '<path d="M62 ' + y + 'h12" stroke="#d8923c" stroke-width="2.5"/><text x="56" y="' + f1(y + 5) + '" text-anchor="end">' + U.mark(v) + "</text>"; }).join("") +
+      '<g data-k="lc"><path data-k="lar" d="M0 0l10 -6v12z"/><g clip-path="url(#dk-air)"><g data-k="lbm" opacity=".45"><path d="' + dots(beam) + '"/></g></g><g data-k="lsh"><path d="' + dots(ship) + '"/></g></g><text x="149" y="248" text-anchor="middle" letter-spacing="4" class="w">GROUND</text></svg>';
+  }
   // Split-flap counter centred on cx, cy. widths: px per flap.
   function flaps(key, cx, cy, widths, h, size, cls) {
     var W = widths.reduce(function (a, b) { return a + b + 2; }, 6), half = '<u></u></i><i class="';
@@ -175,17 +196,23 @@
     var h = '<div class="dk"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="dk-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b0a38f"/><stop offset=".45" stop-color="#5a5148"/><stop offset="1" stop-color="#1b1713"/></linearGradient>' +
       '<linearGradient id="dk-lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1307"/><stop offset="1" stop-color="#523814"/></linearGradient></defs></svg>';
     h += '<span class="dk-clock" data-k="clockbox"></span>';
-    h += drum("spd", 112, "SPEED", "m/s") + flaps("spdf", 163, 360, same(17, 4), 28, 23);
-    h += drum("alt", 536, "ALTITUDE", "ft") + flaps("altf", 587, 360, same(14, 5), 28, 20);
+    h += drum("spd", 112, "SPEED", U.mph()) + flaps("spdf", 163, 360, same(17, 4), 28, 23);
+    h += drum("alt", 536, "ALTITUDE", U.ft()) + flaps("altf", 587, 360, same(14, 5), 28, 20);
     h += '<div class="dk-crt" style="' + at(228, 126, 294, 254) + '"><div class="dk-qt" data-k="qfar"></div><svg class="dk-ship" viewBox="0 0 208 208" role="img" aria-label="Hull and shields"><defs><clipPath id="dk-lit-rows"><rect data-k="cut" x="0" y="208" width="208" height="208"/></clipPath></defs>' +
       '<path d="M104 0V208M0 104H208" stroke="#d8923c" opacity=".22"/><path data-k="hull0" class="dim"/><path data-k="hull1" clip-path="url(#dk-lit-rows)"/>' +
       ["front", "right", "back", "left"].map(function (f) { return '<path data-k="off_' + f + '" class="dim"/><path data-k="on_' + f + '"/>'; }).join("") + '<g data-k="gear"></g></svg>' +
-      '<div class="dk-qt" data-k="qnear"></div><span class="dk-note" data-k="note"></span><span class="dk-hull"><small>HULL</small><b data-k="hullt"></b></span><div class="dk-scan"></div></div>';
+      landPic() + '<div class="dk-qt" data-k="qnear"></div><span class="dk-note" data-k="note"></span><span class="dk-hull"><small>HULL</small><b data-k="hullt"></b></span><div class="dk-scan"></div></div>';
     h += dial("bst", 177, "BOOST", ["", "25", "50", "75", ""], [[0, 0.2, RED]]) + flaps("bstf", 169, 525, same(15, 3), 22, 19) + txt(211, 525, "%");
     h += dial("g", 573, "G-LOAD", ["", "5", "10", ""], [[5 / 15, 9 / 15, "#f0a848"], [9 / 15, 1, RED]], true) + flaps("gf", 565, 525, [15, 15, 8, 15], 22, 19) + txt(611, 525, "G");
     h += meter("fuel", 402) + meter("qfuel", 472);
-    h += txt(138, 570, "AGL", "d") + flaps("aglf", 211, 570, same(17, 5), 20, 18) + txt(275, 570, "ft", "d") + txt(309, 570, "V/S", "d") + txt(334, 570, "", "vs", "vsa") +
-      flaps("vsf", 386, 570, same(17, 4), 20, 18) + txt(445, 570, "ft/s", "d") + txt(483, 570, "AIR", "d") + flaps("airf", 540, 570, [16, 8, 16, 16], 20, 18) + txt(605, 570, "kg/m\u00B3", "d");
+    h += '<div class="dk-low">' + txt(138, 570, "AGL", "d") + flaps("aglf", 211, 570, same(17, 5), 20, 18) + txt(275, 570, U.ft(), "d") + txt(309, 570, "V/S", "d") + txt(334, 570, "", "vs", "vsa") +
+      flaps("vsf", 386, 570, same(17, 4), 20, 18) + txt(445, 570, U.fts(), "d") + txt(483, 570, "AIR", "d") + flaps("airf", 540, 570, [16, 8, 16, 16], 20, 18) + txt(605, 570, "kg/m\u00B3", "d") + "</div>";
+    // Landing (landing.js has the other makers' screens): the same boards for height and descent rate, a pixel ship on the screen.
+    h += '<div class="dk-land">' + txt(147, 570, "STATUS") + flaps("lst", 424, 570, same(19, 20), 24, 19) + txt(152, 621, "HEIGHT") + txt(152, 638, U.TOGO().split(" ")[0] + " AGL") + flaps("lht", 274, 630, same(22, 7), 40, 32) +
+      txt(397, 621, "DESCENT") + txt(397, 638, "RATE") + flaps("lvs", 513, 630, same(24, 5), 40, 32) + txt(606, 632, U.fts(), "dk-ju") + "</div>";
+    // Quantum travel: a flap board for the destination in place of the strip above, big flaps for time and distance in place of the lamps.
+    h += '<div class="dk-jump">' + txt(143, 570, "DEST") + flaps("jdest", 424, 570, same(19, 20), 24, 19) + txt(152, 621, "TIME TO") + txt(152, 638, "ARRIVAL") + flaps("jeta", 274, 630, same(22, 7), 40, 32) +
+      txt(397, 621, "DISTANCE") + txt(397, 638, "TO GO") + flaps("jdist", 513, 630, same(24, 5), 40, 32) + txt(606, 632, "", "dk-ju", "junit") + "</div>";
     LAMPS.forEach(function (k, i) { h += '<b class="dk-l" data-k="l_' + k + '" style="' + at(122 + (i % 4) * 101, 604 + (i >> 2) * 28, 95, 25) + '">' + LAMP_TEXT[i] + "</b>"; });
     return h + '<b class="dk-mode" data-k="mode" style="' + at(528, 604, 100, 53) + '"><small>MODE</small><span data-k="modet"></span></b></div>';
   }
@@ -196,7 +223,7 @@
   var FLIP_MS = 250; // a counter changes at most this often, so its flaps can be read
   // el: the element html() was put in. Returns {update(d)}; d = {ship, shape, note, clock, rates: {fuel, qfuel}, ind(flag), trend(pct, rate), qt(layer), hideShields}
   function create(el) {
-    var K = {}, g = { spd: glide(), alt: glide(), bst: glide(), g: glide(), fuel: glide(), qfuel: glide() }, flap = {}, was = {}, raf = 0, agl = null, map = null, mapFor = null;
+    var K = {}, g = { spd: glide(), alt: glide(), bst: glide(), g: glide(), fuel: glide(), qfuel: glide(), land: glide() }, flap = {}, was = {}, raf = 0, agl = null, map = null, mapFor = null;
     [].forEach.call(el.querySelectorAll("[data-k]"), function (e) { K[e.getAttribute("data-k")] = e; });
     // Only touch the page when something changed.
     function set(key, v, fn) { if (was[key] !== v) { was[key] = v; fn(v); } }
@@ -251,6 +278,7 @@
       attr("g", "transform", "rotate(" + f1(dialAngle((g.g.val || 0) / G.G_MAX)) + ")");
       attr("fuel", "transform", "translate(" + meterX(g.fuel.val || 0) + ")");
       attr("qfuel", "transform", "translate(" + meterX(g.qfuel.val || 0) + ")");
+      if (num(g.land.val)) { var ly = landY(g.land.val); attr("lsh", "transform", "translate(0 " + ly + ")"); attr("lbm", "transform", "translate(0 " + (ly + 58) + ")"); attr("lar", "transform", "translate(78 " + f1(G0 - LG.part(g.land.val, LG.ent("drake")) * LSPAN) + ")"); }
       for (k in flap) if (flip(k, now)) busy = true;
       if (busy) raf = requestAnimationFrame(frame);
     }
@@ -262,13 +290,26 @@
       cls(k + "t", "pc", num(p) && p < 20 ? "low" : f ? "fill" : "");
     }
 
+    // The jump, on flaps: "01:20" or "1:02:03", "16.9", "EVERUS HARBOR".
+    function jump(j, now) {
+      var x = QM.dist(j.dist); text("junit", x[1]);
+      counter("jeta", etaText(j.eta), now); counter("jdist", num(j.dist) ? right(x[0], 5) : dashes(5), now); counter("jdest", destText(j.dest), now);
+    }
+
+    // The landing, on flaps: "LANDING  GEAR DOWN", height, descent rate ("+3" when climbing).
+    function landing(l, now) {
+      var ft = l.landed ? 0 : l.ft || 0, v = num(l.vs) ? Math.round(U.h(l.vs)) : null;
+      counter("lst", landText(l), now); counter("lht", right(String(Math.round(U.h(ft))), 7), now); counter("lvs", v === null ? dashes(5) : right((v > 0 ? "+" : "") + Math.abs(v), 5), now);
+      attr("lc", "class", ["", "near", "low", ""][LG.stage(ft, l.landed)]); aim(g.land, ft, now);
+    }
+
     function update(d) {
       var s = d.ship, now = performance.now(), hasAlt = num(s.altitude), b = s.boost || {}, gm = s.g || {};
-      agl = num(s.radarAlt) ? s.radarAlt * G.FT : null;
-      aim(g.spd, s.speed, now); aim(g.alt, hasAlt ? s.altitude * G.FT : null, now);
+      agl = num(s.radarAlt) ? s.radarAlt * U.k() : null;
+      aim(g.spd, U.spd(s.speed), now); aim(g.alt, hasAlt ? s.altitude * U.k() : null, now);
       aim(g.bst, b.reserves, now); aim(g.g, num(gm.current) ? Math.abs(gm.current) : null, now); aim(g.fuel, s.fuel, now); aim(g.qfuel, s.qfuel, now);
       // Counters
-      counter("spdf", speedText(s.speed), now); counter("altf", feetText(s.altitude), now);
+      counter("spdf", speedText(U.spd(s.speed)), now); counter("altf", feetText(s.altitude), now);
       counter("aglf", hasAlt ? feetText(s.radarAlt) : dashes(5), now); counter("vsf", hasAlt ? vsText(s.vsi) : dashes(4), now); counter("airf", hasAlt ? airText(s.density) : "-.--", now);
       counter("bstf", pctText(b.reserves), now); counter("gf", gText(gm.current), now);
       var vs = hasAlt && num(s.vsi) ? s.vsi : 0; text("vsa", vs > 0.15 ? "\u25B2" : vs < -0.15 ? "\u25BC" : "");
@@ -305,7 +346,10 @@
         });
         K.gear.innerHTML = h; K.gear.setAttribute("class", "gear" + (move ? " move" : ""));
       });
-      set("qt", !!d.traveling, function (on) { K.qfar.innerHTML = on ? d.qt("far") : ""; K.qnear.innerHTML = on ? d.qt("near") : ""; });
+      if (d.landing) landing(d.landing, now); else g.land.val = g.land.to = null;
+      set("ld", !!d.landing, function (on) { el.firstChild.classList.toggle("dk-ld", on); });
+      if (d.traveling && d.jump) jump(d.jump, now);
+      set("qt", !!d.traveling, function (on) { el.firstChild.classList.toggle("dk-go", on); K.qfar.innerHTML = on ? d.qt("far") : ""; K.qnear.innerHTML = on ? d.qt("near") : ""; });
       // Lamps
       var fl = s.ifcs || {}, m = s.master || {}, mm = { nav: "NAV", scm: "SCM", stealth: "STLH" }[m.mode];
       LAMPS.forEach(function (k, i) {
@@ -328,6 +372,6 @@
     return { update: update };
   }
 
-  return { html: html, create: create, speedText: speedText, feetText: feetText, vsText: vsText, pctText: pctText, gText: gText, airText: airText, altUnit: altUnit,
+  return { html: html, create: create, speedText: speedText, feetText: feetText, vsText: vsText, pctText: pctText, gText: gText, airText: airText, etaText: etaText, destText: destText, landText: landText, landY: landY, altUnit: altUnit,
     drumItems: drumItems, raster: raster, litFrom: litFrom, shieldPaths: shieldPaths, dialAngle: dialAngle, meterX: meterX, glide: glide, aim: aim, step: step, LAMPS: LAMPS };
 });

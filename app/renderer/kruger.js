@@ -10,7 +10,7 @@
   else root.MFDKruger = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var CR = "#fff3cf", MT = "#86f7cf", AM = "#ffbe3d", YE = "#fff08a", R = "#ff5a48", SG = "#b9c1a4", TR = "#20261f", INK = "#0b0d0a", GRN = "#8dffb4";
   var ZONE = { hi: CR, z1: YE, z2: AM, z3: R };
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -18,18 +18,19 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? String(Math.round(clamp(p, 0, 100))) : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
   function heading(h) { if (!num(h)) return ["---", ""]; h = (Math.round(h) % 360 + 360) % 360; return [String(h), ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]]; }
   function gearText(g) { return g === "deployed" ? ["GEAR DOWN", MT] : g === "retracted" ? ["GEAR UP", AM] : g === "deploying" || g === "retracting" ? ["GEAR MOVING", AM] : ["", MT]; }
   function nameSize(name) { return f1(Math.min(35, 780 / Math.max(1, String(name || "").length))); } // the script badge shrinks for long names
 
   // ---- Scales ----
-  function scale(v, was) { return v > 300 || (was === 1500 && v > 280) ? 1500 : 300; } // end of the speedometer, m/s
+  // End of the speedometer for a speed as shown: 300 or 1500 m/s, or 600 or 3600 mph.
+  function scale(v, was) { var a = U_.metric() ? 300 : 600, b = U_.metric() ? 1500 : 3600; return v > a || (was === b && v > a * 0.93) ? b : a; }
   function landing(gnd, was) { return gnd.state === "near" || gnd.state === "low" || gnd.state === "landed" || (was && gnd.state === "far" && gnd.ft < 560); }
   function rung(ft, i) { return i ? clamp(ft / 62.5 - i, 0, 1) : 1; } // how brightly a boomerang is lit: eight for 500 ft, the lowest always
 
@@ -74,16 +75,16 @@
     h += '<g data-k="hullg">' + T(395, 348, "HULL", 10.5, SG, "end") + '<text x="403" y="349" font-size="16" color="' + CR + '" data-k="hullc"><tspan data-k="hullt"></tspan><tspan font-size="10" dx="2">%</tspan></text></g>';
     // Everything the landing display replaces
     h += '<g data-k="cruise">' + T(400, 361.5, "", 7.5, SG, "middle", "note") +
-      '<g data-k="far">' + T(218, 137, "ABOVE GROUND", 9.5, SG) + U(218, 158, 16, "aglt", "FT", 10) + '</g><g data-k="altg">' + T(582, 137, "ALTITUDE", 9.5, SG, "end") + U(582, 158, 16, "altt", "FT", 10, "end") + '<g data-k="vsg">' + U(572, 349, 13, "vst", "FT/S", 9, "end") + "</g></g>" +
+      '<g data-k="far">' + T(218, 137, "ABOVE GROUND", 9.5, SG) + U(218, 158, 16, "aglt", U_.FT(), 10) + '</g><g data-k="altg">' + T(582, 137, "ALTITUDE", 9.5, SG, "end") + U(582, 158, 16, "altt", U_.FT(), 10, "end") + '<g data-k="vsg">' + U(572, 349, 13, "vst", U_.FTS(), 9, "end") + "</g></g>" +
       '<g data-k="hdg">' + T(221, 348, "HDG", 9.5, SG) + U(257, 349, 13, "hdt", "", 10, "", SG) + "</g></g>";
     // Landing
-    h += '<g data-k="land"><rect data-k="lchip" x="246" y="124" width="124" height="23" rx="11.500"/>' + T(308, 140.5, "", 13, INK, "middle", "lname", ls(1.5)) + T(243, 202, "", 43, AM, "", "ln") + T(246, 230, "FEET TO GROUND", 9.5, CR) + T(246, 268, "", 16, CR, "", "sink") + T(246, 296, "", 11, MT, "", "gears") + '<g data-k="lc">';
+    h += '<g data-k="land"><rect data-k="lchip" x="246" y="124" width="124" height="23" rx="11.500"/>' + T(308, 140.5, "", 13, INK, "middle", "lname", ls(1.5)) + T(243, 202, "", 43, AM, "", "ln") + T(246, 230, U_.TOGO(), 9.5, CR) + T(246, 268, "", 16, CR, "", "sink") + T(246, 296, "", 11, MT, "", "gears") + '<g data-k="lc">';
     for (i = 0; i < 8; i++) { var d = '<path d="M2 3C16 4 26 8 33 17C40 8 50 4 64 3C50 7 40 13 33 21C26 13 16 7 2 3Z" transform="translate(384 ' + (296 - i * 23) + ')" stroke-width="1.500" stroke-linejoin="round" '; h += d + 'fill="#2a312a" stroke="#2a312a"/>' + d + 'data-k="b' + i + '" fill="currentColor" stroke="currentColor"/>'; }
     h += '</g><linearGradient id="kr-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#8a6a38"/><stop offset="1" stop-color="#e8cf95"/></linearGradient><rect x="246" y="324" width="308" height="6" rx="3" fill="url(#kr-gd)"/>' + T(417, 348, "GROUND", 13, CR, "middle", "", ls(4)) + "</g>";
     // Speedometer, with boost in its foot
     h += A("sarc", arc(400, 488, 77, -135, 135), 12);
     for (i = 0; i < 4; i++) { var q = pt(400, 491, 58, -135 + i * 90).split(" "); h += T(q[0], q[1], "", 8.5, SG, "middle", "sl" + i); }
-    h += T(400, 462, "SPEED", 9.5, SG, "middle") + T(400, 501, "", 35, CR, "middle", "spd") + T(400, 518, "M/S", 10, CR, "middle") +
+    h += T(400, 462, "SPEED", 9.5, SG, "middle") + T(400, 501, "", 35, CR, "middle", "spd") + T(400, 518, U_.MPH(), 10, CR, "middle") +
       '<g data-k="bsg">' + T(400, 547, 'BOOST <tspan data-k="bstt" color="' + CR + '"></tspan>', 9, SG, "middle") + '<rect x="367" y="553" width="66" height="6" rx="3" fill="' + TR + '"/><rect data-k="bst" x="367" y="553" width="0" height="6" rx="3"/></g>';
     // Fuel dial: hydrogen round the left, quantum round the right
     FUELS.forEach(function (q) { h += A(q[0] + "a", q[2], 9) + T(216, q[3], q[1], 8.5, SG, "middle") + '<text x="216" y="' + q[4] + '" text-anchor="middle" font-size="15" color="' + CR + '" data-k="' + q[0] + 'c"><tspan data-k="' + q[0] + 't"></tspan><tspan font-size="9">%</tspan></text>'; });
@@ -97,7 +98,7 @@
 
   // d = {ship, shape, note, rates, ind(flag), trend(pct, rate), qt(layer), traveling, hideShields} (see mfd.js)
   function create(el) {
-    var Q = CK.binder(el), K = Q.K, set = Q.set, text = Q.text, attr = Q.attr, show = Q.show, raf = 0, gnd = { state: "none" }, close = false, top = 300;
+    var Q = CK.binder(el), K = Q.K, set = Q.set, text = Q.text, attr = Q.attr, show = Q.show, raf = 0, gnd = { state: "none" }, close = false, top = U_.metric() ? 300 : 600;
     var g = { agl: CK.glide(), speed: CK.glide(), g: CK.glide(), boost: CK.glide(), fuel: CK.glide(), qfuel: CK.glide() };
 
     function frame() {
@@ -112,7 +113,7 @@
     }
 
     function update(d) {
-      var s = d.ship, now = performance.now(), hasAlt = num(s.altitude), b = s.boost || {}, gm = s.g || {}, r = d.rates || {}, v = num(s.speed) ? Math.abs(s.speed) : null;
+      var s = d.ship, now = performance.now(), hasAlt = num(s.altitude), b = s.boost || {}, gm = s.g || {}, r = d.rates || {}, v = num(s.speed) ? Math.abs(U_.spd(s.speed)) : null;
       gnd = CK.ground(s); close = landing(gnd, close); top = scale(v || 0, top);
       CK.aim(g.agl, gnd.ft, now); CK.aim(g.speed, v, now); CK.aim(g.g, num(gm.current) ? Math.abs(gm.current) : null, now); CK.aim(g.boost, num(b.reserves) ? b.reserves : null, now); CK.aim(g.fuel, s.fuel, now); CK.aim(g.qfuel, s.qfuel, now);
       set("name", s.name || "", function (n) { document.documentElement.style.setProperty("--kr-name", nameSize(n) + "px"); });
@@ -142,7 +143,7 @@
       // Landing
       if (close) {
         var land = gnd.state === "landed", c = land ? MT : gnd.state === "low" ? R : AM, gt = gearText(s.gear);
-        text("lname", land ? "LANDED" : "LANDING"); text("ln", String(land ? 0 : Math.round(gnd.ft))); text("sink", land ? "" : rate(s.vsi, " ") + " FT/S"); text("gears", gt[0]); attr("gears", "color", gt[1]);
+        text("lname", land ? "LANDED" : "LANDING"); text("ln", String(land ? 0 : Math.round(U_.h(gnd.ft)))); text("sink", land ? "" : rate(s.vsi, " ") + " " + U_.FTS()); text("gears", gt[0]); attr("gears", "color", gt[1]);
         attr("lchip", "fill", c); attr("ln", "color", c); attr("lc", "color", c);
       }
       // Height above ground, altitude (in the height-warning colours, zones in gauge.js), climb rate, heading

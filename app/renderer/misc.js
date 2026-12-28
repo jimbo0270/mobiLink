@@ -12,7 +12,7 @@
   else root.MFDMisc = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var CR = "#f4dc9c", W = "#fffaf0", TQ = "#45e6d6", AM = "#ffb43c", YE = "#f6e65c", R = "#ff5560", DM = "#9b8c68", TR = "#2c2620", INK = "#0d0f10", GRN = "#6fe0a0";
   var ZONE = { hi: W, z1: YE, z2: AM, z3: R };
   var JP = "'Yu Gothic UI','Yu Gothic',Meiryo,sans-serif"; // Japanese faces that come with Windows
@@ -21,12 +21,12 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? String(Math.round(clamp(p, 0, 100))) : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
   function heading(h) { if (!num(h)) return ["---", ""]; h = (Math.round(h) % 360 + 360) % 360; return [h + "\u00B0", ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]]; }
   function gearText(g) { return g === "deployed" ? ["GEAR DOWN", TQ] : g === "retracted" ? ["GEAR UP", AM] : g === "deploying" || g === "retracting" ? ["GEAR MOVING", AM] : ["", TQ]; }
   // The landing display comes up below 5,000 ft and stays until well above it, so the page doesn't jump about at that height.
@@ -80,18 +80,18 @@
     h += '<g data-k="hullg">' + L(396, 378, "HULL", "", "end") + '<text x="404" y="378.500" font-size="22" fill="' + W + '" data-k="hullc"><tspan data-k="hullt"></tspan><tspan font-size="14" fill="' + CR + '" dx="2">%</tspan></text></g>';
     // Everything the landing display replaces
     h += '<g data-k="cruise">' + T(XL, 365, "", 12, DM, "", "note1") + T(XL, 379, "", 12, DM, "", "note2") +
-      '<g data-k="far">' + L(XL, 146, "ABOVE GROUND") + U(XL, 172, 26, "aglt", "FT", 15) + '</g><g data-k="altg">' + L(638, 146, "ALTITUDE", "", "end") + U(638, 172, 26, "altt", "FT", 15, "end") + '<g data-k="vsg">' + U(638, 195, 16, "vst", "FT/S", 13, "end") + "</g></g>" +
+      '<g data-k="far">' + L(XL, 146, "ABOVE GROUND") + U(XL, 172, 26, "aglt", U_.FT(), 15) + '</g><g data-k="altg">' + L(638, 146, "ALTITUDE", "", "end") + U(638, 172, 26, "altt", U_.FT(), 15, "end") + '<g data-k="vsg">' + U(638, 195, 16, "vst", U_.FTS(), 13, "end") + "</g></g>" +
       '<g data-k="hdg">' + L(638, 354, "HEADING", "", "end") + U(638, 378.5, 22, "hdt", "", 15, "end") + "</g></g>";
     // Landing
-    h += '<g data-k="land"><rect data-k="lchip" x="162" y="136" width="150" height="28" rx="4"/>' + T(238, 157, "", 20, INK, "middle", "lname", ls(2) + ' font-weight="700"') + '<text x="157" y="253" font-size="92" font-weight="700" data-k="lnc"><tspan data-k="ln"></tspan><tspan dx="7" font-size="24" font-weight="600" fill="' + CR + '">FT</tspan></text>' +
+    h += '<g data-k="land"><rect data-k="lchip" x="162" y="136" width="150" height="28" rx="4"/>' + T(238, 157, "", 20, INK, "middle", "lname", ls(2) + ' font-weight="700"') + '<text x="157" y="253" font-size="92" font-weight="700" data-k="lnc"><tspan data-k="ln"></tspan><tspan dx="7" font-size="24" font-weight="600" fill="' + CR + '">' + U_.FT() + '</tspan></text>' +
       T(XL, 298, "", 27, W, "", "sink") + T(XL, 331, "", 17, TQ, "", "gears", ls(1));
     h += '<g fill="none" stroke="' + CR + '">' + ell(GY0, 112, ' stroke-opacity=".4" stroke-dasharray="3 9"') + ell(GY0, 98, ' fill="' + TR + '" fill-opacity=".7" stroke-width="2"') + ell(GY0, 70, ' stroke-opacity=".35"') + '<path d="M' + (LX - 98) + " " + GY0 + "h44M" + (LX + 54) + " " + GY0 + "h44M" + LX + " " + (GY0 - 28) + "v12M" + LX + " " + (GY0 + 16) + 'v12" stroke-opacity=".5"/></g>';
-    [5000, 2500, 500, 250].forEach(function (v) { var y = groundY(v); h += ell(y, 38, ' fill="none" stroke="' + CR + '" stroke-opacity=".38" stroke-width="1.2"') + '<path d="M' + (LX - 58) + " " + y + 'h14" stroke="' + DM + '" stroke-width="1.5"/>' + T(LX - 63, f1(y + 5), commas(v), 15, v === 500 ? W : CR, "end"); });
+    [5000, 2500, 500, 250].forEach(function (v) { var y = groundY(v); h += ell(y, 38, ' fill="none" stroke="' + CR + '" stroke-opacity=".38" stroke-width="1.2"') + '<path d="M' + (LX - 58) + " " + y + 'h14" stroke="' + DM + '" stroke-width="1.5"/>' + T(LX - 63, f1(y + 5), commas(U_.mark(v)), 15, v === 500 ? W : CR, "end"); });
     h += '<g data-k="lc"><rect data-k="beam" x="' + (LX - 38) + '" y="' + GY0 + '" width="76" height="0" fill="currentColor" opacity=".17"/>' + ell(GY0, 38, ' fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="2"') +
       '<g data-k="mark" transform="translate(0 0)">' + ell(0, 38, ' fill="none" stroke="currentColor" stroke-width="12" opacity=".28"') + ell(0, 38, ' fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="4.5"') + ell(0, 38, ' fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"') + "</g></g>" +
       T(LX, 387, "GROUND", 18, CR, "middle", "", ls(4) + ' font-weight="700"') + "</g>";
     // Speed
-    h += L(XL, 428, "SPEED", "\u901F\u5EA6") + '<text x="158" y="495" font-size="76" fill="' + TQ + '"><tspan data-k="spd"></tspan><tspan dx="8" font-size="20" fill="' + CR + '">M/S</tspan></text>';
+    h += L(XL, 428, "SPEED", "\u901F\u5EA6") + '<text x="158" y="495" font-size="76" fill="' + TQ + '"><tspan data-k="spd"></tspan><tspan dx="8" font-size="20" fill="' + CR + '">' + U_.MPH() + '</tspan></text>';
     // Fuel: ten blocks a tank; the fill rate takes the place of the Japanese while being refuelled
     FUELS.forEach(function (q) {
       h += '<g data-k="' + q[0] + 'g">' + L(XR, q[1], q[2], q[3]).replace('<tspan ', '<tspan data-k="' + q[0] + 'j" ') + '<text x="638" y="' + (q[1] + 0.5) + '" text-anchor="end" font-size="21" fill="' + W + '" data-k="' + q[0] + 'c"><tspan data-k="' + q[0] + 't"></tspan><tspan font-size="14" fill="' + CR + '" dx="1.500">%</tspan></text>' +
@@ -162,8 +162,8 @@
       text("mode", mm || "--"); attr("mm", "class", "mi-l " + (mm ? "on" : "none") + (mm && !ms.spooled ? " mi-blink" : ""));
       // Landing
       if (close) {
-        var land = gnd.state === "landed", c = gnd.state === "low" ? R : gnd.state === "near" ? AM : TQ, big = land || gnd.ft < 999.5, gt = gearText(s.gear);
-        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(gnd.ft)); attr("lnc", "font-size", big ? 92 : 70); attr("lnc", "y", big ? 253 : 254); text("sink", land ? "" : rate(s.vsi, " ") + " FT/S"); text("gears", gt[0]); attr("gears", "fill", gt[1]);
+        var land = gnd.state === "landed", c = gnd.state === "low" ? R : gnd.state === "near" ? AM : TQ, big = land || U_.h(gnd.ft) < 999.5, gt = gearText(s.gear);
+        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(U_.h(gnd.ft))); attr("lnc", "font-size", big ? 92 : 70); attr("lnc", "y", big ? 253 : 254); text("sink", land ? "" : rate(s.vsi, " ") + " " + U_.FTS()); text("gears", gt[0]); attr("gears", "fill", gt[1]);
         attr("lchip", "fill", c); attr("ln", "fill", c); attr("lc", "color", c);
       }
       // Height above ground, altitude (in the height-warning colours, zones in gauge.js), climb rate, heading
@@ -171,7 +171,7 @@
       show("altg", hasAlt); show("vsg", num(s.vsi)); if (hasAlt) { text("altt", feet(s.altitude)); attr("alttc", "fill", ZONE[G.altZone(num(s.radarAlt) ? s.radarAlt : s.altitude)] || W); text("vst", rate(s.vsi)); }
       var hd = heading(s.heading); show("hdg", num(s.heading)); text("hdt", hd[0]); text("hdtu", hd[1]);
       // Speed, boost, G-load, fuel
-      text("spd", num(s.speed) ? String(Math.round(Math.abs(s.speed))) : "---");
+      text("spd", num(s.speed) ? String(Math.round(Math.abs(U_.spd(s.speed)))) : "---");
       show("bsg", G.boostShown(s.boost)); text("bstt", pct(b.reserves) + "%"); attr("bstt", "fill", b.critical ? R : W); attr("bstt", "class", b.critical ? "mi-blink" : ""); attr("bst", "fill", b.critical || b.reserves < 20 ? R : TQ);
       var gz = num(gm.current) ? G.gZone(gm.current) : "ok"; attr("gbar", "fill", gz === "bad" ? R : gz === "warn" ? AM : TQ); text("gt", num(gm.current) ? Math.abs(gm.current).toFixed(1) : "--");
       show("pk", num(gm.peak)); if (num(gm.peak)) attr("pk", "transform", "translate(" + gX(gm.peak) + " 0)");

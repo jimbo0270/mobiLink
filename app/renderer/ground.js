@@ -10,9 +10,9 @@
    - Heading: a compass strip under the speedometer (120 degrees around the heading), with the heading in a box.
      Heading in degrees, 0 = north. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDGround = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDGround = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   var MPH_PER_MS = 2.2369362920544; // 1 m/s = 2.23694 mph (3600 / 1609.344)
@@ -76,9 +76,11 @@
   var SP = { c: 120, band: 99, tick: 93, lab: 70, needle: 90 };
   function needleDeg(v, max) { return r2(-SWEEP / 2 + SWEEP * clamp(v === null ? 0 : v, 0, max) / max); }
   function speedo(speedMs, maxMph, fromMs) {
-    var c = SP.c, v = mph(speedMs), max = num(maxMph) && maxMph > 0 ? maxMph : 120, a0 = -SWEEP / 2;
-    var from = mph(fromMs), to = needleDeg(v, max), fromDeg = from === null ? to : needleDeg(from, max);
-    var h = '<svg class="sp" viewBox="0 0 240 240" role="img" aria-label="Speed ' + (v === null ? "no data" : Math.round(v) + " mph") + '">';
+    // Metric (user 2026-12-28): the dial counts m/s, on a scale half as long (120 mph is 54 m/s), with mph underneath.
+    var met = U.metric(), show = function (ms) { return met && num(ms) ? Math.abs(ms) : mph(ms); };
+    var c = SP.c, v = show(speedMs), max = (num(maxMph) && maxMph > 0 ? maxMph : 120) * (met ? 0.5 : 1), a0 = -SWEEP / 2;
+    var from = show(fromMs), to = needleDeg(v, max), fromDeg = from === null ? to : needleDeg(from, max);
+    var h = '<svg class="sp" viewBox="0 0 240 240" role="img" aria-label="Speed ' + (v === null ? "no data" : Math.round(v) + " " + U.mph()) + '">';
     h += '<defs><radialGradient id="sp-face" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1f2b36"/><stop offset=".7" stop-color="#0b1219"/><stop offset="1" stop-color="#05080c"/></radialGradient>' +
       '<linearGradient id="sp-bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d3dc"/><stop offset=".35" stop-color="#5d6872"/><stop offset=".65" stop-color="#2a3138"/><stop offset="1" stop-color="#8d99a4"/></linearGradient>' +
       '<linearGradient id="sp-ndl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".5" stop-color="#ff2d1a"/><stop offset="1" stop-color="#a5150a"/></linearGradient>' +
@@ -100,11 +102,11 @@
       h += '<line class="sp-tick' + (major ? " mj" : "") + '" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '"/>';
       if (major) { var t = polar(c, c, SP.lab, a); h += '<text class="sp-lab" x="' + t[0] + '" y="' + r2(t[1] + 6) + '">' + Math.round(s) + "</text>"; }
     }
-    h += '<text class="sp-unit" x="120" y="88">MPH</text>';
+    h += '<text class="sp-unit" x="120" y="88">' + U.MPH() + "</text>";
     // Digital readout in a recessed window.
     h += '<rect class="sp-win" x="84" y="150" width="72" height="34" rx="4"/>';
     h += '<text class="sp-v' + (v === null ? " none" : "") + '" x="120" y="177">' + (v === null ? "--" : Math.round(v)) + "</text>";
-    h += '<text class="sp-s" x="120" y="202">' + (v === null ? "" : Math.round(Math.abs(speedMs)) + " m/s") + "</text>";
+    h += '<text class="sp-s" x="120" y="202">' + (v === null ? "" : (met ? Math.round(mph(speedMs)) + " mph" : Math.round(Math.abs(speedMs)) + " m/s")) + "</text>";
     // Needle (sweeps from the last speed to this one) and centre cap.
     h += '<g class="sp-needle" style="--from:' + fromDeg + "deg;--to:" + to + 'deg;transform:rotate(' + to + 'deg)">' +
       '<path class="sp-ndl-glow" filter="url(#sp-glow)" d="M117 128L119.2 ' + (120 - SP.needle) + 'H120.8L123 128Z"/>' +

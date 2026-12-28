@@ -75,3 +75,10 @@
 .dk-mode{background:#ffd99a;color:#1d1406;text-align:center;font-size:24px;line-height:26px;font-weight:700}
 .dk-mode small{display:block;font-size:13px;line-height:14px;padding-top:6px;font-weight:400}
 .dk-mode.none{background:none;color:#94866f}.dk-mode.spool span{animation:dkblink .5s steps(1) infinite}
+/* Quantum travel (user 2026-12-28): the lower strip and the lamp panel turn into a flap board for the jump; hull steps aside */
+.dk .dk-low,.dk .dk-jump,.dk .dk-land{left:0;top:0;width:0;height:0}.dk .dk-jump,.dk .dk-land{display:none}.dk.dk-go .dk-jump,.dk.dk-ld .dk-land{display:block}
+.dk-low>*,.dk-jump>*,.dk-land>*{position:absolute}.dk-jump .dk-t,.dk-land .dk-t{font-size:13px;color:#e0b878}.dk-jump .dk-ju,.dk-land .dk-ju{font-size:22px;font-weight:600;color:#ffd99a}
+.dk-go .dk-l,.dk-go .dk-mode,.dk-go .dk-hull,.dk-go .dk-low,.dk-ld .dk-l,.dk-ld .dk-mode,.dk-ld .dk-hull,.dk-ld .dk-low,.dk-ld .dk-ship,.dk-ld .dk-note{visibility:hidden}
+/* Landing (user 2026-12-28): the pixel ship over the ground, in place of the ship from above */
+.dk-lp{display:none;position:absolute;left:0;top:0;width:294px;height:254px;font-size:15px;font-weight:600;fill:#e0b878}.dk-ld .dk-lp{display:block}.dk-lp .w,.dk-lp g{fill:#ffd99a}.dk-lp .near,.dk-lp .near g{fill:#ffb04a}.dk-lp .low,.dk-lp .low g{fill:#ff4a30}
+.dk-go .dk-qt{left:0;top:0;width:294px;height:254px}

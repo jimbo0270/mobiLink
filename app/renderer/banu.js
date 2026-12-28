@@ -12,7 +12,7 @@
   else root.MFDBanu = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var CR = "#fff3df", LM = "#e2fb62", CP = "#f3ab82", RL = "#ff7450", SG = "#cbb08f", YE = "#ffe45c", OR = "#ffb02e", R = "#ff2440", GRN = "#86ff9a", TR = "#4d170d", INK = "#141006";
   var ZONE = { hi: CR, z1: YE, z2: OR, z3: R };
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -20,12 +20,12 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? String(Math.round(clamp(p, 0, 100))) : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
   function heading(h) { if (!num(h)) return ["---", ""]; h = (Math.round(h) % 360 + 360) % 360; return [String(h), ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]]; }
   function gearText(g) { return g === "deployed" ? ["GEAR DOWN", GRN] : g === "retracted" ? ["GEAR UP", OR] : g === "deploying" || g === "retracting" ? ["GEAR MOVING", OR] : ["", GRN]; }
   function speed(v) { if (!num(v)) return "---"; v = Math.round(Math.abs(v)); return v < 10000 ? String(v) : v < 1e6 ? Math.round(v / 1000) + "K" : Math.round(v / 1e6) + "M"; }
@@ -68,7 +68,7 @@
     var h = '<svg class="bn" viewBox="25 5 750 745" aria-hidden="true"><defs><linearGradient id="bn-shp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0da"/><stop offset="1" stop-color="#d0936a"/></linearGradient><clipPath id="bn-lit"><rect data-k="cut" x="0" y="800" width="800" height="400"/></clipPath></defs>';
     h += '<g data-k="dots" opacity=".3"><path d="' + LINES.map(function (l) { var a = DOTS[l[0]], b = DOTS[l[1]]; return "M" + a[0] + " " + a[1] + "L" + b[0] + " " + b[1]; }).join("") + '" stroke="' + CP + '" stroke-width="1.2"/>' + DOTS.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#c8492b"/>' + (p[2] > 5 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] + 3.5) + '" fill="none" stroke="' + CP + '"/>' : ""); }).join("") + "</g>";
     h += '<g data-k="scale"><rect x="466" y="134" width="48" height="412" fill="' + TR + '" fill-opacity=".6"/><path d="M466 134V546M514 134V546" stroke="' + CP + '" stroke-width="1.6"/>';
-    for (v = 50; v <= 500; v += 50) h += '<path d="' + (v % 100 ? "M481 " + groundY(v) + "h18" : "M458 " + groundY(v) + "h8M473 " + groundY(v) + "h34") + '" stroke="' + CP + '" stroke-width="' + (v % 100 ? 1.2 : 1.8) + '" stroke-opacity="' + (v % 100 ? 0.45 : 0.8) + '"/>' + (v % 100 ? "" : T(452, f1(groundY(v) + 5), v, 15, CR, "end"));
+    for (v = 50; v <= 500; v += 50) h += '<path d="' + (v % 100 ? "M481 " + groundY(v) + "h18" : "M458 " + groundY(v) + "h8M473 " + groundY(v) + "h34") + '" stroke="' + CP + '" stroke-width="' + (v % 100 ? 1.2 : 1.8) + '" stroke-opacity="' + (v % 100 ? 0.45 : 0.8) + '"/>' + (v % 100 ? "" : T(452, f1(groundY(v) + 5), U_.mark(v), 15, CR, "end"));
     h += T(468, 574, "GROUND", 18, CR, "middle", "", true, ' letter-spacing="1.5"') + "</g>";
     h += '<g data-k="craft"><g data-k="arcs" fill="none" stroke-width="11">' + Object.keys(FACES).map(function (f) {
       var d = arc(RAD, FACES[f] - 37, FACES[f] + 37);
@@ -81,11 +81,11 @@
   function liveLayer() {
     var h = '<svg class="bn" viewBox="25 5 750 745" role="img" aria-label="Ship status"><defs>' + FUELS.map(function (q) { return '<clipPath id="bn-' + q[0] + '"><rect data-k="' + q[0] + 'y" x="' + q[2] + '" y="402" width="26" height="300"/></clipPath>'; }).join("") + "</defs>";
     // Left: speed, then the height readings while there are any
-    h += T(130, 127, "SPEED", 13.5, RL) + T(128, 180, "", 54, LM, "", "spd", true) + T(130, 200, "M/S", 13, SG) + side("alt", 250, "ALTITUDE", "FT") + side("agl", 304, "ABOVE GND", "FT") + side("vs", 358, "CLIMB", "FT/S");
+    h += T(130, 127, "SPEED", 13.5, RL) + T(128, 180, "", 54, LM, "", "spd", true) + T(130, 200, U_.MPH(), 13, SG) + side("alt", 250, "ALTITUDE", U_.FT()) + side("agl", 304, "ABOVE GND", U_.FT()) + side("vs", 358, "CLIMB", U_.FTS());
     // Heading and hull (the hull reading moves aside with the ship), why something is missing, fill rates while being refuelled
     h += '<g data-k="hdg">' + T(392, 146, "HDG", 14, RL, "end") + N(400, 147, "hdt", 22, CR, "", " ", 14) + "</g>" + T(390, 543, "HULL", 16, RL, "end", "hulln") + N(400, 545, "hull", 32, CR, "", "%", 32, true) + T(400, 564, "", 12, SG, "middle", "note") + T(400, 570, "", 12, GRN, "middle", "fill0") + T(400, 585, "", 12, GRN, "middle", "fill1");
     // Landing
-    h += '<g data-k="land"><rect data-k="lchip" x="300" y="136" width="114" height="30"/>' + T(357, 157, "", 18, INK, "middle", "lname", true) + T(272, 262, "", 76, LM, "", "ln", true) + T(271, 290, "FEET TO GROUND", 15, CR) + T(270, 318, "", 19, CR, "", "sink") + T(271, 346, "", 15, GRN, "", "gears", true) +
+    h += '<g data-k="land"><rect data-k="lchip" x="300" y="136" width="114" height="30"/>' + T(357, 157, "", 18, INK, "middle", "lname", true) + T(272, 262, "", 76, LM, "", "ln", true) + T(271, 290, U_.TOGO(), 15, CR) + T(270, 318, "", 19, CR, "", "sink") + T(271, 346, "", 15, GRN, "", "gears", true) +
       '<g data-k="lc"><rect data-k="beam" x="467" y="546" width="46" height="0" fill="currentColor" opacity=".3"/><path d="M418 548H526" stroke="currentColor" stroke-width="6"/><g data-k="mark" transform="translate(490 0)"><path d="' + MARK + '" fill="' + INK + '"/><path d="' + MARK + '" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path data-k="down" d="M-9 -5L0 5L9 -5" fill="none" stroke="#fff" stroke-width="3.5"/></g></g></g>';
     // Fuel
     h += T(615, 120, "FUEL", 13, RL);
@@ -150,7 +150,7 @@
       // Landing: lime, red below 50 ft, green when landed
       if (close) {
         var land = gnd.state === "landed", c = land ? GRN : gnd.state === "low" ? R : LM, gt = gearText(s.gear);
-        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(gnd.ft)); text("sink", land || !num(s.vsi) ? "" : rate(s.vsi, " ") + " FT/S"); text("gears", gt[0]); attr("gears", "fill", gt[1]);
+        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(U_.h(gnd.ft))); text("sink", land || !num(s.vsi) ? "" : rate(s.vsi, " ") + " " + U_.FTS()); text("gears", gt[0]); attr("gears", "fill", gt[1]);
         attr("lchip", "fill", c); attr("ln", "fill", c); attr("lc", "color", c); show("down", !land);
       }
       // Heading, altitude (in the height-warning colours, zones in gauge.js), height above ground, climb rate
@@ -159,7 +159,7 @@
       on = !close && num(gnd.ft) && gnd.state !== "none"; show("aglg", on); if (on) text("agl", feet(gnd.ft / G.FT));
       show("vsg", !close && hasAlt && num(s.vsi)); q = rate(s.vsi); text("vs", q); attr("vs", "font-size", q.length > 6 ? 16.5 : 19);
       // Speed, boost, G-load
-      q = speed(s.speed); text("spd", q); attr("spd", "font-size", q.length > 3 ? 40 : 54);
+      q = speed(U_.spd(s.speed)); text("spd", q); attr("spd", "font-size", q.length > 3 ? 40 : 54);
       show("bsg", G.boostShown(s.boost)); q = pct(b.reserves); text("bstt", q); attr("bsttc", "font-size", q.length > 2 ? 20 : 25); attr("bsttu", "font-size", q.length > 2 ? 20 : 25); attr("bsttc", "fill", b.critical ? R : CR); attr("bsttc", "class", b.critical ? "bn-blink" : ""); attr("bst", "fill", b.critical || b.reserves < 20 ? R : LM);
       var gz = num(gm.current) ? G.gZone(gm.current) : "ok", gc = gz === "bad" ? R : gz === "warn" ? OR : ""; text("gt", num(gm.current) ? Math.abs(gm.current).toFixed(1) : "--"); attr("gtc", "fill", gc || CR); attr("gb", "fill", gc || LM);
       on = num(gm.peak); show("gm", on); text("pk", on ? "PEAK " + Math.abs(gm.peak).toFixed(1) : ""); if (on) attr("gm", "transform", "translate(" + f1(130 + 80 * clamp(Math.abs(gm.peak), 0, 15) / 15) + " 0)");

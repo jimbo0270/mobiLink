@@ -26,7 +26,7 @@ describe("Refuel mode", () => {
       { fuel: -3, qfuel: 6 }, { lamp: SY.lamp });
     assert.match(p.html, />Refuel</); assert.match(p.html, /Hydrogen/); assert.match(p.html, /Quantum/);
     assert.match(p.html, /rf-down/); assert.match(p.html, /rf-up/); assert.match(p.html, /rf-fill bad/);
-    assert.match(p.html, /0\.4<span class="unit">m\/s/);
+    assert.match(p.html, /0\.9<span class="unit">mph/);
     assert.equal((p.html.match(/class="lp/g) || []).length, RF.LAMPS.length);
   });
 });

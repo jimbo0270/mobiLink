@@ -51,7 +51,7 @@ describe("Scanning mode", () => {
     assert.match(p.html, /Night vision<\/span><b><span class="sc-on">On/);
     assert.equal((p.html.match(/class="lp/g) || []).length, SC.LAMPS.length);
     assert.match(p.html, /Decoys<\/span><b><span class="rf-warn">3/); assert.match(p.html, /Noise<\/span><b><span class="rf-bad">0/);
-    assert.match(p.html, /12\.3<span class="unit">m\/s/); assert.match(p.html, /10\u00B0/); assert.match(p.html, />SCM</); assert.match(p.html, />Ready</);
+    assert.match(p.html, /27\.6<span class="unit">mph/); assert.match(p.html, /10\u00B0/); assert.match(p.html, />SCM</); assert.match(p.html, />Ready</);
     assert.match(p.html, /sc-hull warn/); assert.match(p.html, /animation-delay:-1\.00s/);
   });
   test("page: no data shows dashes, not zeros", () => {

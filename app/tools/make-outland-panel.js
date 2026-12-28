@@ -5,6 +5,9 @@
 "use strict";
 const { app, BrowserWindow } = require("electron");
 const path = require("path"), fs = require("fs"), os = require("os");
+// "land" instead of "jump": the same for the landing screen, with the panels named for it (outland-panel-land.png).
+// "jump" after the script's name draws the panel for quantum travel instead (<maker>-panel-jump.png): the same without the empty gauges.
+const LAND = process.argv.includes("land"), JUMP = LAND || process.argv.includes("jump");
 const LM = "#dcf352", WH = "#e9eef0", OR = "#ffae3b", R = "#ff5147", SG = "#a9b4b6", TR = "#2b3234", YE = "#ffe45c", SC = "#0a0e0e"; let s = "";
 const FONT = "data:font/ttf;base64," + fs.readFileSync(path.join(__dirname, "..", "renderer", "fonts", "Michroma-Regular.ttf")).toString("base64");
 const f=v=>+v.toFixed(1);
@@ -23,14 +26,14 @@ seam("M112 606L160 654H640L688 606");seam("M106 560V672L92 690V736");seam("M694 
 // A line-drawn panel whose name sits in its own outline
 const panel=(d,t,x,y,w)=>{s+=`<path d="${d}" fill="${SC}" stroke="${LM}" stroke-width="1.500"/>`;if(t)s+=`<rect x="${x-6}" y="${y-7}" width="${w}" height="14" fill="#12160f"/>`+T(x,y+4.500,t,12,WH,{w:.4})};
 // ---- One wide screen ----
-panel("M120 112H536V502H120Z");panel("M552 112H680V488L666 502H552Z","FUEL",570,112,56);
+panel("M120 112H536V502H120Z");panel("M552 112H680V488L666 502H552Z",LAND?"GEAR":"FUEL",570,112,56);
 [[120,112,1,1],[536,112,-1,1],[120,502,1,-1],[536,502,-1,-1]].forEach(([x,y,a,b])=>s+=`<path d="M${x} ${y+18*b}V${y}H${x+18*a}" fill="none" stroke="${LM}" stroke-width="4"/>`);
 // ---- Empty fuel capsules ----
-[["HYDRO",565],["QTM",623]].forEach(([n,x])=>{for(let i=0;i<10;i++)s+=`<rect x="${x}" y="${448-i*31}" width="44" height="20" rx="10" fill="#101616" stroke="#5a6669" stroke-width="1.100"/>`;s+=T(x+22,488,n,10.500,WH,{a:"middle"})});
+if(!JUMP)[["HYDRO",565],["QTM",623]].forEach(([n,x])=>{for(let i=0;i<10;i++)s+=`<rect x="${x}" y="${448-i*31}" width="44" height="20" rx="10" fill="#101616" stroke="#5a6669" stroke-width="1.100"/>`;s+=T(x+22,488,n,10.500,WH,{a:"middle"})});
 // ---- G-load track with its zones ----
-s+=`<path d="M136 438H520" stroke="${LM}" stroke-opacity=".5"/>`+T(136,461,"G-LOAD",11.500,SG)+`<rect x="136" y="471" width="184" height="9" rx="4.500" fill="${TR}"/><rect x="197.300" y="483" width="48" height="2.500" fill="${OR}"/><rect x="246.400" y="483" width="73.600" height="2.500" fill="${R}"/>`;
+if(!JUMP)s+=`<path d="M136 438H520" stroke="${LM}" stroke-opacity=".5"/>`+T(136,461,"G-LOAD",11.500,SG)+`<rect x="136" y="471" width="184" height="9" rx="4.500" fill="${TR}"/><rect x="197.300" y="483" width="48" height="2.500" fill="${OR}"/><rect x="246.400" y="483" width="73.600" height="2.500" fill="${R}"/>`;
 // ---- Flight switches, title tab ----
-panel("M120 522H680V576L664 592H136L120 576Z","FLIGHT",138,522,70);
+panel("M120 522H680V576L664 592H136L120 576Z",JUMP&&!LAND?"JUMP":"FLIGHT",138,522,JUMP&&!LAND?62:70);
 panel("M292 610H508L490 637H310Z");
 app.whenReady().then(async () => {
   const tmp = path.join(os.tmpdir(), "outland-panel-" + process.pid + ".html");
@@ -39,7 +42,7 @@ app.whenReady().then(async () => {
   await w.loadFile(tmp); w.webContents.setZoomFactor(1);
   await new Promise((r) => setTimeout(r, 1200));
   const img = await w.webContents.capturePage({ x: 0, y: 0, width: 750, height: 745 });
-  const out = path.join(__dirname, "..", "renderer", "img", "outland-panel.png");
+  const out = path.join(__dirname, "..", "renderer", "img", LAND ? "outland-panel-land.png" : JUMP ? "outland-panel-jump.png" : "outland-panel.png");
   fs.writeFileSync(out, img.resize({ width: 750, height: 745 }).toPNG()); fs.unlinkSync(tmp);
   console.log("wrote " + out); app.quit();
 });

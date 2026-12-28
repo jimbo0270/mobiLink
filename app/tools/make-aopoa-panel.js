@@ -5,6 +5,8 @@
 "use strict";
 const { app, BrowserWindow } = require("electron");
 const path = require("path"), fs = require("fs"), os = require("os");
+// "jump" after the script's name draws the panel for quantum travel instead (<maker>-panel-jump.png): the same without the empty gauges.
+const JUMP = process.argv.includes("jump");
 const AO = require("../renderer/aopoa.js"), TRAP = AO.trap;
 const TL = "#35e3e0", LT = "#c4fffb", LM = "#c3f52a"; let s = "";
 const f=v=>+v.toFixed(1);
@@ -28,10 +30,10 @@ const LI="M112 484H196Q214 484 220 496Q230 520 254 520H546Q570 520 580 496Q586 4
 s+=`<path d="${WR}" fill="none" stroke="${TL}" stroke-width="7" opacity=".5" filter="url(#g3)"/><path d="${WR}" fill="none" stroke="${LT}" stroke-width="2.400"/><path d="${LI}" fill="none" stroke="${TL}" stroke-width="8" opacity=".6" filter="url(#g3)"/><path d="${LI}" fill="none" stroke="#eafffe" stroke-width="2.600"/><path d="M112 489.500H194Q209 490 215 500Q226 525.500 254 525.500H546Q574 525.500 585 500Q591 490 606 489.500H688" fill="none" stroke="${TL}" stroke-width="1.200" opacity=".7"/>`;
 // ---- Empty fuel blocks, leaning with the edge of the well ----
 const lean=y=>(y-454)*46/368;
-[584,625].forEach(x=>{for(let i=0;i<10;i++){const y1=454-i*27.5,y0=y1-22;s+=`<path d="M${f(x+lean(y0))} ${y0}h32L${f(x+32+lean(y1))} ${y1}h-32Z" fill="#0b3b4c" fill-opacity=".8" stroke="#3a93b8"/>`}});
+if(!JUMP)[584,625].forEach(x=>{for(let i=0;i<10;i++){const y1=454-i*27.5,y0=y1-22;s+=`<path d="M${f(x+lean(y0))} ${y0}h32L${f(x+32+lean(y1))} ${y1}h-32Z" fill="#0b3b4c" fill-opacity=".8" stroke="#3a93b8"/>`}});
 // ---- G-load track, in its zones: from 5 G amber, from 9 G red ----
-for(let i=0;i<76;i++){const v=i/76;s+=`<path d="M${134+i*7} 575l5 -13" stroke="${v<1/3?"#17606a":v<.6?"#6b4a12":"#6a221f"}" stroke-width="2.600"/>`}
-s+=`<path d="M132 557h-6v23h6M668 557h6v23h-6" fill="none" stroke="${TL}" stroke-width="1.800"/>`;
+if(!JUMP)for(let i=0;i<76;i++){const v=i/76;s+=`<path d="M${134+i*7} 575l5 -13" stroke="${v<1/3?"#17606a":v<.6?"#6b4a12":"#6a221f"}" stroke-width="2.600"/>`}
+if(!JUMP)s+=`<path d="M132 557h-6v23h6M668 557h6v23h-6" fill="none" stroke="${TL}" stroke-width="1.800"/>`;
 // ---- Brushed-metal slats of the flight indicators ----
 for(let i=0;i<8;i++){const p=AO.slat(i);s+=`<clipPath id="m${i}"><path d="${p}"/></clipPath><path d="${p}" fill="url(#me)"/><rect x="${i>3?407+(i-4)*68:121+i*68}" y="589" width="80" height="46" filter="url(#br)" opacity=".5" clip-path="url(#m${i})"/><path d="${p}" fill="#04191d" opacity=".42"/>`}
 // ---- Title bar between two lime boxes ----
@@ -43,7 +45,7 @@ app.whenReady().then(async () => {
   await w.loadFile(tmp); w.webContents.setZoomFactor(1);
   await new Promise((r) => setTimeout(r, 1200));
   const img = await w.webContents.capturePage({ x: 0, y: 0, width: 750, height: 745 });
-  const out = path.join(__dirname, "..", "renderer", "img", "aopoa-panel.png");
+  const out = path.join(__dirname, "..", "renderer", "img", JUMP ? "aopoa-panel-jump.png" : "aopoa-panel.png");
   fs.writeFileSync(out, img.resize({ width: 750, height: 745 }).toPNG()); fs.unlinkSync(tmp);
   console.log("wrote " + out); app.quit();
 });

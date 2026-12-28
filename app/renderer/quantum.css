@@ -1,0 +1,40 @@
+/* Quantum travel (renderer/quantum.js), user 2026-12-28. */
+/* The Quantum button. --qc: the maker's colour for the moment (calibrating or ready), --qk: the text on it, --qp: how far (0-1). */
+#safe #B .o.qb i,#safe #B .o.qb i::before,#safe #B .o.qb i::after{border-color:var(--qe)!important;transition:none}
+#safe #B .o.qb i{text-shadow:none!important;background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat!important;background-size:calc((100% - 28px)*var(--qp)) 3px!important;background-position:14px calc(100% - 3px)!important;background-origin:border-box!important;background-clip:border-box!important}
+#safe #B .o.qb-rdy i{background-image:none!important;background-color:var(--qc)!important;color:var(--qk)!important;font-weight:700}
+#safe #B .o.qb-rdy{filter:drop-shadow(0 0 5px var(--qc)) drop-shadow(0 0 13px var(--qc))}
+#safe #B .o.qb-cal i{animation:qbfill 1.2s ease-in-out infinite}
+#safe #B .o.qb-cal{animation:qbglow 1.2s ease-in-out infinite}
+@keyframes qbfill{0%,100%{background-color:color-mix(in srgb,var(--qc) 26%,#0c0a09);color:var(--qd)}50%{background-color:var(--qc);color:var(--qk)}}
+@keyframes qbglow{0%,100%{filter:drop-shadow(0 0 2px var(--qc))}50%{filter:drop-shadow(0 0 5px var(--qc)) drop-shadow(0 0 12px var(--qc))}}
+/* Keys whose face is drawn by ::before / ::after: let the button itself show, in the same shape */
+#safe.bn-on #B .o.qb i::before,#safe.bn-on #B .o.qb i::after,#safe.gt-on #B .o.qb i::before,#safe.ao-on #B .o.qb i::before,#safe.rs-on #B .o.qb i::before,#safe.ar-on #B .o.qb i::before,#safe.ar-on #B .o.qb i::after{display:none}
+#safe.bn-on #B .o.qb i{clip-path:var(--hx)}
+#safe.ao-on #B .o.qb i{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 100%,7px 100%)}#safe.ao-on #B .o.qb:nth-child(n+4) i{clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#safe.og-on #B .o.qb i{clip-path:polygon(0 50%,12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%)}
+/* Slide switch (Consolidated Outland) and lamp key (Mirai): the switch or lamp carries the colour too */
+#safe.ol-on #B .o.qb i{border-radius:5px;background-size:0 0!important}#safe.ol-on #B .o.qb i::after{background:#14100a}
+#safe.ol-on #B .o.qb i::before{background:var(--qc);box-shadow:0 0 8px 2px var(--qc);transform:translateX(calc(28px*var(--qp)))}
+#safe.mr-on #B .o.qb i::after{background:#fff;border-color:var(--qk)!important;width:calc(8px + 60px*var(--qp));margin-left:calc(-4px - 30px*var(--qp))}#safe.mr-on #B .o.qb i{background-size:0 0!important}
+
+/* The jump screen: everything on the page hides except it and what quantum.js marked to stay */
+#page.qx>*{visibility:hidden}
+#page.qx [data-qk]{visibility:visible}
+#page.qx>.qx-ov{visibility:visible;position:absolute;left:0;top:0;width:100%;height:100%;animation:qxin .5s ease-out both}
+.qx-v{visibility:visible}
+@keyframes qxin{0%{opacity:0}100%{opacity:1}}
+.qx-s{animation:qxfall 1s linear infinite;will-change:transform}
+@keyframes qxfall{to{transform:translateY(var(--h))}}
+#safe.qx-std #page{position:relative}
+.qx-stdv{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#safe.ar-on:has(#page.qx){background-image:url("img/argo-panel-jump.png")}
+#safe.gt-on:has(#page.qx){background-image:url("img/gatac-panel-jump.png")}
+#safe.ol-on:has(#page.qx){background-image:url("img/outland-panel-jump.png")}
+#safe.ao-on:has(#page.qx){background-image:url("img/aopoa-panel-jump.png")}
+/* MISC: the Japanese beside the title says "quantum navigation" instead of "vessel status" */
+#safe.mi-on.qt-word .hd-ttl h1::after{content:"\91CF\5B50\822A\884C"}
+/* The landing screen (landing.js, user 2026-12-28) uses the same layer; #page.ld is on with .qx */
+#safe.ol-on:has(#page.ld){background-image:url("img/outland-panel-land.png")}
+#page.ld .mr-bg.on{visibility:visible}
+#safe.mi-on.ld-word .hd-ttl h1::after{content:"\7740\9678"}

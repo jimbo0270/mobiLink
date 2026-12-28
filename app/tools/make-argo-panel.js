@@ -5,6 +5,8 @@
 "use strict";
 const { app, BrowserWindow } = require("electron");
 const path = require("path"), fs = require("fs"), os = require("os");
+// "jump" after the script's name draws the panel for quantum travel instead (<maker>-panel-jump.png): the same without the empty gauges.
+const JUMP = process.argv.includes("jump");
 const SA = "#ff9d78", SG = "#a9b0ab", TR = "#474f50"; let s = "";
 const cham=(x,y,w,H,c)=>`M${x+c} ${y}H${x+w-c}L${x+w} ${y+c}V${y+H-c}L${x+w-c} ${y+H}H${x+c}L${x} ${y+H-c}V${y+c}Z`;
 s+=`<defs><linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454b45"/><stop offset=".5" stop-color="#343a36"/><stop offset="1" stop-color="#242926"/></linearGradient>
@@ -25,7 +27,7 @@ s+=`<path d="${cham(130,106,540,560,22)}" fill="#000" opacity=".6" transform="tr
 const line=(x,y,w)=>{s+=`<path d="M${x} ${y}h${w}" stroke="${SA}" stroke-width="1.500"/>`};
 // ---- Dividers, empty fuel bars, title bar ----
 line(160,220,90);line(160,306,90);line(160,460,480);line(160,572,42);line(208,572,384);line(598,572,42);
-[556,608].forEach(x=>{for(let i=0;i<20;i++)s+=`<rect x="${x+8}" y="${(425-i*12.7).toFixed(1)}" width="18" height="8.500" fill="${TR}"/>`;
+if(!JUMP)[556,608].forEach(x=>{for(let i=0;i<20;i++)s+=`<rect x="${x+8}" y="${(425-i*12.7).toFixed(1)}" width="18" height="8.500" fill="${TR}"/>`;
  s+=`<path d="M${x+3} 178h-4v258h4M${x+31} 178h4v258h-4" fill="none" stroke="${SG}" stroke-opacity=".5" stroke-width="1.300"/>`});
 s+=`<rect x="160" y="576" width="42" height="34" fill="#454038"/><rect x="208" y="576" width="384" height="34" fill="${SA}"/><rect x="598" y="576" width="42" height="34" fill="#454038"/>`;
 // slanted vents under the frame
@@ -39,7 +41,7 @@ app.whenReady().then(async () => {
   await w.loadFile(tmp); w.webContents.setZoomFactor(1);
   await new Promise((r) => setTimeout(r, 1200));
   const img = await w.webContents.capturePage({ x: 0, y: 0, width: 750, height: 745 });
-  const out = path.join(__dirname, "..", "renderer", "img", "argo-panel.png");
+  const out = path.join(__dirname, "..", "renderer", "img", JUMP ? "argo-panel-jump.png" : "argo-panel.png");
   fs.writeFileSync(out, img.resize({ width: 750, height: 745 }).toPNG()); fs.unlinkSync(tmp);
   console.log("wrote " + out); app.quit();
 });

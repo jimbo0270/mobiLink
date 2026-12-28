@@ -10,7 +10,7 @@
   else root.MFDAegis = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var CYAN = "#8fdbe6", W = "#eefafc", DIM = "#5f99a4", YEL = "#f3ee72", AMB = "#ffab3d", RED = "#ef3d57", LOW = "#ff6a4d", GRN = "#6fe0a0", INK = "#071014", TRK = "#12292f";
   var ZONE = { hi: CYAN, z1: YEL, z2: AMB, z3: RED };
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -18,12 +18,12 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? String(Math.round(clamp(p, 0, 100))) : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
 
   // ---- Scales ----
   var AY0 = 388, AY1 = 216, GY0 = 364, GY5 = 264, BAR = 375, GG0 = 585, GG1 = 511, BX = 243, BW = 317, FY = 585, FH = 16.5, FS = 19.17;
@@ -77,22 +77,22 @@
     h += T(551, 186, "", 13, CYAN, "end", "note1") + T(551, 202, "", 13, CYAN, "end", "note2") + T(551, 361, "HULL", 13.5, CYAN, "end", "", ls(1.2)) +
       '<text x="552" y="389" text-anchor="end" font-size="31" fill="' + W + '" data-k="hullc"><tspan data-k="hullt"></tspan><tspan font-size="17" fill="' + CYAN + '">%</tspan></text>';
     // Landing: how far to the ground
-    h += T(224, 186, "", 12.5, CYAN, "middle", "gndn") + '<g data-k="gbf">' + R(174, 192, 100, 30, "#0f2a31", ' rx="3" stroke="' + CYAN + '" stroke-opacity=".85" stroke-width="1.3"') + U(224, 214, 20, "gndt", "FT", 13, "middle") + "</g>" +
+    h += T(224, 186, "", 12.5, CYAN, "middle", "gndn") + '<g data-k="gbf">' + R(174, 192, 100, 30, "#0f2a31", ' rx="3" stroke="' + CYAN + '" stroke-opacity=".85" stroke-width="1.3"') + U(224, 214, 20, "gndt", U_.FT(), 13, "middle") + "</g>" +
       '<g data-k="gbn">' + '<rect data-k="gb1" x="174.7" y="192.7" width="98.6" height="34.6" rx="3" fill="none" stroke-width="1.5"/><rect data-k="gb2" x="178" y="196" width="92" height="28" rx="1"/><text x="224" text-anchor="middle" font-weight="700" fill="' + INK + '" data-k="gndbc"><tspan data-k="gndb"></tspan><tspan dx="4" font-size="15" data-k="gndu"></tspan></text></g>' + T(224, 247, "", 14.5, W, "middle", "gnds") +
-      '<g data-k="gndg">' + P("M181 264V364", DIM, 1.4) + [0, 1, 2, 3, 4].map(function (i) { return P("M181 " + (264 + i * 25) + "h" + (i % 2 ? 5 : 9), CYAN, 1.6); }).join("") + T(193, 268.5, "500", 12, CYAN) + T(193, 318.5, "250", 12, CYAN) + T(193, 368.5, "0", 12, CYAN) +
+      '<g data-k="gndg">' + P("M181 264V364", DIM, 1.4) + [0, 1, 2, 3, 4].map(function (i) { return P("M181 " + (264 + i * 25) + "h" + (i % 2 ? 5 : 9), CYAN, 1.6); }).join("") + T(193, 268.5, U_.mark(500), 12, CYAN) + T(193, 318.5, U_.mark(250), 12, CYAN) + T(193, 368.5, "0", 12, CYAN) +
       '<rect data-k="gndk" x="176" y="' + BAR + '" width="98" height="16"/>' + T(225, BAR + 12.6, "GROUND", 13, INK, "middle", "", ls(2.2) + ' font-weight="700"') + "</g>" +
       '<g data-k="arrow"><rect data-k="shaft" x="238.75" width="2.5" height="0" fill="' + W + '"/><path d="M233 364H247L240 374Z" fill="' + W + '"/></g>' +
-      '<g data-k="mark" fill="none" stroke-width="3.8"><circle cx="240" cy="0" r="8.5"/><path d="M231.5 0H217M248.5 0H263M240 -8.500V-17"/></g>' + T(240, 292, "&gt; 500 FT", 13, CYAN, "middle", "gndf");
+      '<g data-k="mark" fill="none" stroke-width="3.8"><circle cx="240" cy="0" r="8.5"/><path d="M231.5 0H217M248.5 0H263M240 -8.500V-17"/></g>' + T(240, 292, "&gt; " + U_.mark(500) + " " + U_.FT(), 13, CYAN, "middle", "gndf");
     // Altitude
-    h += T(600, 186, "ALT FT", 13.5, CYAN, "middle", "", ls(1.2)) + T(600, 208, "", 20, W, "middle", "altt") + R(575, AY1, 13, AY0 - AY1, TRK) + '<rect data-k="alt" x="575" width="13" y="' + AY0 + '" height="0"/>' +
-      [[10, "10"], [100, "100"], [1e3, "1K"], [1e4, "10K"], [1e5, "100K"], [1e6, "1M"]].map(function (q, i) { return P("M591 " + altY(q[0]) + "h6", CYAN, 1.3) + T(601, f1(altY(q[0]) + (i === 5 ? 8 : i ? 4 : 1)), q[1], 12, CYAN); }).join("") +
+    h += T(600, 186, "ALT " + U_.FT(), 13.5, CYAN, "middle", "", ls(1.2)) + T(600, 208, "", 20, W, "middle", "altt") + R(575, AY1, 13, AY0 - AY1, TRK) + '<rect data-k="alt" x="575" width="13" y="' + AY0 + '" height="0"/>' +
+      [[10, "10"], [100, "100"], [1e3, "1K"], [1e4, "10K"], [1e5, "100K"], [1e6, "1M"]].map(function (q, i) { return P("M591 " + altY(q[0]) + "h6", CYAN, 1.3) + T(601, f1(altY(q[0]) + (i === 5 ? 8 : i ? 4 : 1)), U_.mark(q[1]), 12, CYAN); }).join("") +
       [[15000, YEL], [10000, AMB], [5000, RED]].map(function (q) { return P("M567 " + altY(q[0]) + "h6", q[1], 2.4); }).join("") + '<g data-k="altm"><path d="M565 -5L573 0L565 5Z" fill="' + W + '"/>' + P("M573 0H589", W, 2.4) + "</g>";
     // Strip of readings; it makes way for the fuel rates while being refuelled
-    h += '<g data-k="strip">' + T(178, 491, "V/S", 13, DIM) + U(208, 491, 17, "vst", "FT/S", 12) + T(338, 491, "AIR", 13, DIM) + U(368, 491, 17, "airt", "KG/M\u00B3", 12) + T(490, 491, "PEAK G", 13, DIM) + T(546, 491, "", 17, W, "", "gpt") + "</g>" +
+    h += '<g data-k="strip">' + T(178, 491, "V/S", 13, DIM) + U(208, 491, 17, "vst", U_.FTS(), 12) + T(338, 491, "AIR", 13, DIM) + U(368, 491, 17, "airt", "KG/M\u00B3", 12) + T(490, 491, "PEAK G", 13, DIM) + T(546, 491, "", 17, W, "", "gpt") + "</g>" +
       T(178, 491, "", 14.5, GRN, "", "fuelr") + T(624, 491, "", 14.5, GRN, "end", "qfuelr") + P("M170 501H630", DIM, 1, ' stroke-opacity=".7"') + '<path d="M322 499h3v4h-3zM474 499h3v4h-3z" fill="' + W + '"/>';
     // Speed, G-load
     h += '<path d="M172 511H290L304 522V533H172Z" fill="#285a66"/><path d="M294 511H304V519Z" fill="' + CYAN + '"/>' + R(172, 535, 132, 78, "#10242a") + T(182, 527, "SPEED", 14, W, "", "", ls(1.2)) +
-      '<text x="180" y="589" font-size="47" font-weight="400" fill="' + W + '" data-k="spdc"><tspan data-k="spdt"></tspan><tspan dx="7" font-size="15" font-weight="600" fill="' + CYAN + '">M/S</tspan></text>' +
+      '<text x="180" y="589" font-size="47" font-weight="400" fill="' + W + '" data-k="spdc"><tspan data-k="spdt"></tspan><tspan dx="7" font-size="15" font-weight="600" fill="' + CYAN + '">' + U_.MPH() + '</tspan></text>' +
       R(342, GG1, 12, GG0 - GG1, TRK) + P("M358.5 " + gY(5) + "V" + gY(9), YEL, 3) + P("M358.5 " + gY(9) + "V" + GG1, RED, 3) + [0, 5, 10, 15].map(function (v) { return T(336, f1(gY(v) + (v === 15 ? 9 : v ? 4 : 0)), v, 12, DIM, "end"); }).join("") +
       '<rect data-k="gbar" x="342" width="12" y="' + GG0 + '" height="0"/><path data-k="gpk" d="M370 -4.500v9l-7 -4.500z" fill="' + W + '"/>' + T(348, 599, "G", 13, CYAN, "middle") + T(348, 615, "", 17, W, "middle", "gt");
     // Fuel: four blocks a tank
@@ -166,11 +166,11 @@
       text("gndn", close ? "LANDING" : land ? "" : "ABOVE GROUND"); attr("gndn", "fill", close ? c : CYAN); attr("gndn", "font-size", close ? 15.5 : 12.5); attr("gndn", "letter-spacing", close ? 2 : 0.3); attr("gndn", "font-weight", close ? 700 : 600);
       show("gbf", !close && !land); show("gbn", close || land); attr("gb1", "stroke", c); attr("gb2", "fill", c);
       var ft = gnd.ft === null ? "---" : feet(gnd.ft / G.FT);
-      text("gndt", ft); text("gndb", land ? "LANDED" : ft); text("gndu", land ? "" : "FT"); attr("gndbc", "font-size", land ? 21 : 28); attr("gndbc", "y", land ? 217.5 : 220);
-      text("gnds", close ? rate(num(s.vsi) ? s.vsi : null, " ") + " FT/S" : ""); attr("gndg", "opacity", close || land ? 1 : 0.5); attr("gndk", "fill", close || land ? "#e4f1f3" : DIM);
+      text("gndt", ft); text("gndb", land ? "LANDED" : ft); text("gndu", land ? "" : U_.FT()); attr("gndbc", "font-size", land ? 21 : 28); attr("gndbc", "y", land ? 217.5 : 220);
+      text("gnds", close ? rate(num(s.vsi) ? s.vsi : null, " ") + " " + U_.FTS() : ""); attr("gndg", "opacity", close || land ? 1 : 0.5); attr("gndk", "fill", close || land ? "#e4f1f3" : DIM);
       show("mark", st !== "none"); attr("mark", "stroke", st === "far" ? DIM : c); show("gndf", st === "far");
       // Speed, G-load, fuel, strip
-      var v = num(s.speed) ? String(Math.round(Math.abs(s.speed))) : "---"; text("spdt", v); attr("spdc", "font-size", v.length > 3 ? 38 : 47);
+      var v = num(s.speed) ? String(Math.round(Math.abs(U_.spd(s.speed)))) : "---"; text("spdt", v); attr("spdc", "font-size", v.length > 3 ? 38 : 47);
       var gz = num(gm.current) ? G.gZone(gm.current) : "ok"; attr("gbar", "fill", gz === "bad" ? RED : gz === "warn" ? YEL : CYAN); text("gt", num(gm.current) ? Math.abs(gm.current).toFixed(1) : "--");
       show("gpk", num(gm.peak)); if (num(gm.peak)) attr("gpk", "transform", "translate(0 " + gY(gm.peak) + ")"); text("gpt", num(gm.peak) ? Math.abs(gm.peak).toFixed(1) : "--");
       var fill = FUELS.map(function (q) { return fuel(q[0], q[2], s[q[0]], r[q[0]], d.trend); }); show("strip", !fill[0] && !fill[1]);

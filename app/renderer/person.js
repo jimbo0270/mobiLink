@@ -11,9 +11,9 @@
    each coloured by its own value, so per-limb data shows up as soon as the adapter fills S.actor.limbs.
    The figure faces the viewer, so the player's right arm and leg are on the left of the screen. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDPerson = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDPerson = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   // Body parts: key in S.actor.limbs, on-screen name, outline on the On-foot figure, outline on the EVA suit.
@@ -37,8 +37,8 @@
   function cToF(c) { return c * 9 / 5 + 32; }
   function temp(c) {
     if (!num(c)) return "--";
-    var f = Math.round(cToF(c));
-    return (f < 0 ? "−" : "") + Math.abs(f) + '<span class="pu">°F</span>';
+    var f = Math.round(U.temp(c));
+    return (f < 0 ? "−" : "") + Math.abs(f) + '<span class="pu">' + U.deg() + "</span>";
   }
 
   // Label, bar, value on one line (EVA).
@@ -332,7 +332,7 @@
   }
   function btCard(v) {
     var bt = bodyTemp(v.bodyTemp);
-    return card("temp", "Body temp", num(v.bodyTemp) ? cToF(v.bodyTemp).toFixed(1) + '<span class="pu">°F</span>' : "--", vlv(bt.level), note(bt.text, bt.level));
+    return card("temp", "Body temp", num(v.bodyTemp) ? U.temp(v.bodyTemp).toFixed(1) + '<span class="pu">' + U.deg() + "</span>" : "--", vlv(bt.level), note(bt.text, bt.level));
   }
 
   // a = S.actor. opts: {beat: {period, phase} from createBeat, now: time in ms, link: "Live", "Demo" or "No link", version}
@@ -366,7 +366,7 @@
         '<div class="mx-big"><b class="ml-v ml-' + vlv(hl) + '">' + pct(v.health) + "</b>" + note(healthWord(v.health), hl) + "</div>" + mlBar(v.health) + "</div>" +
       '<div class="mx-gs">' +
         vgauge({ ic: "lungs", k: "Blood O2", val: pct(v.oxygen), fill: v.oxygen, lvl: ol, word: o2Status(v.oxygen) }) +
-        vgauge({ ic: "temp", k: "Body", val: num(v.bodyTemp) ? cToF(v.bodyTemp).toFixed(1) + '<span class="pu">°F</span>' : "--",
+        vgauge({ ic: "temp", k: "Body", val: num(v.bodyTemp) ? U.temp(v.bodyTemp).toFixed(1) + '<span class="pu">' + U.deg() + "</span>" : "--",
           fill: scale(v.bodyTemp, 33, 41), lvl: bt.level, word: bt.text, band: [scale(36.1, 33, 41), scale(37.5, 33, 41)] }) +
         vgauge({ ic: "drop", k: "Water", val: pct(v.hydration), fill: v.hydration, lvl: lv(v.hydration) }) +
         vgauge({ ic: "food", k: "Food", val: pct(v.nutrition), fill: v.nutrition, lvl: lv(v.nutrition) }) +

@@ -18,6 +18,8 @@ full-screen on the AMPCD, with the screen labelling the buttons around its edge.
 - **Landing display (new in 2.0):** close to the ground, the new Ship pages show the distance to the ground in
   each maker's own style (from 500 ft, or 3,000 to 5,000 ft for makers of big ships). Drake shows height
   above ground on a counter instead.
+- **Landing screen (new in 2.1):** with the landing gear down and below 3,000 ft (5,000 ft for MISC, Argo and Gatac), the
+  Ship page shows only the landing: height, descent rate, speed, gear and the maker's landing graphic.
 - **Ship pages:** hull and shields on the ship's outline (with a landing-gear mark), fuel, speed,
   altitude, air density, boost, G-meter, flight-assist indicators, quantum travel, location, weapons,
   countermeasures, power switches and warning lights.
@@ -33,9 +35,10 @@ full-screen on the AMPCD, with the screen labelling the buttons around its edge.
 - **Buttons:** the AMPCD buttons can trigger game actions (landing gear, doors, quantum drive,
   emotes and so on) through the game's own telemetry interface.
 - Each manufacturer gets its own colour theme and boot screen.
-- **Imperial units:** the game reports metric, and mobiLink converts it: altitude and height above
-  ground in feet, climb rate in ft/s, ground vehicle speed in mph, temperatures in °F. Ship speed stays
-  in m/s, as in the game's HUD.
+- **Imperial or metric (new in 2.1):** AMPCD button 23 switches between imperial (feet, ft/s, mph, °F) and the
+  game's own metric units, on every page.
+- **Quantum travel (new in 2.1):** the Quantum button pulses while the drive calibrates and lights up when it is
+  ready; during the jump the Ship page shows time to arrival, distance, destination and fuel.
 
 ## Limitations
 

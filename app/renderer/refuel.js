@@ -8,12 +8,12 @@
    The ship's normal buttons stay on this page. Builds markup as text, so the tests can check it.
    Loaded in the renderer as window.MFDRefuel. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDRefuel = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDRefuel = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
-  var FT = 3.28084, JUMP = 5, WINDOW_MS = 20000, MIN_SPAN_MS = 3000, STEADY = 0.05; // %/min below this counts as steady
+  var JUMP = 5, WINDOW_MS = 20000, MIN_SPAN_MS = 3000, STEADY = 0.05; // %/min below this counts as steady
   var LAMPS = [["pwr", "PWR"], ["thr", "THR"], ["cool", "COOL"], ["shld", "SHLD"], ["hit", "HIT"], ["prox", "PROX"]];
   function num(v) { return typeof v === "number" && isFinite(v); }
   function unit(u) { return '<span class="unit">' + u + "</span>"; }
@@ -83,8 +83,8 @@
     ship = ship || {}; rates = rates || {}; deps = deps || {};
     var hull = num(ship.hull) ? Math.round(Math.max(0, Math.min(100, ship.hull))) : null, sh = shieldLevel(ship.shields), ann = ship.ann || {};
     var vs = ship.vsi, dn = num(vs) && vs < -0.05;
-    var vsTxt = num(vs) ? (vs > 0.05 ? "\u25B2 " : dn ? "\u25BC " : "") + Math.abs(vs * FT).toFixed(1) + unit("ft/s") : "--";
-    var spd = num(ship.speed) ? (Math.abs(ship.speed) < 100 ? Math.abs(ship.speed).toFixed(1) : Math.round(Math.abs(ship.speed))) + unit("m/s") : "--";
+    var vsTxt = num(vs) ? (vs > 0.05 ? "\u25B2 " : dn ? "\u25BC " : "") + Math.abs(vs * U.k()).toFixed(1) + unit(U.fts()) : "--";
+    var v = U.spd(ship.speed), spd = num(v) ? (Math.abs(v) < 100 ? Math.abs(v).toFixed(1) : Math.round(Math.abs(v))) + unit(U.mph()) : "--";
     var html = banner() +
       '<div class="rf-row">' + tank("Hydrogen", ship.fuel, rates.fuel) + tank("Quantum", ship.qfuel, rates.qfuel) + "</div>" +
       '<div class="rf-row2"><div class="box rf-sk"><h2>Station keeping</h2>' +

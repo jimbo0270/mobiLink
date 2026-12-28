@@ -42,7 +42,7 @@ describe("Mining mode", () => {
     const p = MN.page({ speed: 0.43, vsi: -0.2, radarAlt: 12, heading: 90, hull: 40, shields: { front: 80, back: 60, left: null, right: null },
       g: { current: 1, peak: 2 }, fuel: 70, qfuel: 50, ann: { hit: "major_flashing" } }, deps);
     assert.doesNotMatch(p.html, /Mining head/); // not in the stream (checked live 2026-12-20)
-    assert.match(p.html, /0\.4<span class="unit">m\/s/);
+    assert.match(p.html, /1\.0<span class="unit">mph/);
     assert.match(p.html, /▼/); assert.match(p.html, /gm-svg/); assert.match(p.html, /mn-big warn/);
     assert.equal((p.html.match(/class="lp/g) || []).length, MN.LAMPS.length);
     assert.equal(p.g, "auto 1fr auto auto"); assert.match(p.html, /mn-banner/);

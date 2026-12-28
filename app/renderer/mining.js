@@ -11,9 +11,9 @@
    Builds markup as text, so the tests can check it. Loaded in the renderer as window.MFDMining.
    deps = {gBar, lamp}: the shared helpers from gauge.js and systems.js. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.MFDMining = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./units.js"));
+  else root.MFDMining = factory(root.MFDUnits);
+})(typeof self !== "undefined" ? self : this, function (U) {
   "use strict";
 
   var FT = 3.28084;
@@ -25,15 +25,15 @@
   function lvl(p) { return p < 25 ? "bad" : p < 50 ? "warn" : ""; }
 
   // Speed to one decimal below 100 m/s: fine control matters when holding position on a rock.
-  function speed(v) { return num(v) ? (Math.abs(v) < 100 ? Math.abs(v).toFixed(1) : String(Math.round(Math.abs(v)))) + unit("m/s") : "--"; }
+  function speed(v) { v = U.spd(v); return num(v) ? (Math.abs(v) < 100 ? Math.abs(v).toFixed(1) : String(Math.round(Math.abs(v)))) + unit(U.mph()) : "--"; }
   function vsi(v) {
     if (!num(v)) return "--";
-    var f = v * FT, a = Math.abs(f);
-    return (v > 0.05 ? "\u25B2 " : v < -0.05 ? "\u25BC " : "") + (a < 100 ? a.toFixed(1) : commas(a)) + unit("ft/s");
+    var f = v * U.k(), a = Math.abs(f);
+    return (v > 0.05 ? "\u25B2 " : v < -0.05 ? "\u25BC " : "") + (a < 100 ? a.toFixed(1) : commas(a)) + unit(U.fts());
   }
   // Height above the surface: in space the game sends a meaningless huge number (seen live: over 10^12 ft),
   // so anything past the altitude gauge's top (1,000,000 ft) shows "--".
-  function feet(m) { return num(m) && Math.abs(m * FT) <= 1e6 ? commas(m * FT) + unit("ft") : "--"; }
+  function feet(m) { return num(m) && Math.abs(m * FT) <= 1e6 ? commas(m * U.k()) + unit(U.ft()) : "--"; }
   function heading(d) { return num(d) ? Math.round(d) % 360 + "\u00B0" : "--"; }
 
   function bar(label, p) {

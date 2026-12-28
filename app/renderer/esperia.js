@@ -12,7 +12,7 @@
   else root.MFDEsperia = factory(root.MFDGauge, root.MFDCockpit);
 })(typeof self !== "undefined" ? self : this, function (G, CK) {
   "use strict";
-  var num = CK.num, clamp = CK.clamp;
+  var num = CK.num, clamp = CK.clamp, U_ = G.U; // U_: units on screen (units.js)
   var BG = "#ff1a1c", ST = "#ff1118", CR = "#ff4f45", RD = "#f0372f", PK = "#ff9db4", SG = "#b86f6d", OR = "#ffd640", GRN = "#86ffb0", TR = "#3a0d10", INK = "#12070a";
   var ZONE = { hi: CR, z1: "#ff9a3c", z2: "#ffb62e", z3: OR };
   function f1(v) { return Math.round(v * 10) / 10; }
@@ -20,12 +20,12 @@
 
   // ---- Readings to text ----
   function feet(m) { // from metres: "39,416", "328K" from 100,000 ft, "---" without a sensible reading
-    if (!num(m) || Math.abs(m * G.FT) >= 1e7) return "---";
-    var v = Math.round(m * G.FT);
+    if (!num(m) || Math.abs(m * U_.k()) >= 1e7) return "---";
+    var v = Math.round(m * U_.k());
     return Math.abs(v) < 100000 ? commas(v) : Math.round(v / 1000) + "K";
   }
   function pct(p) { return num(p) ? String(Math.round(clamp(p, 0, 100))) : "--"; }
-  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * G.FT)); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
+  function rate(ms, gap) { if (!num(ms)) return "---"; var v = Math.round(Math.abs(ms * U_.k())); return (v < 1 ? "" : (ms < 0 ? "\u25BC" : "\u25B2") + (gap || "")) + commas(v); }
   function heading(h) { if (!num(h)) return ["---", ""]; h = (Math.round(h) % 360 + 360) % 360; return [String(h), ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(h / 45) % 8]]; }
   function gearText(g) { return g === "deployed" ? ["GEAR DOWN", GRN] : g === "retracted" ? ["GEAR UP", OR] : g === "deploying" || g === "retracting" ? ["GEAR MOVING", OR] : ["", GRN]; }
   function speed(v) { if (!num(v)) return "---"; v = Math.round(Math.abs(v)); return v < 10000 ? String(v) : v < 1e6 ? Math.round(v / 1000) + "K" : Math.round(v / 1e6) + "M"; }
@@ -69,7 +69,7 @@
     for (v = 0; v < 360; v += 5) ticks += "M" + pt(v % 30 ? 131 : 128, v) + "L" + pt(135, v);
     h += '<g data-k="ring" fill="none"><circle cx="400" cy="253" r="137" stroke="#ff2a2a" stroke-width="5" opacity=".35" filter="url(#es-gl)"/><circle cx="400" cy="253" r="137" stroke="#e8324a" stroke-width="1.3"/><path d="' + ticks + '" stroke="#ff7a70" opacity=".7"/></g>';
     h += '<g data-k="scale"><path d="M' + f1(BX - 43.2) + " 115.8L" + BX + " 99.6L" + f1(BX + 43.2) + " 115.8L" + (BX + 4) + " 402H" + (BX - 4) + 'Z" fill="#33060a" fill-opacity=".85" stroke="' + PK + '"/>';
-    for (v = 100; v <= 500; v += 100) h += '<path d="M' + f1(BX - halfW(v)) + " " + groundY(v) + "H" + f1(BX + halfW(v)) + '" stroke="#ff3a34" stroke-width="1.1" opacity=".7"/>' + T(511, f1(groundY(v) + 5), v, 14.5, CR);
+    for (v = 100; v <= 500; v += 100) h += '<path d="M' + f1(BX - halfW(v)) + " " + groundY(v) + "H" + f1(BX + halfW(v)) + '" stroke="#ff3a34" stroke-width="1.1" opacity=".7"/>' + T(511, f1(groundY(v) + 5), U_.mark(v), 14.5, CR);
     h += T(402, 411, "GROUND", 15, CR, "end", "", true, ' letter-spacing="1"') + "</g>";
     h += '<g data-k="craft"><g data-k="arcs" fill="none" stroke-width="9">' + Object.keys(FACES).map(function (f) {
       var d = arc(RAD, FACES[f] - 37, FACES[f] + 37); // the pink edge is a slightly longer and wider arc underneath
@@ -85,7 +85,7 @@
   function liveLayer() {
     var h = '<svg class="es" viewBox="25 5 750 745" role="img" aria-label="Ship status"><defs>' + FUELS.map(function (q) { return '<clipPath id="es-' + q[0] + '"><rect data-k="' + q[0] + 'y" x="' + q[2] + '" y="402" width="50" height="300"/></clipPath><clipPath id="es-' + q[0] + 'o"><rect data-k="' + q[0] + 'o" x="' + (q[2] - 1) + '" y="402" width="50" height="300"/></clipPath>'; }).join("") + "</defs>";
     // Left hologram: speed, then the height readings while there are any
-    h += HL + T(132, 133, "SPEED", 13.5, RD, "", "", true) + T(130, 184, "", 56, BG, "", "spd", true) + T(132, 203, "M/S", 13, SG) + side("alt", 222, "ALTITUDE", "FT", 0.26) + side("agl", 282, "ABOVE GROUND", "FT", 0.12) + side("vs", 342, "CLIMB", "FT/S", 0.26) + "</g>";
+    h += HL + T(132, 133, "SPEED", 13.5, RD, "", "", true) + T(130, 184, "", 56, BG, "", "spd", true) + T(132, 203, U_.MPH(), 13, SG) + side("alt", 222, "ALTITUDE", U_.FT(), 0.26) + side("agl", 282, "ABOVE GROUND", U_.FT(), 0.12) + side("vs", 342, "CLIMB", U_.FTS(), 0.26) + "</g>";
     // Heading; hull and mode in the spine; why something is missing and fill rates while being refuelled, at the foot
     h += '<g data-k="hdg"><text x="400" y="413" font-size="19" font-weight="500" fill="' + CR + '" text-anchor="middle"><tspan fill="' + RD + '" font-size="13" font-weight="600">HDG </tspan><tspan data-k="hdt"></tspan><tspan data-k="hdtu" dx="5" font-size="14" fill="' + SG + '"></tspan></text></g>';
     h += T(400, 455, "HULL", 13, RD, "middle", "", true, ' letter-spacing="1"') + N(400, 499, "hull", 42, BG, "middle", "%", 42, true) + '<g data-k="mm">' + T(400, 559, "", 27, CR, "middle", "mode", true, ' letter-spacing="1"') + "</g>";
@@ -93,7 +93,7 @@
     // Landing
     h += '<g data-k="land"><g data-k="lc"><rect x="276" y="126" width="118" height="28" fill="' + INK + '" stroke="currentColor" stroke-width="2"/>' + T(335, 146.5, "", 18, "currentColor", "middle", "lname", true, ' letter-spacing="1"') + T(272, 229, "", 68, "currentColor", "", "ln", true) +
       '<path data-k="blade" d="" fill="currentColor" opacity=".55"/><path data-k="e0" d="" stroke="currentColor" stroke-width="10" opacity=".35"/><path data-k="e1" d="" stroke="' + PK + '" stroke-width="6.2"/><path data-k="e2" d="" stroke="currentColor" stroke-width="5"/><path data-k="head" d="M-9 -15h18l-9 11z" fill="currentColor" stroke="' + PK + '"/><path d="M411 405H515" stroke="currentColor" stroke-width="5"/></g>' +
-      T(275, 256, "FEET TO GROUND", 14.5, CR, "", "", true) + T(275, 284, "", 19, CR, "", "sink") + T(275, 308, "", 14.5, GRN, "", "gears", true) + "</g>";
+      T(275, 256, U_.TOGO(), 14.5, CR, "", "", true) + T(275, 284, "", 19, CR, "", "sink") + T(275, 308, "", 14.5, GRN, "", "gears", true) + "</g>";
     // Right hologram: fuel
     h += HR + T(552, 133, "FUEL", 13.5, RD, "", "", true);
     FUELS.forEach(function (q) {
@@ -160,7 +160,7 @@
       // Landing: red, yellow below 50 ft, green when landed
       if (close) {
         var land = gnd.state === "landed", c = land ? GRN : gnd.state === "low" ? OR : BG, gt = gearText(s.gear);
-        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(gnd.ft)); text("sink", land || !num(s.vsi) ? "" : rate(s.vsi, " ") + " FT/S"); text("gears", gt[0]); attr("gears", "fill", gt[1]);
+        text("lname", land ? "LANDED" : "LANDING"); text("ln", land ? "0" : commas(U_.h(gnd.ft))); text("sink", land || !num(s.vsi) ? "" : rate(s.vsi, " ") + " " + U_.FTS()); text("gears", gt[0]); attr("gears", "fill", gt[1]);
         attr("lc", "color", c); show("head", !land);
       }
       // Heading, altitude (in the height-warning colours, zones in gauge.js), height above ground, climb rate
@@ -169,7 +169,7 @@
       on = !close && num(gnd.ft) && gnd.state !== "none"; show("aglg", on); if (on) text("agl", feet(gnd.ft / G.FT));
       show("vsg", !close && hasAlt && num(s.vsi)); q = rate(s.vsi); text("vs", q); attr("vsc", "font-size", q.length > 6 ? 18 : 22);
       // Speed, boost, G-load
-      q = speed(s.speed); text("spd", q); attr("spd", "font-size", q.length > 3 ? 42 : 56);
+      q = speed(U_.spd(s.speed)); text("spd", q); attr("spd", "font-size", q.length > 3 ? 42 : 56);
       show("bsg", G.boostShown(s.boost)); q = pct(b.reserves); text("bstt", q); attr("bsttc", "fill", b.critical ? OR : CR); attr("bsttc", "class", b.critical ? "es-blink" : ""); attr("bst", "fill", b.critical || b.reserves < 20 ? OR : ST);
       var gz = num(gm.current) ? G.gZone(gm.current) : "ok", gc = gz === "ok" ? "" : OR; text("gt", num(gm.current) ? Math.abs(gm.current).toFixed(1) : "--"); attr("gtc", "fill", gc || CR); attr("gb", "fill", gc || ST); attr("gtc", "class", gz === "bad" ? "es-blink" : "");
       on = num(gm.peak); show("gm", on); text("pk", on ? "PEAK " + Math.abs(gm.peak).toFixed(1) : ""); if (on) attr("gm", "transform", "translate(" + f1(130 + 150 * clamp(Math.abs(gm.peak), 0, 15) / 15) + " 0)");
